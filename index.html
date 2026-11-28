@@ -1182,6 +1182,50 @@
       .gate .card-enter { bottom:32%; }
     }
     @media (prefers-reduced-motion: reduce) { .gate-sigil,.gate-god .hero-img,.pb-nebula { animation:none !important; } }
+    /* ---------- Account & leaderboard ---------- */
+    .acct-bar { display:flex; gap:8px; margin-left:10px; }
+    .acct-btn { padding:7px 14px; color:#1a1410; border:1px solid rgba(255,255,255,.3); border-radius:999px; background:linear-gradient(135deg,#f6d995,#d9a94f); font-size:12px; font-weight:900; letter-spacing:.06em; cursor:pointer; white-space:nowrap; }
+    .acct-btn.ghost { color:#e8c77e; border-color:rgba(232,199,126,.4); background:rgba(8,11,18,.6); }
+    .acct-btn.signed { color:#e8edf5; border-color:rgba(232,199,126,.45); background:rgba(232,199,126,.12); }
+    .acct-btn:hover { filter:brightness(1.12); }
+    .acct-modal { position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:16px; background:rgba(2,3,8,.72); backdrop-filter:blur(6px); }
+    .acct-card { position:relative; width:min(420px,100%); max-height:calc(100dvh - 32px); overflow:auto; padding:26px 26px 22px; border:1px solid rgba(232,199,126,.35); border-radius:16px; background:linear-gradient(180deg,#151c2b,#0b1019); box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 40px rgba(232,199,126,.12); }
+    .acct-card.wide { width:min(720px,100%); }
+    .acct-card h2 { margin:4px 0 16px; font-size:22px; letter-spacing:.1em; }
+    .acct-close { position:absolute; top:10px; right:12px; width:32px; height:32px; color:#a8b8d0; border:0; border-radius:50%; background:none; font-size:22px; cursor:pointer; }
+    .acct-close:hover { color:#fff; background:rgba(255,255,255,.08); }
+    .acct-tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:14px; padding:4px; border:1px solid rgba(232,199,126,.22); border-radius:10px; }
+    .acct-tabs button { padding:8px; color:#a8b8d0; border:0; border-radius:7px; background:none; font-weight:800; cursor:pointer; }
+    .acct-tabs button.on { color:#1a1410; background:linear-gradient(135deg,#f6d995,#d9a94f); }
+    #acct-form { display:flex; flex-direction:column; gap:10px; }
+    #acct-form label { display:flex; flex-direction:column; gap:5px; color:#c3cddb; font-size:12px; font-weight:700; letter-spacing:.06em; }
+    #acct-form input { padding:11px 12px; color:#f4f0e8; border:1px solid rgba(201,211,226,.18); border-radius:8px; background:rgba(0,0,0,.3); font:inherit; font-size:14px; }
+    #acct-form input:focus { outline:none; border-color:#e8c77e; box-shadow:0 0 0 3px rgba(232,199,126,.15); }
+    #acct-form [hidden] { display:none !important; }
+    #acct-submit { margin-top:4px; min-height:46px; }
+    .acct-msg { min-height:18px; margin:0; color:#a8b8d0; font-size:12px; line-height:1.5; }
+    .acct-msg.err { color:#ff8a94; } .acct-msg.ok { color:#7ff0c6; }
+    .acct-link { align-self:center; padding:4px; color:#e8c77e; border:0; background:none; font-size:12px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+    .acct-link.inline { margin-left:6px; padding:0; }
+    .acct-profile { display:flex; flex-direction:column; gap:10px; }
+    .ap-name { font-size:20px; font-weight:900; color:#fff; } .ap-mail { margin-top:-6px; color:#8f9bb0; font-size:12px; }
+    .ap-stats { padding:10px 12px; border:1px solid rgba(232,199,126,.25); border-radius:8px; background:rgba(232,199,126,.06); font-size:13px; }
+    .ap-stats b { color:#e8c77e; } .ap-stats b.w { color:#7ff0c6; } .ap-stats b.l { color:#ff8a94; }
+    .ar-row { display:flex; gap:8px; align-items:center; padding:6px 10px; border-left:3px solid #8f9bb0; border-radius:0 6px 6px 0; background:rgba(255,255,255,.03); font-size:12px; }
+    .ar-row + .ar-row { margin-top:4px; }
+    .ar-row span { font-weight:900; } .ar-row i { color:#8f9bb0; font-style:normal; } .ar-row em { margin-left:auto; color:#8f9bb0; font-style:normal; }
+    .ar-row.r-win { border-color:#7ff0c6; } .ar-row.r-win span { color:#7ff0c6; }
+    .ar-row.r-loss { border-color:#ff8a94; } .ar-row.r-loss span { color:#ff8a94; }
+    .ar-empty { color:#8f9bb0; font-size:12px; }
+    .board-body { color:#c3cddb; font-size:13px; }
+    .board { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+    .board th { padding:8px 6px; color:#e8c77e; border-bottom:1px solid rgba(232,199,126,.3); font-size:11px; letter-spacing:.12em; text-align:left; }
+    .board td { padding:8px 6px; border-bottom:1px solid rgba(255,255,255,.06); }
+    .board tr:nth-child(1) td:first-child { color:#ffd76b; font-weight:900; } .board tr:nth-child(2) td:first-child { color:#d8dde8; font-weight:900; } .board tr:nth-child(3) td:first-child { color:#e0a070; font-weight:900; }
+    .board tr.me td { background:rgba(232,199,126,.1); }
+    .fav-black { color:#bba6ff; } .fav-underworld { color:#7ff0c6; } .fav-apollo { color:#ffd98a; } .fav-war { color:#ff8a94; }
+    .result-save { margin-top:10px; color:#a8b8d0; font-size:12px; }
+    @media (max-width:600px) { .acct-bar { margin-left:6px; gap:5px; } .acct-btn { padding:6px 9px; font-size:10px; } .brand-version { display:none; } .board th:nth-child(7),.board td:nth-child(7) { display:none; } }
   </style>
 </head>
 <body>
@@ -1208,7 +1252,7 @@
     <div class="pb-floor"></div>
   </div>
   <main class="page">
-    <div class="brand"><span class="brand-mark">⚔</span><span>神战 <span class="brand-subtitle">· DIVINE DUEL</span></span><span class="brand-version">PLAYABLE PROTOTYPE</span></div>
+    <div class="brand"><span class="brand-mark">⚔</span><span>神战 <span class="brand-subtitle">· DIVINE DUEL</span></span><span class="brand-version">PLAYABLE PROTOTYPE</span><span class="acct-bar"><button id="board-btn" class="acct-btn ghost" type="button">🏆 排行榜</button><button id="acct-btn" class="acct-btn" type="button">登录 / 注册</button></span></div>
     <section id="choose-screen">
       <header class="selection-intro">
         <div class="eyebrow">THE DIVINE ARENA</div>
@@ -1275,7 +1319,7 @@
             <div id="enemy-status" class="status-list"></div>
           </div>
         </article>
-        <div id="result-box" class="result" hidden><div class="result-card"><div class="result-kicker" id="result-kicker">DUEL COMPLETE</div><h2 id="result-title"></h2><div id="result-text" class="muted"></div><div class="result-actions"><button id="result-rematch" class="primary">再战一场</button><button id="result-select" class="secondary">返回选择</button></div></div></div>
+        <div id="result-box" class="result" hidden><div class="result-card"><div class="result-kicker" id="result-kicker">DUEL COMPLETE</div><h2 id="result-title"></h2><div id="result-text" class="muted"></div><div id="result-save" class="result-save" hidden></div><div class="result-actions"><button id="result-rematch" class="primary">再战一场</button><button id="result-select" class="secondary">返回选择</button></div></div></div>
       </div>
       <section class="log-panel panel">
         <div class="section-label"><h3>战况记录</h3><span class="muted log-sub">BATTLE LOG · 最新在上</span></div>
@@ -2488,6 +2532,7 @@
     $("result-title").textContent=result==="win"?"神域胜者":result==="loss"?"决斗结束":"同归于尽";
     $("result-text").textContent=`${game.player.name} ${game.player.hp}/${game.player.maxHp} · ${game.enemy.name} ${game.enemy.hp}/${game.enemy.maxHp}`;
     $("turn-state").textContent="对局结束";
+    window.dispatchEvent(new CustomEvent("duel:finish",{detail:{result,hero:game.player.id,enemy:game.enemy.id,rounds:game.round}}));
     $("lock-button").disabled=true;
     $("lock-button").textContent="对局结束";
     $("selected-action").textContent=result==="win"?"你赢得了这场神域决斗":result==="loss"?"你在神域决斗中落败":"双方同归于尽";
@@ -2566,6 +2611,179 @@
     $("battle-grid").style.setProperty("--ay",((e.clientY-r.top)/r.height-.5).toFixed(3));
   });
 })();
+</script>
+  <div id="acct-modal" class="acct-modal" hidden>
+    <div class="acct-card" role="dialog" aria-modal="true" aria-labelledby="acct-title">
+      <button class="acct-close" type="button" data-acct-close aria-label="关闭">×</button>
+      <div class="eyebrow">DIVINE ACCOUNT</div>
+      <h2 id="acct-title">神域账号</h2>
+      <div class="acct-tabs" role="tablist"><button type="button" data-mode="login" class="on">登录</button><button type="button" data-mode="signup">注册</button></div>
+      <form id="acct-form" novalidate>
+        <label data-for="signup">用户名<input name="username" autocomplete="username" maxlength="16" placeholder="2–16 个字符，将显示在排行榜"></label>
+        <label data-for="login signup forgot">邮箱<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        <label data-for="login signup reset">密码<input name="password" type="password" autocomplete="current-password" placeholder="至少 8 位"></label>
+        <p id="acct-msg" class="acct-msg" aria-live="polite"></p>
+        <button id="acct-submit" class="primary" type="submit">登录</button>
+        <button id="acct-forgot" class="acct-link" type="button" data-for="login">忘记密码？</button>
+        <button class="acct-link" type="button" data-for="forgot reset" data-mode-link="login">返回登录</button>
+      </form>
+      <div id="acct-profile" class="acct-profile" hidden>
+        <div class="ap-name"></div><div class="ap-mail"></div>
+        <div class="ap-stats"></div>
+        <div class="ap-recent"></div>
+        <button id="acct-logout" class="secondary" type="button">退出登录</button>
+      </div>
+    </div>
+  </div>
+  <div id="board-modal" class="acct-modal" hidden>
+    <div class="acct-card wide" role="dialog" aria-modal="true" aria-labelledby="board-title">
+      <button class="acct-close" type="button" data-acct-close aria-label="关闭">×</button>
+      <div class="eyebrow">HALL OF GODS</div>
+      <h2 id="board-title">神域排行榜</h2>
+      <div id="board-body" class="board-body">加载中…</div>
+    </div>
+  </div>
+<script type="module">
+/* ================= 神域账号 · Supabase ================= */
+// 在这里填入你的 Supabase 项目配置（Project Settings → API）。
+// 只能填 "anon / publishable" 公钥，绝对不要填 service_role 密钥。
+const SUPABASE_URL = "https://mwtizmkccxsfujzwyagc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_hjFp0fRrb8bNP3CCI9cHYA_H0gKl5nH";
+
+const $ = id => document.getElementById(id);
+const heroNames = {black:"夜魔之神·布莱克",underworld:"冥神",apollo:"太阳神·阿波罗",war:"战神"};
+const resultText = {win:"胜",loss:"负",draw:"平"};
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let sb = null, user = null, profile = null, mode = "login";
+
+function open(id){ $(id).hidden=false; $(id).querySelector("input,button:not([data-acct-close])")?.focus(); }
+function close(id){ $(id).hidden=true; }
+document.querySelectorAll("[data-acct-close]").forEach(b=>b.addEventListener("click",()=>close(b.closest(".acct-modal").id)));
+document.querySelectorAll(".acct-modal").forEach(m=>m.addEventListener("click",e=>{ if(e.target===m) close(m.id); }));
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.querySelectorAll(".acct-modal:not([hidden])").forEach(m=>close(m.id)); });
+
+function msg(t,kind=""){ const el=$("acct-msg"); el.textContent=t; el.className="acct-msg "+kind; }
+function setMode(m){
+  mode=m; msg("");
+  document.querySelectorAll(".acct-tabs [data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===m));
+  document.querySelector(".acct-tabs").hidden = (m==="forgot"||m==="reset");
+  document.querySelectorAll("#acct-form [data-for]").forEach(el=>{ el.hidden=!el.dataset.for.split(" ").includes(m); });
+  const pw=$("acct-form").password; pw.autocomplete = m==="login" ? "current-password" : "new-password";
+  $("acct-submit").textContent = {login:"登录",signup:"注册并登录",forgot:"发送重置邮件",reset:"设置新密码"}[m];
+  $("acct-title").textContent = {login:"神域账号",signup:"创建神域账号",forgot:"找回密码",reset:"设置新密码"}[m];
+}
+document.querySelectorAll(".acct-tabs [data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+$("acct-forgot").addEventListener("click",()=>setMode("forgot"));
+document.querySelector("[data-mode-link]").addEventListener("click",()=>setMode("login"));
+
+function renderButton(){
+  const b=$("acct-btn");
+  if(!sb){ b.textContent="登录（未配置）"; b.title="尚未配置 Supabase，当前为游客模式"; return; }
+  b.textContent = user ? `👤 ${profile?.username||"玩家"}` : "登录 / 注册";
+  b.classList.toggle("signed",!!user);
+}
+async function loadProfile(){
+  if(!user){ profile=null; renderButton(); return; }
+  const {data}=await sb.from("profiles").select("username,created_at,last_login").eq("id",user.id).maybeSingle();
+  profile=data; renderButton();
+}
+async function showProfile(){
+  $("acct-form").hidden=true; document.querySelector(".acct-tabs").hidden=true; $("acct-profile").hidden=false;
+  $("acct-title").textContent="我的神域档案";
+  const pr=$("acct-profile");
+  pr.querySelector(".ap-name").textContent=profile?.username||"玩家";
+  pr.querySelector(".ap-mail").textContent=user.email||"";
+  pr.querySelector(".ap-stats").textContent="读取战绩中…"; pr.querySelector(".ap-recent").innerHTML="";
+  const {data,error}=await sb.from("matches").select("hero,enemy,result,rounds,created_at").order("created_at",{ascending:false}).limit(200);
+  if(error){ pr.querySelector(".ap-stats").textContent="战绩读取失败"; return; }
+  const n=data.length, w=data.filter(x=>x.result==="win").length, l=data.filter(x=>x.result==="loss").length, d=n-w-l;
+  pr.querySelector(".ap-stats").innerHTML=`<b>${n}</b> 局 · <b class="w">${w}</b> 胜 <b class="l">${l}</b> 负 <b>${d}</b> 平 · 胜率 <b>${n?Math.round(100*w/n):0}%</b>`;
+  pr.querySelector(".ap-recent").innerHTML = data.slice(0,6).map(m=>`<div class="ar-row r-${m.result}"><span>${resultText[m.result]}</span>${esc(heroNames[m.hero]||m.hero)} <i>vs</i> ${esc(heroNames[m.enemy]||m.enemy)}<em>${m.rounds} 回合</em></div>`).join("") || '<div class="ar-empty">还没有对局记录，去神域打一场吧。</div>';
+}
+function showForm(m="login"){ $("acct-form").hidden=false; $("acct-profile").hidden=true; setMode(m); }
+
+$("acct-btn").addEventListener("click",()=>{
+  if(!sb){ alert("登录功能尚未配置：请在 index.html 中填入 Supabase 项目地址和 anon 公钥。当前可以游客身份正常游戏。"); return; }
+  user ? showProfile() : showForm("login");
+  open("acct-modal");
+});
+$("acct-logout").addEventListener("click",async()=>{ await sb.auth.signOut(); close("acct-modal"); });
+
+$("acct-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.target, email=f.email.value.trim(), password=f.password.value, username=f.username.value.trim();
+  const btn=$("acct-submit"); btn.disabled=true;
+  try {
+    if(mode==="signup"){
+      if(!/^[\p{L}\p{N}_\-·]{2,16}$/u.test(username)) return msg("用户名需为 2–16 个字符，只能包含文字、数字、下划线或连字符。","err");
+      if(!/^\S+@\S+\.\S+$/.test(email)) return msg("请输入有效的邮箱。","err");
+      if(password.length<8) return msg("密码至少 8 位。","err");
+      const {data:taken}=await sb.from("profiles").select("id").eq("username",username).maybeSingle();
+      if(taken) return msg("这个用户名已经被使用了。","err");
+      const {data,error}=await sb.auth.signUp({email,password,options:{data:{username},emailRedirectTo:location.origin+location.pathname}});
+      if(error) return msg(/registered|exists/i.test(error.message)?"这个邮箱已经注册过了，请直接登录。":/username|unique|duplicate/i.test(error.message)?"这个用户名已经被使用了。":"注册失败："+error.message,"err");
+      if(!data.session){ msg("注册成功！请到邮箱点击验证链接，验证后即可登录。","ok"); return; }
+      msg("注册成功，已登录。","ok"); setTimeout(()=>close("acct-modal"),700);
+    } else if(mode==="login"){
+      const {error}=await sb.auth.signInWithPassword({email,password});
+      if(error) return msg(/confirm/i.test(error.message)?"邮箱还没有验证，请先到邮箱点击验证链接。":"邮箱或密码不正确。","err");
+      msg("登录成功。","ok"); setTimeout(()=>close("acct-modal"),500);
+    } else if(mode==="forgot"){
+      if(!/^\S+@\S+\.\S+$/.test(email)) return msg("请输入注册时的邮箱。","err");
+      const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+      msg(error?"发送失败，请稍后再试。":"如果该邮箱已注册，重置链接已发送，请查收邮件。",error?"err":"ok");
+    } else if(mode==="reset"){
+      if(password.length<8) return msg("新密码至少 8 位。","err");
+      const {error}=await sb.auth.updateUser({password});
+      if(error) return msg("修改失败："+error.message,"err");
+      msg("密码已更新，已为你登录。","ok"); history.replaceState(null,"",location.pathname); setTimeout(()=>close("acct-modal"),900);
+    }
+  } finally { btn.disabled=false; }
+});
+
+/* ---- 战绩上传 ---- */
+window.addEventListener("duel:finish",async e=>{
+  const box=$("result-save"); if(!box) return;
+  box.hidden=false;
+  if(!sb){ box.hidden=true; return; }
+  if(!user){ box.innerHTML='游客模式：本局战绩未保存。<button type="button" class="acct-link inline" id="rs-login">登录后记录战绩</button>'; $("rs-login").onclick=()=>{showForm("login");open("acct-modal");}; return; }
+  const {hero,enemy,result,rounds}=e.detail;
+  box.textContent="正在保存战绩…";
+  const {error}=await sb.from("matches").insert({user_id:user.id,hero,enemy,result,rounds:Math.max(1,Math.min(500,rounds|0))});
+  box.textContent = error ? "战绩保存失败（网络问题），本局未记录。" : `✓ 战绩已记录到 ${profile?.username||"你的"} 的神域档案`;
+});
+document.getElementById("result-rematch")?.addEventListener("click",()=>{ $("result-save").hidden=true; });
+
+/* ---- 排行榜 ---- */
+$("board-btn").addEventListener("click",async()=>{
+  open("board-modal");
+  const body=$("board-body");
+  if(!sb){ body.textContent="排行榜需要先配置 Supabase。"; return; }
+  body.textContent="加载中…";
+  const {data,error}=await sb.from("leaderboard").select("*").order("wins",{ascending:false}).order("win_rate",{ascending:false}).limit(50);
+  if(error){ body.textContent="排行榜加载失败，请稍后再试。"; return; }
+  if(!data.length){ body.textContent="还没有人上榜，快去打第一场！"; return; }
+  body.innerHTML=`<table class="board"><thead><tr><th>#</th><th>神使</th><th>胜</th><th>负</th><th>平</th><th>胜率</th><th>常用神明</th></tr></thead><tbody>${
+    data.map((r,i)=>`<tr class="${profile&&r.username===profile.username?"me":""}"><td>${i+1}</td><td>${esc(r.username)}</td><td>${r.wins}</td><td>${r.losses}</td><td>${r.draws}</td><td>${r.win_rate??0}%</td><td class="fav-${esc(r.favorite_hero)}">${esc(heroNames[r.favorite_hero]||"—")}</td></tr>`).join("")
+  }</tbody></table>`;
+});
+
+/* ---- 初始化 ---- */
+setMode("login");
+if(SUPABASE_URL&&SUPABASE_ANON_KEY){
+  try {
+    const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+    sb = createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    sb.auth.onAuthStateChange(async (event,session)=>{
+      user=session?.user||null;
+      if(event==="PASSWORD_RECOVERY"){ showForm("reset"); open("acct-modal"); }
+      if(event==="SIGNED_IN"&&user) sb.from("profiles").update({last_login:new Date().toISOString()}).eq("id",user.id).then(()=>{});
+      setTimeout(loadProfile,0);
+    });
+    const {data}=await sb.auth.getSession(); user=data.session?.user||null; await loadProfile();
+  } catch(err){ console.warn("Supabase 加载失败，使用游客模式",err); sb=null; }
+}
+renderButton();
 </script>
 </body>
 </html>
