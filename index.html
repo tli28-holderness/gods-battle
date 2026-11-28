@@ -1191,6 +1191,34 @@
     .acct-modal { position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:16px; background:rgba(2,3,8,.72); backdrop-filter:blur(6px); }
     .acct-card { position:relative; width:min(420px,100%); max-height:calc(100dvh - 32px); overflow:auto; padding:26px 26px 22px; border:1px solid rgba(232,199,126,.35); border-radius:16px; background:linear-gradient(180deg,#151c2b,#0b1019); box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 40px rgba(232,199,126,.12); }
     .acct-card.wide { width:min(720px,100%); }
+    .acct-card.xwide { width:min(900px,100%); }
+    .doc-tabs { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; }
+    .doc-tabs button { padding:7px 14px; color:#aab4c6; border:1px solid rgba(232,199,126,.25); border-radius:999px; background:rgba(8,11,18,.6); font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+    .doc-tabs button.on { color:#1a1410; border-color:transparent; background:linear-gradient(135deg,#f6d995,#d9a94f); }
+    .doc-body { color:#d6dcea; font-size:14px; line-height:1.75; }
+    .doc-body h3 { margin:18px 0 6px; color:var(--gold); font-size:16px; letter-spacing:.08em; }
+    .doc-body h3:first-child { margin-top:0; }
+    .doc-body p { margin:4px 0; }
+    .doc-body ul { margin:4px 0; padding-left:20px; }
+    .doc-body li { margin:3px 0; }
+    .doc-body b { color:#f6e3b0; }
+    .doc-body .tip { margin:10px 0; padding:9px 12px; border-left:3px solid var(--gold); border-radius:6px; background:rgba(232,199,126,.08); font-size:13px; }
+    .doc-body table { width:100%; margin:8px 0; border-collapse:collapse; font-size:13px; }
+    .doc-body th,.doc-body td { padding:6px 9px; text-align:left; border-bottom:1px solid rgba(255,255,255,.08); vertical-align:top; }
+    .doc-body th { color:#8f9bb0; font-size:11px; letter-spacing:.12em; }
+    .doc-body .scroll-x { overflow-x:auto; }
+    .codex-head { display:flex; gap:16px; align-items:center; margin-bottom:12px; }
+    .codex-head img { width:112px; height:112px; flex:none; object-fit:cover; object-position:top; border:1px solid rgba(232,199,126,.4); border-radius:14px; background:#0a0e16; }
+    .codex-head h3 { margin:0 0 4px; font-size:20px; }
+    .codex-chip { display:inline-block; margin:0 6px 4px 0; padding:1px 9px; color:var(--gold); border:1px solid rgba(232,199,126,.35); border-radius:999px; font-size:11px; font-weight:800; }
+    .skill-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; margin-top:8px; }
+    .skill-card { padding:10px 12px; border:1px solid rgba(255,255,255,.1); border-radius:10px; background:rgba(255,255,255,.035); }
+    .skill-card b.nm { display:block; color:#f6e3b0; font-size:14px; }
+    .skill-card .sd { color:#aab4c6; font-size:12.5px; line-height:1.55; }
+    .skill-card .sn { margin-top:4px; color:#8fa0bd; font-size:12px; line-height:1.5; }
+    .skill-card.ult { border-color:rgba(232,199,126,.55); background:linear-gradient(160deg,rgba(232,199,126,.14),rgba(255,255,255,.03)); }
+    .skill-card .ult-badge { margin-left:6px; padding:0 7px; color:#1a1410; border-radius:999px; background:var(--gold); font-size:10px; font-weight:900; letter-spacing:.08em; }
+    @media (max-width:600px) { .codex-head img { width:84px; height:84px; } }
     .acct-card h2 { margin:4px 0 16px; font-size:22px; letter-spacing:.1em; }
     .acct-close { position:absolute; top:10px; right:12px; width:32px; height:32px; color:#a8b8d0; border:0; border-radius:50%; background:none; font-size:22px; cursor:pointer; }
     .acct-close:hover { color:#fff; background:rgba(255,255,255,.08); }
@@ -1252,7 +1280,7 @@
     <div class="pb-floor"></div>
   </div>
   <main class="page">
-    <div class="brand"><span class="brand-mark">⚔</span><span>神战 <span class="brand-subtitle">· DIVINE DUEL</span></span><span class="brand-version">PLAYABLE PROTOTYPE</span><span class="acct-bar"><button id="board-btn" class="acct-btn ghost" type="button">🏆 排行榜</button><button id="acct-btn" class="acct-btn" type="button">登录 / 注册</button></span></div>
+    <div class="brand"><span class="brand-mark">⚔</span><span>神战 <span class="brand-subtitle">· DIVINE DUEL</span></span><span class="brand-version">PLAYABLE PROTOTYPE</span><span class="acct-bar"><button id="rules-btn" class="acct-btn ghost" type="button">📖 规则</button><button id="codex-btn" class="acct-btn ghost" type="button">🗡 角色图鉴</button><button id="board-btn" class="acct-btn ghost" type="button">🏆 排行榜</button><button id="acct-btn" class="acct-btn" type="button">登录 / 注册</button></span></div>
     <section id="choose-screen">
       <header class="selection-intro">
         <div class="eyebrow">THE DIVINE ARENA</div>
@@ -2610,6 +2638,152 @@
     $("battle-grid").style.setProperty("--ax",((e.clientX-r.left)/r.width-.5).toFixed(3));
     $("battle-grid").style.setProperty("--ay",((e.clientY-r.top)/r.height-.5).toFixed(3));
   });
+
+  /* ================= 规则介绍 & 角色图鉴 ================= */
+  const rulesPages = {
+    basic:`
+      <h3>目标</h3>
+      <p>与 AI 一对一决斗，先把对手生命降到 <b>0</b> 的一方获胜。双方同一回合同时倒下为<b>平局</b>。没有回合数上限。</p>
+      <h3>初始状态</h3>
+      <ul><li>每位神明生命 <b>10</b>，气 <b>0</b>，没有护盾。</li>
+      <li><b>第 1 回合双方固定“聚气”</b>（气 +1），不能出招也不能用技能。</li></ul>
+      <h3>回合流程</h3>
+      <ul><li>每回合你从“基础行动”和“角色技能”中选 <b>1 个行动</b>并点击“锁定行动”。</li>
+      <li>AI 同时做出选择，行动<b>揭晓后同时结算</b>——你看不到 AI 本回合出什么（除非 AI 拥有“先手选择”，见状态效果）。</li>
+      <li>气会<b>跨回合保留</b>；护盾、格挡、无敌在<b>本回合结束时清零</b>，不会留到下一回合。</li></ul>
+      <h3>资源</h3>
+      <ul><li><b>气</b>：攻击和护盾类基础行动需要消耗。通过“聚气”每次 +1（战神的“不灭斗气”一次 +3）。</li>
+      <li><b>护盾</b>：只存在于当前回合，只会吸收<b>一次</b>受到的伤害。</li>
+      <li><b>格挡</b>：当前回合内减免伤害，可以连续抵挡多次直到用完。</li>
+      <li><b>技能</b>：多数技能整场只能使用 <b>1 次</b>；个别技能标有可用次数（例如惩戒射击 5 次、灵魂干涉 2 次）。</li></ul>
+      <div class="tip">每次对局随机从你没选的三位神明中抽一位作为 AI 对手。游客可以游玩，但不会记录战绩；登录后胜负会进入个人档案和排行榜。</div>`,
+    actions:`
+      <h3>基础行动（所有神明通用）</h3>
+      <div class="scroll-x"><table>
+        <tr><th>名称</th><th>消耗</th><th>效果</th></tr>
+        <tr><td>聚气</td><td>0</td><td>气 +1</td></tr>
+        <tr><td>单拳 / 双拳</td><td>1 / 2 气</td><td>普伤 1 / 2</td></tr>
+        <tr><td>单劈 / 双劈</td><td>3 / 4 气</td><td>普伤 3 / 4</td></tr>
+        <tr><td>天眼</td><td>5 气</td><td>普伤 5</td></tr>
+        <tr><td>单防</td><td>0</td><td>护盾 +2</td></tr>
+        <tr><td>双防 / 裂防</td><td>1 / 2 气</td><td>护盾 +3 / +4</td></tr>
+        <tr><td>喷</td><td>3 气</td><td>护盾 +5</td></tr>
+        <tr><td>金龙之罩</td><td>4 气</td><td>护盾 +7</td></tr>
+        <tr><td>驱无</td><td>5 气</td><td>护盾 +9</td></tr>
+      </table></div>
+      <h3>角色技能</h3>
+      <p>每位神明有自己的技能组，<b>不消耗气</b>，但有使用次数限制，且第 1 回合不能使用。详见“角色图鉴”。</p>
+      <h3>被动效果</h3>
+      <p>每位神明有一个被动，自动生效，不占用行动。</p>`,
+    order:`
+      <h3>一个回合如何结算</h3>
+      <ol style="margin:4px 0;padding-left:20px">
+        <li><b>行动检定</b>：处于控制、恐惧、压制状态时行动失败；处于沉默时技能失败（基础行动仍可用）。解除负面的“斗志复燃”和“堕落复仇杀”不受此限制。</li>
+        <li><b>优先行动</b>：带“技能生效前命中”的技能（夜袭）最先结算，此时对手尚未获得本回合的护盾和无敌，<b>能直接打穿对手的防御</b>。若因此击倒对手，对手本回合的行动不会执行。</li>
+        <li><b>双方自身效果</b>：消耗气、获得护盾/格挡/无敌、恢复生命、施加虚弱等。</li>
+        <li><b>伤害抵消</b>：双方同类型的伤害先互相抵消（见“伤害与防御”）。</li>
+        <li><b>伤害结算</b>：剩余伤害依次经过防御，最后扣生命。双方伤害视为同时发生，所以可能同归于尽。</li>
+        <li><b>追加效果</b>：吸血、控制/恐惧附加、堕落复仇杀的追加真伤、地狱冥魂震余震、千裂拳标记追加伤害等。</li>
+        <li><b>回合收尾</b>：护盾、格挡、无敌清零；各种状态的剩余回合数 −1。</li>
+      </ol>
+      <div class="tip">控制、恐惧是在本回合收尾时附加的，因此从<b>下一回合</b>开始影响对手的行动。</div>`,
+    damage:`
+      <h3>四种伤害类型</h3>
+      <div class="scroll-x"><table>
+        <tr><th>类型</th><th>来源</th><th>特点</th></tr>
+        <tr><td><b>普伤</b></td><td>基础攻击（单拳～天眼）、混沌狂击</td><td>只与对手的普伤互相抵消</td></tr>
+        <tr><td><b>物伤</b></td><td>多数角色技能</td><td>只与对手的物伤互相抵消</td></tr>
+        <tr><td><b>法伤</b></td><td>阿波罗的攻击</td><td>只与对手的法伤互相抵消</td></tr>
+        <tr><td><b>真伤</b></td><td>魔眼、被动追加、堕落复仇杀追加</td><td>不能被抵消，<b>无视护盾</b></td></tr>
+      </table></div>
+      <h3>伤害抵消（同类对撞）</h3>
+      <ul><li><b>普伤对普伤</b>：数值大的一方把对方的普伤全部吞噬，自己的伤害<b>完整保留</b>；数值相等则双方全部抵消。</li>
+      <li><b>物伤对物伤、法伤对法伤</b>：双方总量相减，较大的一方剩余部分继续结算；相等则全部抵消。</li>
+      <li>不同类型之间<b>不会</b>互相抵消（例如你的普伤打不掉对手的物伤）。</li></ul>
+      <h3>防御结算顺序</h3>
+      <ol style="margin:4px 0;padding-left:20px">
+        <li><b>幽幻之盾</b>：本回合第一次超过 3 点的伤害被完全抵挡。</li>
+        <li><b>无敌</b>：所有伤害无效。</li>
+        <li><b>技能免疫</b>：来自技能的伤害无效。</li>
+        <li><b>格挡</b>：每点格挡抵挡 1 点伤害，可抵挡多次。</li>
+        <li><b>护盾</b>：吸收最多等同护盾值的伤害，但<b>只对一次攻击生效</b>，之后立即消失，多段攻击的后续段数不受影响。真伤无视护盾。</li>
+        <li>剩余伤害扣除生命。</li>
+      </ol>
+      <h3>穿透</h3>
+      <p>带“穿透 N”的攻击会让格挡和护盾少吸收 N 点伤害（冥神的混沌狂击、地狱冥魂震带有穿透 1）。</p>
+      <div class="tip">多段攻击（如千裂拳 1×4）对付护盾非常有效——护盾只能挡住第一段。反过来，面对多段攻击，格挡比护盾更可靠。</div>`,
+    status:`
+      <div class="scroll-x"><table>
+        <tr><th>状态</th><th>效果</th><th>备注</th></tr>
+        <tr><td><b>无敌</b></td><td>本回合所有伤害无效</td><td>回合结束消失</td></tr>
+        <tr><td><b>控制 / 压制</b></td><td>下一回合行动失败</td><td>施加条件见下方</td></tr>
+        <tr><td><b>恐惧</b></td><td>下一回合行动失败；冥神攻击恐惧中的对手时额外追加 3 点真伤</td><td>魔眼、冥神被动可施加</td></tr>
+        <tr><td><b>沉默</b></td><td>无法使用角色技能，仍可使用基础行动</td><td></td></tr>
+        <tr><td><b>虚弱</b></td><td>受影响者造成的每一段伤害 −1（最低为 0）</td><td>持续数回合</td></tr>
+        <tr><td><b>技能免疫</b></td><td>本回合免疫技能伤害</td><td>黑暗抹杀</td></tr>
+        <tr><td><b>先手选择</b></td><td>拥有者可以在对手锁定之后再选择行动；AI 拥有先手时，你能看到它选了什么</td><td>黎明前夜</td></tr>
+        <tr><td><b>蓄力 / 强化</b></td><td>增加后续攻击的伤害</td><td>状态栏会显示剩余次数</td></tr>
+      </table></div>
+      <h3>施加控制 / 恐惧的条件</h3>
+      <p>控制、恐惧等附加效果只有在目标<b>没有护盾、没有无敌、没有技能免疫</b>，且<b>攻击确实造成了伤害</b>时才会生效。所以对手举盾时，这类技能会失效。</p>
+      <h3>解除</h3>
+      <p>“斗志复燃”可以解除控制、恐惧、虚弱、沉默、压制，并且即使身处这些状态也能使用。“堕落复仇杀”释放时无视负面效果。</p>`,
+    tips:`
+      <h3>基础策略</h3>
+      <ul><li><b>前期聚气</b>：气是爆发的本钱，但一直聚气会被对手先手压制，要根据对手血量和气量判断。</li>
+      <li><b>读对手</b>：对手气不够时无法攻击，只能聚气或防御；此时你的护盾是浪费，进攻或聚气更划算。</li>
+      <li><b>普伤吞噬</b>：双方都用普攻时，气更多、伤害更高的一方才会真正造成伤害。</li>
+      <li><b>无敌回合</b>：圣光普照、地狱冥魂震、战神放技能等无敌回合，是反打对手重击的好时机。</li>
+      <li><b>别忘了平局</b>：双方同一回合血量都归零是平局，在残血时要留意对手的爆发。</li></ul>
+      <h3>常见问题</h3>
+      <ul><li><b>按钮灰了？</b> 气不够，或第 1 回合只能聚气，或技能次数已用尽。</li>
+      <li><b>为什么没造成伤害？</b> 可能被无敌、护盾、格挡抵挡，或被对手同类型伤害抵消，战斗日志里会逐条说明。</li>
+      <li><b>战斗日志</b>：在战斗界面下方，记录每回合的完整结算过程，遇到不理解的结果请先看这里。</li></ul>`
+  };
+  const codexInfo = {
+    black:{title:"THE SHADOW REAPER",style:"先手突袭型。擅长用优先行动和高额物伤压制，血线低的对手会被被动持续追伤。",
+      notes:{night:"优先行动：先于对手的护盾和无敌结算，是克制防守的利器。",eye:"真伤无视护盾；命中后令对手恐惧（对手举盾时不生效）。",orb:"单段 3 点物伤，容易与对手的物伤对撞。",shadow:"3 段 1 点物伤，对付单次护盾效果好。",darkkill:"4 点物伤，同时本回合免疫技能伤害。",resolve:"解除所有负面状态，被控制时的解药。",dawn:"让对手之后 2 回合先出招，你能后手应对。",phantom:"本回合无敌，并留下可挡一次大于 3 点伤害的护符。",double:"护盾 3，并积蓄 3 点蓄力伤害（当回合没有其他攻击时会立即打出 3 点物伤）。",revenge:"终极技：5 点物伤，按造成伤害的一半追加真伤，释放期间无敌，无视自身负面状态。"},
+      ult:["revenge"]},
+    underworld:{title:"LORD OF THE UNDERWORLD",style:"恐惧追击型。用控制和恐惧压制对手，再用连段爆发收割。",
+      notes:{blades:"2 段 2 点物伤。",hell:"2 点物伤并按造成的伤害吸取生命。",interfere:"令对手控制，限用 2 次；对手举盾时会落空。",gather:"下一次攻击 +2，并使对手虚弱 2 回合。",mind:"下一次攻击伤害翻倍，并使对手虚弱 1 回合。",chaos:"普伤 4、穿透 1。属于普伤，会与对手的普伤互相吞噬。",soulquake:"终极技：本回合无敌，3 点物伤（穿透 1）；随后 3 回合，每回合追加 1 点物伤并恢复 2 点生命。"},
+      ult:["soulquake"]},
+    apollo:{title:"THE SUN ARCHER",style:"远程法术型。普攻也是法伤，并且技能越放越省气。",
+      notes:{radiance:"2 段 3 点法伤，总计 6 点，是主要爆发。",bow:"终极技：2 点物伤，同时获得护盾 3、格挡 1，攻守兼备。",heat:"5 点法伤，命中后使对手受控制。",judgement:"3 点法伤，可连续使用 5 次，是稳定的持续输出。",light:"本回合无敌，恢复 4 点生命，并使对手虚弱 2 回合。"},
+      ult:["bow"]},
+    war:{title:"GOD OF WAR",style:"技能无敌的连拳爆发型。放技能就是安全回合，靠强化普攻打出高伤害。",
+      notes:{warqi:"一次获得 3 点气，并因被动无敌，可以安全地快速攒气。",thousand:"4 段 1 点物伤，并标记自己：下一次基础攻击追加 1 点物伤。",slash:"2 段 2 点物伤。",soul:"终极技：接下来 3 次基础攻击伤害翻倍，配合天眼等高消耗攻击效果惊人。",recover:"恢复 4 点生命，同样无敌。"},
+      ult:["soul"]}
+  };
+  document.addEventListener("DOMContentLoaded",()=>{
+  function setupDocModal(btnId, modalId){
+    $(btnId).addEventListener("click",()=>{ $(modalId).hidden=false; $(modalId).querySelector(".doc-tabs button.on")?.focus(); });
+  }
+  function showRules(t){
+    $("rules-body").innerHTML=rulesPages[t]; $("rules-body").scrollTop=0;
+    $("rules-tabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  }
+  $("rules-tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]"); if(b)showRules(b.dataset.t);});
+  function showCodex(id){
+    const h=heroes[id], info=codexInfo[id];
+    $("codex-tabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+    const skills=h.skills.map(([sid,name,desc,ef])=>{
+      const isUlt=info.ult.includes(sid);
+      const uses=ef.uses?`可用 ${ef.uses} 次`:"限用 1 次";
+      return `<div class="skill-card${isUlt?" ult":""}"><b class="nm">${name}${isUlt?`<span class="ult-badge">终极</span>`:""}</b><div class="sd">${desc} · ${uses}</div><div class="sn">${info.notes[sid]||""}</div></div>`;
+    }).join("");
+    $("codex-body").innerHTML=`
+      <div class="codex-head"><img src="assets/hero-${id}.webp" alt="" onerror="this.remove()"><div>
+        <h3>${h.name}</h3><div><span class="codex-chip">${info.title}</span><span class="codex-chip">${h.hp} HP</span><span class="codex-chip">${h.tagline}</span></div>
+        <p>${info.style}</p></div></div>
+      <h3>被动</h3><p>${h.passive}</p>
+      <h3>技能（${h.skills.length}）</h3><div class="skill-grid">${skills}</div>
+      <p class="tip">所有神明还可使用通用的基础行动（聚气、拳劈、护盾类），详见“规则 → 行动一览”。带“终极”标记的技能拥有专属电影演出。</p>`;
+  }
+  $("codex-tabs").innerHTML=heroIds.map(id=>`<button type="button" data-id="${id}">${heroes[id].icon} ${heroes[id].short}</button>`).join("");
+  $("codex-tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-id]"); if(b)showCodex(b.dataset.id);});
+  setupDocModal("rules-btn","rules-modal"); setupDocModal("codex-btn","codex-modal");
+  showRules("basic"); showCodex(heroIds[0]);
+  });
 })();
 </script>
   <div id="acct-modal" class="acct-modal" hidden>
@@ -2633,6 +2807,31 @@
         <div class="ap-recent"></div>
         <button id="acct-logout" class="secondary" type="button">退出登录</button>
       </div>
+    </div>
+  </div>
+  <div id="rules-modal" class="acct-modal" hidden>
+    <div class="acct-card xwide" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+      <button class="acct-close" type="button" data-acct-close aria-label="关闭">×</button>
+      <div class="eyebrow">HOW TO PLAY</div>
+      <h2 id="rules-title">游戏规则</h2>
+      <div class="doc-tabs" id="rules-tabs" role="tablist">
+        <button type="button" data-t="basic" class="on">基础规则</button>
+        <button type="button" data-t="actions">行动一览</button>
+        <button type="button" data-t="order">回合结算</button>
+        <button type="button" data-t="damage">伤害与防御</button>
+        <button type="button" data-t="status">状态效果</button>
+        <button type="button" data-t="tips">新手提示</button>
+      </div>
+      <div class="doc-body" id="rules-body"></div>
+    </div>
+  </div>
+  <div id="codex-modal" class="acct-modal" hidden>
+    <div class="acct-card xwide" role="dialog" aria-modal="true" aria-labelledby="codex-title">
+      <button class="acct-close" type="button" data-acct-close aria-label="关闭">×</button>
+      <div class="eyebrow">CODEX OF GODS</div>
+      <h2 id="codex-title">角色图鉴</h2>
+      <div class="doc-tabs" id="codex-tabs" role="tablist"></div>
+      <div class="doc-body" id="codex-body"></div>
     </div>
   </div>
   <div id="board-modal" class="acct-modal" hidden>
