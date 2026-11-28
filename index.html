@@ -1075,7 +1075,7 @@
     /* ================= Pantheon hall · character selection ================= */
     #choose-screen { --H:clamp(440px,calc(100dvh - 340px),680px); }
     .pantheon-bg { position:fixed; inset:0; z-index:0; display:none; overflow:hidden; pointer-events:none; background:#04060c; }
-    body:has(#choose-screen:not([hidden])) .pantheon-bg { display:block; }
+    body:has(#choose-screen:not([hidden])) .pantheon-bg,body:has(#mode-screen:not([hidden])) .pantheon-bg,body:has(#lobby-screen:not([hidden])) .pantheon-bg { display:block; }
     .pantheon-bg > * { position:absolute; }
     .pb-sky { inset:0; background:radial-gradient(ellipse 90% 60% at 50% 30%,#1b2550 0%,#0c1230 40%,#05070f 75%); }
     .pb-nebula { inset:0; background:radial-gradient(ellipse 34% 26% at 22% 36%,rgba(124,80,220,.28),transparent 70%),radial-gradient(ellipse 30% 24% at 50% 30%,rgba(60,160,190,.2),transparent 70%),radial-gradient(ellipse 32% 26% at 78% 34%,rgba(230,90,80,.16),transparent 70%),radial-gradient(ellipse 50% 22% at 50% 52%,rgba(240,200,120,.1),transparent 70%); filter:blur(8px); animation:nebulaDrift 40s ease-in-out infinite alternate; }
@@ -1219,6 +1219,63 @@
     .skill-card.ult { border-color:rgba(232,199,126,.55); background:linear-gradient(160deg,rgba(232,199,126,.14),rgba(255,255,255,.03)); }
     .skill-card .ult-badge { margin-left:6px; padding:0 7px; color:#1a1410; border-radius:999px; background:var(--gold); font-size:10px; font-weight:900; letter-spacing:.08em; }
     @media (max-width:600px) { .codex-head img { width:84px; height:84px; } }
+    /* ---- 语言切换 ---- */
+    .lang-switch { display:inline-flex; align-items:center; gap:2px; padding:3px; border:1px solid rgba(232,199,126,.4); border-radius:999px; background:rgba(8,11,18,.6); }
+    .lang-switch .ls-label { padding:0 8px 0 10px; color:#aab4c6; font-size:11px; font-weight:800; letter-spacing:.06em; white-space:nowrap; }
+    .lang-switch button { padding:5px 11px; color:#e8c77e; border:0; border-radius:999px; background:transparent; font:inherit; font-size:12px; font-weight:900; cursor:pointer; }
+    .lang-switch button[aria-pressed="true"] { color:#1a1410; background:linear-gradient(135deg,#f6d995,#d9a94f); }
+    @media (max-width:760px) { .lang-switch .ls-label { display:none; } }
+    html[lang="en"] .combat-number.damage::after { content:"HIT"; }
+    html[lang="en"] .combat-number.heal::after { content:"HEAL"; }
+    html[lang="en"] .hero-passive::before { content:"PASSIVE"; }
+    html[lang="en"] .action-button.active:not(:disabled)::after { content:"SELECTED"; }
+    html[lang="en"] .action-button:disabled[data-reason=""]::after { content:"LOCKED"; }
+    html[lang="en"] .action-button.active:disabled::after { content:"LOCKED IN"; }
+    html[lang="en"] .control.is-locked #lock-button::after { content:"LOCKED · RESOLVING"; }
+    html[lang="en"] body { letter-spacing:normal; }
+    /* ---- 模式选择 / 在线大厅 ---- */
+    #mode-screen,#lobby-screen { position:relative; z-index:1; padding-top:clamp(12px,4vh,48px); }
+    .mode-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,2.4vw,32px); max-width:900px; margin:clamp(18px,5vh,56px) auto 0; }
+    .mode-card { position:relative; display:flex; flex-direction:column; gap:8px; min-height:240px; padding:28px 26px; text-align:left; color:#e8edf5; border:1.5px solid rgba(232,199,126,.4); border-radius:16px; background:linear-gradient(165deg,rgba(28,36,56,.92),rgba(10,14,24,.92)); box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08); font:inherit; cursor:pointer; transition:transform .22s,box-shadow .22s,border-color .22s; overflow:hidden; }
+    .mode-card::after { content:""; position:absolute; inset:0; background:radial-gradient(circle at 80% 0%,rgba(232,199,126,.18),transparent 60%); pointer-events:none; }
+    .mode-card:hover,.mode-card:focus-visible { transform:translateY(-5px); border-color:var(--gold); box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 40px rgba(232,199,126,.22); outline:none; }
+    .mode-card .mc-icon { font-size:46px; line-height:1; }
+    .mode-card .mc-en { color:var(--gold); font-size:11px; font-weight:800; letter-spacing:.24em; }
+    .mode-card h2 { margin:0; font-size:28px; letter-spacing:.12em; }
+    .mode-card p { margin:0; color:#aab4c6; font-size:14px; line-height:1.65; }
+    .mode-card .mc-tag { margin-top:auto; color:#8fa0bd; font-size:12px; }
+    .mode-card.online { border-color:rgba(120,200,255,.45); }
+    .mode-card.online .mc-en { color:#8fd3ff; }
+    .mode-card.online::after { background:radial-gradient(circle at 80% 0%,rgba(120,200,255,.2),transparent 60%); }
+    .mode-card.online:hover,.mode-card.online:focus-visible { border-color:#8fd3ff; box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 40px rgba(120,200,255,.25); }
+    #mode-back { position:absolute; left:0; top:0; }
+    #choose-screen .selection-intro { position:relative; }
+    .lobby { max-width:760px; margin:18px auto 0; padding:20px 22px; border:1px solid rgba(232,199,126,.35); border-radius:16px; background:linear-gradient(180deg,rgba(21,28,43,.94),rgba(11,16,25,.94)); box-shadow:0 24px 70px rgba(0,0,0,.5); }
+    .lobby-me { display:flex; align-items:center; gap:14px; }
+    .lobby-me img { width:64px; height:64px; object-fit:cover; object-position:top; border:1px solid rgba(232,199,126,.4); border-radius:12px; background:#0a0e16; }
+    .lobby-me b { font-size:17px; }
+    .lobby-me small { display:block; color:#8fa0bd; font-size:12px; }
+    .lobby-actions { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 8px; }
+    .lobby-actions .primary { padding:13px 22px; }
+    .lobby-actions .secondary { padding:13px 18px; color:#e8edf5; border:1px solid rgba(255,255,255,.2); border-radius:11px; background:rgba(255,255,255,.06); font:inherit; font-weight:800; }
+    .lobby-status { min-height:22px; color:#a8b8d0; font-size:13px; }
+    .lobby-status.err { color:#ff8a8a; }
+    .lobby-status.searching::before { content:""; display:inline-block; width:10px; height:10px; margin-right:8px; border:2px solid var(--gold); border-top-color:transparent; border-radius:50%; animation:lobbyspin .9s linear infinite; vertical-align:-1px; }
+    @keyframes lobbyspin { to { transform:rotate(360deg); } }
+    .lobby h3 { margin:16px 0 8px; color:var(--gold); font-size:15px; letter-spacing:.1em; }
+    .lobby-list { display:grid; gap:8px; max-height:300px; overflow:auto; }
+    .lp-row { display:flex; align-items:center; gap:12px; padding:9px 12px; border:1px solid rgba(255,255,255,.1); border-radius:10px; background:rgba(255,255,255,.04); }
+    .lp-name { flex:1; font-weight:800; }
+    .lp-hero { color:#8fa0bd; font-size:12px; }
+    .lp-st { font-size:12px; color:#9ef0c8; }
+    .lp-st.searching { color:#ffd36b; }
+    .lp-row button { padding:6px 14px; color:#1a1410; border:0; border-radius:999px; background:linear-gradient(135deg,#f6d995,#d9a94f); font:inherit; font-size:12px; font-weight:900; cursor:pointer; }
+    .lp-row button:disabled { opacity:.45; cursor:not-allowed; }
+    .lobby-empty { padding:14px; color:#7f8ba0; font-size:13px; text-align:center; }
+    .invite-btns { display:flex; gap:10px; margin-top:14px; }
+    .invite-btns .primary { flex:1; padding:12px; }
+    .invite-btns .secondary { flex:1; padding:12px; color:#e8edf5; border:1px solid rgba(255,255,255,.2); border-radius:11px; background:rgba(255,255,255,.06); font:inherit; font-weight:800; cursor:pointer; }
+    @media (max-width:640px) { .mode-grid { grid-template-columns:1fr; } .mode-card { min-height:170px; } }
     .acct-card h2 { margin:4px 0 16px; font-size:22px; letter-spacing:.1em; }
     .acct-close { position:absolute; top:10px; right:12px; width:32px; height:32px; color:#a8b8d0; border:0; border-radius:50%; background:none; font-size:22px; cursor:pointer; }
     .acct-close:hover { color:#fff; background:rgba(255,255,255,.08); }
@@ -1280,9 +1337,47 @@
     <div class="pb-floor"></div>
   </div>
   <main class="page">
-    <div class="brand"><span class="brand-mark">⚔</span><span>神战 <span class="brand-subtitle">· DIVINE DUEL</span></span><span class="brand-version">PLAYABLE PROTOTYPE</span><span class="acct-bar"><button id="rules-btn" class="acct-btn ghost" type="button">📖 规则</button><button id="codex-btn" class="acct-btn ghost" type="button">🗡 角色图鉴</button><button id="board-btn" class="acct-btn ghost" type="button">🏆 排行榜</button><button id="acct-btn" class="acct-btn" type="button">登录 / 注册</button></span></div>
-    <section id="choose-screen">
+    <div class="brand"><span class="brand-mark">⚔</span><span>神战 <span class="brand-subtitle">· DIVINE DUEL</span></span><span class="brand-version">PLAYABLE PROTOTYPE</span><span class="acct-bar"><span class="lang-switch" data-no-i18n role="group" aria-label="Language"><span class="ls-label">🌐 Language</span><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">English</button></span><button id="rules-btn" class="acct-btn ghost" type="button">📖 规则</button><button id="codex-btn" class="acct-btn ghost" type="button">🗡 角色图鉴</button><button id="board-btn" class="acct-btn ghost" type="button">🏆 排行榜</button><button id="acct-btn" class="acct-btn" type="button">登录 / 注册</button></span></div>
+    <section id="mode-screen">
       <header class="selection-intro">
+        <div class="eyebrow">THE DIVINE ARENA</div>
+        <h1>选择对战方式</h1>
+        <div class="selection-english">CHOOSE YOUR BATTLE</div>
+        <p class="subtitle">与 AI 切磋，或与真人神使一决高下。</p>
+      </header>
+      <div class="mode-grid">
+        <button id="mode-ai" class="mode-card" type="button">
+          <span class="mc-icon">⚔</span><span class="mc-en">PLAYER VS AI</span><h2>人机对战</h2>
+          <p>单人挑战 AI 神明，随时开始，无需登录。适合熟悉规则和技能。</p>
+          <span class="mc-tag">单人 · 游客可玩</span>
+        </button>
+        <button id="mode-online" class="mode-card online" type="button">
+          <span class="mc-icon">🌐</span><span class="mc-en">ONLINE DUEL</span><h2>在线匹配</h2>
+          <p>邀请指定玩家，或随机匹配在线的神使，与真人实时对决。</p>
+          <span class="mc-tag">需要登录 · 战绩计入排行榜</span>
+        </button>
+      </div>
+    </section>
+    <section id="lobby-screen" hidden>
+      <header class="selection-intro">
+        <div class="eyebrow">ONLINE DUEL</div>
+        <h1>在线大厅</h1>
+        <div class="selection-english">FIND AN OPPONENT</div>
+      </header>
+      <div class="lobby">
+        <div class="lobby-me" id="lobby-me"></div>
+        <div class="lobby-actions">
+          <button id="lobby-random" class="primary" type="button">⚡ 随机匹配</button>
+          <button id="lobby-back" class="secondary" type="button">‹ 重新选角</button>
+        </div>
+        <div id="lobby-status" class="lobby-status" aria-live="polite"></div>
+        <h3>在线玩家 <span id="lobby-count"></span></h3>
+        <div id="lobby-list" class="lobby-list"></div>
+      </div>
+    </section>
+    <section id="choose-screen" hidden>
+      <header class="selection-intro">
+        <button id="mode-back" class="acct-btn ghost" type="button">‹ 返回</button>
         <div class="eyebrow">THE DIVINE ARENA</div>
         <h1>选择你的神明</h1>
         <div class="selection-english">CHOOSE YOUR GOD</div>
@@ -1372,6 +1467,7 @@
       <footer class="credits">角色立绘、神域场景与特效均为页面内嵌 SVG / CSS 绘制，无需外部图片资源</footer>
     </section>
   </main>
+<script src="i18n.js"></script>
 <script>
 (() => {
   const heroes = {
@@ -1442,7 +1538,7 @@
     {id:"ward",name:"驱无",desc:"消耗 5 气 · 护盾 +9",cost:5,shield:9}
   ];
   const $ = id => document.getElementById(id);
-  let chosen = null, game = null, selected = null, busy = false, floatingTextSequence = 0;
+  let playMode = "ai", online = null, chosen = null, game = null, selected = null, busy = false, floatingTextSequence = 0;
   const heroIds = Object.keys(heroes);
   const actionGlyphs = {
     night:"⟋",eye:"eye",orb:"◉",shadow:"⟫",darkkill:"⚔",resolve:"✚",dawn:"☼",phantom:"⬡",
@@ -2133,7 +2229,21 @@
     if(e.target.closest(".card-enter"))$("start-button").click();
   });
   $("hero-grid").addEventListener("dblclick",e=>{if(e.target.closest("[data-hero]"))$("start-button").click();});
-  $("start-button").addEventListener("click",startGame);
+  $("start-button").addEventListener("click",()=>{ if(playMode==="online"){ if(chosen)window.godsNet?.enterLobby(chosen); } else startGame(); });
+  function enterChoose(){
+    $("mode-screen").hidden=true; $("choose-screen").hidden=false;
+    $("start-button").textContent=playMode==="online"?"进入大厅":"进入神域";
+    const hint=document.querySelector(".selection-hint"); if(hint)hint.textContent=playMode==="online"?"在线对战 · 真人对手":"单人决斗 · AI 对手";
+    requestAnimationFrame(hallUpdate);
+  }
+  $("mode-ai").addEventListener("click",()=>{playMode="ai";enterChoose();});
+  $("mode-online").addEventListener("click",()=>{
+    const net=window.godsNet;
+    if(!net||!net.ready()){alert("在线对战需要连接服务器，目前无法使用。请稍后刷新页面再试。");return;}
+    if(!net.loggedIn()){net.requireLogin();return;}
+    playMode="online";enterChoose();
+  });
+  $("mode-back").addEventListener("click",()=>{$("choose-screen").hidden=true;$("mode-screen").hidden=false;});
   let hallDrag=null, hallDragged=false;
   const hallTrack=$("hero-grid");
   function hallGates(){return [...hallTrack.querySelectorAll(".gate")];}
@@ -2191,8 +2301,19 @@
     } else if(e.key==="Enter"&&chosen&&!e.target.closest?.("button")) { $("start-button").click(); }
   });
   requestAnimationFrame(hallUpdate);
-  $("back-button").addEventListener("click",()=>{game=null;busy=false;selected=null;$("battle-screen").hidden=true;$("choose-screen").hidden=false;requestAnimationFrame(hallUpdate);});
-  $("result-rematch").addEventListener("click",()=>{busy=false;selected=null;startGame();});
+  $("back-button").addEventListener("click",()=>{
+    if(game&&game.online) {
+      if(!game.over&&!confirm("现在离开将视为中途退出，本局不计战绩。确定离开吗？"))return;
+      window.dispatchEvent(new CustomEvent("duel:leave"));
+      game=null;online=null;busy=false;selected=null;$("battle-screen").hidden=true;
+      window.godsNet?.enterLobby(chosen);
+      return;
+    }
+    game=null;busy=false;selected=null;$("battle-screen").hidden=true;$("choose-screen").hidden=false;requestAnimationFrame(hallUpdate);});
+  $("result-rematch").addEventListener("click",()=>{
+    if(game&&game.online){$("back-button").click();return;}
+    busy=false;selected=null;startGame();
+  });
   $("result-select").addEventListener("click",()=>$("back-button").click());
   $("lock-button").addEventListener("click",lockAction);
   document.querySelector(".action-tabs").addEventListener("click",event=>{
@@ -2202,12 +2323,68 @@
     document.querySelectorAll("[data-action-panel]").forEach(panel=>{panel.hidden=panel.dataset.actionPanel!==tab.dataset.actionTab;});
   });
 
+  const rematchLabel=$("result-rematch").textContent;
+  function startOnline(o) {
+    chosen=o.hero; online={remote:{},mine:null,host:!!o.host};
+    busy=false; selected=null;
+    document.querySelector('[data-action-tab="basic"]').click();
+    game={round:1,player:makeFighter(o.hero,"player"),enemy:makeFighter(o.oppHero,"enemy"),over:false,log:[],aiCommitted:null,online:true};
+    game.enemy.logName=o.oppName||"对手";
+    setOppRole(true); $("result-rematch").textContent="返回大厅";
+    $("lobby-screen").hidden=true; $("choose-screen").hidden=true; $("battle-screen").hidden=false;
+    $("result-box").hidden=true; $("turn-state").textContent="等待出招"; $("lock-button").textContent="锁定行动";
+    $("log").innerHTML="";
+    addLog(`你选择了<strong>${heroes[o.hero].name}</strong>，对手 <strong>${game.enemy.logName}</strong> 派出<strong>${heroes[o.oppHero].name}</strong>。`);
+    $("result-box").removeAttribute("data-result");
+    ultBusyUntil=0;
+    document.querySelectorAll("#battle-grid .ult,#battle-grid .sig,#battle-grid .lightning-fx").forEach(el=>el.remove());
+    $("control-panel").classList.remove("is-over");
+    drawActions(); render();
+    requestAnimationFrame(measureArena);
+  }
+  function onlineTryResolve() {
+    if(!game||!game.online||game.over||!online.mine)return;
+    const tok=online.remote[game.round]; if(tok===undefined)return;
+    const my=online.mine; online.mine=null; delete online.remote[game.round];
+    const theirs=getAction(game.enemy,tok)||getAction(game.enemy,"basic:gather");
+    game.aiCommitted=null;
+    $("turn-state").textContent="双方行动已锁定";
+    $("battle-grid").classList.remove("clash"); void $("battle-grid").offsetWidth; $("battle-grid").classList.add("clash");
+    window.setTimeout(()=>$("battle-grid").classList.remove("clash"),760);
+    addLog(`行动揭晓：你使用 <strong>${my.name}</strong>，${opp()} 使用 <strong>${theirs.name}</strong>。`);
+    const turnGame=game;
+    window.setTimeout(()=>{if(game===turnGame)resolveTurn(my,theirs);},620);
+  }
+  function onlineSyncLead() {
+    game.aiCommitted=null;
+    if(game.enemy.firstTurns>0&&game.round>1) {
+      const t=online.remote[game.round];
+      if(t!==undefined)game.aiCommitted=getAction(game.enemy,t);
+    }
+  }
+  function remoteAction(round,token) {
+    if(!game||!game.online||game.over||typeof token!=="string"||round<game.round)return;
+    online.remote[round]=token;
+    if(round!==game.round)return;
+    if(game.enemy.firstTurns>0&&game.round>1&&!online.mine&&!game.aiCommitted) {
+      game.aiCommitted=getAction(game.enemy,token);
+      addLog(`${opp()} 已先手选择 <strong>${game.aiCommitted?.name||"行动"}</strong>；你可以看到其选择后再行动。`);
+      if(!busy){selected=null;$("lock-button").disabled=true;drawActions();}
+    }
+    onlineTryResolve();
+  }
+  function opponentLeft() {
+    if(!game||!game.online||game.over)return;
+    finish("win",{noRecord:true,note:"对手已离开对局，本局不计战绩"});
+  }
+  window.godsGame={startOnline,remoteAction,opponentLeft,showChoose(){$("choose-screen").hidden=false;requestAnimationFrame(hallUpdate);}};
   function startGame() {
     if(!chosen)return;
     busy=false; selected=null;
     document.querySelector('[data-action-tab="basic"]').click();
     const options=heroIds.filter(id=>id!==chosen);
     const enemyId=options[Math.floor(Math.random()*options.length)];
+    online=null; setOppRole(false); $("result-rematch").textContent=rematchLabel;
     game={round:1,player:makeFighter(chosen,"player"),enemy:makeFighter(enemyId,"enemy"),over:false,log:[],aiCommitted:null};
     $("choose-screen").hidden=true; $("battle-screen").hidden=false;
     $("result-box").hidden=true; $("turn-state").textContent="等待出招"; $("lock-button").textContent="锁定行动";
@@ -2220,11 +2397,16 @@
     drawActions(); render();
     requestAnimationFrame(measureArena);
   }
+  const opp=()=>game&&game.online?game.enemy.logName:"AI";
+  function setOppRole(isOnline){
+    const r=$("enemy-name").closest("div")?.parentElement?.querySelector(".role");
+    if(r&&r.firstChild)r.firstChild.textContent=isOnline?"OPPONENT ":"AI OPPONENT ";
+  }
   function addLog(msg) {
     if(!game)return;
     game.log.push(msg);
     const category=/造成/.test(msg)?"damage":/恢复|吸取/.test(msg)?"heal":/护盾|格挡|无敌/.test(msg)?"defense":/恐惧|控制|虚弱|沉默|压制/.test(msg)?"status":"system";
-    const el=document.createElement("div"); el.className=`log-item log-${category}`; el.innerHTML=msg;
+    const el=document.createElement("div"); el.className=`log-item log-${category}`; el.dataset.zh=msg; el.innerHTML=I18N.trLog(msg);
     $("log").prepend(el);
   }
   function drawActions() {
@@ -2233,13 +2415,15 @@
     const enemyLeads=game.round>1&&game.enemy.firstTurns>0;
     $("control-panel").dataset.hero=p.id;
     $("control-panel").classList.toggle("is-locked",busy);
-    $("turn-state").textContent=openingTurn?"首回合聚气":enemyLeads?"AI 已先手选择":"等待出招";
+    $("turn-state").textContent=openingTurn?"首回合聚气":enemyLeads?`${opp()} 已先手选择`:"等待出招";
     $("selected-action").textContent=openingTurn
       ?"首回合固定聚气"
       :enemyLeads&&game.aiCommitted
-        ?`AI 先手已选择：${game.aiCommitted.name} · 现在请你选择`
+        ?`${opp()} 先手已选择：${game.aiCommitted.name} · 现在请你选择`
+        :enemyLeads&&game.online
+          ?"等待对手先手选择行动…"
         :p.firstTurns>0
-          ?"你拥有先手：先选择行动，AI 将在你锁定后决策"
+          ?`你拥有先手：先选择行动，${opp()} 将在你锁定后决策`
           :"选择一个行动后锁定回合";
     $("basic-actions").innerHTML=basic.map(a=>{
       let cost=a.cost||0;
@@ -2263,11 +2447,11 @@
       selected=btn.dataset.action;
       document.querySelectorAll(".action-button").forEach(b=>b.classList.toggle("active",b===btn));
       $("selected-action").textContent=game.aiCommitted
-        ?`已选择：${btn.querySelector("b").textContent} · AI 已选择 ${game.aiCommitted.name}`
+        ?`已选择：${btn.querySelector("b").textContent} · ${opp()} 已选择 ${game.aiCommitted.name}`
         :game.player.firstTurns>0
-          ?`先手已选择：${btn.querySelector("b").textContent} · AI 将根据你的选择应对`
-          :`已选择：${btn.querySelector("b").textContent} · AI 尚未揭晓`;
-      $("lock-button").disabled=false;
+          ?`先手已选择：${btn.querySelector("b").textContent} · ${opp()} 将根据你的选择应对`
+          :`已选择：${btn.querySelector("b").textContent} · ${opp()} 尚未揭晓`;
+      $("lock-button").disabled=!!(game.online&&game.round>1&&game.enemy.firstTurns>0&&!game.aiCommitted);
     }));
   }
   function getAction(f, token) {
@@ -2289,10 +2473,19 @@
     if(!selected||busy||game.over)return;
     const p=game.player, action=getAction(p,selected);
     if(!action)return;
+    if(game.online&&game.round>1&&game.enemy.firstTurns>0&&!game.aiCommitted)return;
     busy=true; $("lock-button").disabled=true; $("lock-button").textContent="行动已锁定";
     $("turn-state").textContent="双方行动已锁定";
     $("basic-actions").querySelectorAll("button").forEach(b=>b.disabled=true);
     $("skill-actions").querySelectorAll("button").forEach(b=>b.disabled=true);
+    if(game.online) {
+      online.mine=action;
+      $("turn-state").textContent="等待对手锁定…";
+      $("control-panel").classList.add("is-locked");
+      window.dispatchEvent(new CustomEvent("duel:send",{detail:{round:game.round,token:selected}}));
+      onlineTryResolve();
+      return;
+    }
     $("battle-grid").classList.remove("clash");
     void $("battle-grid").offsetWidth;
     $("battle-grid").classList.add("clash");
@@ -2349,6 +2542,7 @@
       ea=getAction(game.enemy,"basic:gather");
     }
     const p=game.player,e=game.enemy, actors=[{f:p,a:pa,o:e},{f:e,a:ea,o:p}];
+    if(game.online&&!online.host)actors.reverse();
     for(const {f} of actors)f.shieldUsed=false;
     const oldTimers=new Map(actors.map(({f})=>[f,{control:f.control,fear:f.fear,weak:f.weak,silence:f.silence,suppressed:f.suppressed,firstTurns:f.firstTurns}]));
     for(const {f} of actors)f.lastDamage=0;
@@ -2415,7 +2609,10 @@
     if(result){finish(result);return;}
     game.round++;
     selected=null;
-    if(game.enemy.firstTurns>0) {
+    if(game.online) {
+      onlineSyncLead();
+      if(game.aiCommitted)addLog(`${opp()} 已先手选择 <strong>${game.aiCommitted.name}</strong>；你可以看到其选择后再行动。`);
+    } else if(game.enemy.firstTurns>0) {
       game.aiCommitted=chooseAI(game.enemy,game.player);
       addLog(`AI 获得先手，已先选择 <strong>${game.aiCommitted.name}</strong>；你可以看到其选择后再行动。`);
     }
@@ -2552,15 +2749,15 @@
     if(game.enemy.hp<=0)return "win";
     return null;
   }
-  function finish(result) {
+  function finish(result,extra={}) {
     game.over=true; busy=true;
     $("result-box").hidden=false;
     $("result-box").dataset.result=result;
     $("result-kicker").textContent=result==="win"?"VICTORY":result==="loss"?"DEFEAT":"DRAW";
     $("result-title").textContent=result==="win"?"神域胜者":result==="loss"?"决斗结束":"同归于尽";
-    $("result-text").textContent=`${game.player.name} ${game.player.hp}/${game.player.maxHp} · ${game.enemy.name} ${game.enemy.hp}/${game.enemy.maxHp}`;
+    $("result-text").textContent=extra.note||`${game.player.name} ${game.player.hp}/${game.player.maxHp} · ${game.enemy.name} ${game.enemy.hp}/${game.enemy.maxHp}`;
     $("turn-state").textContent="对局结束";
-    window.dispatchEvent(new CustomEvent("duel:finish",{detail:{result,hero:game.player.id,enemy:game.enemy.id,rounds:game.round}}));
+    window.dispatchEvent(new CustomEvent("duel:finish",{detail:{result,hero:game.player.id,enemy:game.enemy.id,rounds:game.round,online:!!game.online,noRecord:!!extra.noRecord,note:extra.note||"",opponent:game.online?game.enemy.logName:""}}));
     $("lock-button").disabled=true;
     $("lock-button").textContent="对局结束";
     $("selected-action").textContent=result==="win"?"你赢得了这场神域决斗":result==="loss"?"你在神域决斗中落败":"双方同归于尽";
@@ -2649,7 +2846,7 @@
       <li><b>第 1 回合双方固定“聚气”</b>（气 +1），不能出招也不能用技能。</li></ul>
       <h3>回合流程</h3>
       <ul><li>每回合你从“基础行动”和“角色技能”中选 <b>1 个行动</b>并点击“锁定行动”。</li>
-      <li>AI 同时做出选择，行动<b>揭晓后同时结算</b>——你看不到 AI 本回合出什么（除非 AI 拥有“先手选择”，见状态效果）。</li>
+      <li>对手（AI 或在线玩家）同时做出选择，行动<b>揭晓后同时结算</b>——你看不到对手本回合出什么（除非对手拥有“先手选择”，见状态效果）。</li>
       <li>气会<b>跨回合保留</b>；护盾、格挡、无敌在<b>本回合结束时清零</b>，不会留到下一回合。</li></ul>
       <h3>资源</h3>
       <ul><li><b>气</b>：攻击和护盾类基础行动需要消耗。通过“聚气”每次 +1（战神的“不灭斗气”一次 +3）。</li>
@@ -2721,13 +2918,24 @@
         <tr><td><b>沉默</b></td><td>无法使用角色技能，仍可使用基础行动</td><td></td></tr>
         <tr><td><b>虚弱</b></td><td>受影响者造成的每一段伤害 −1（最低为 0）</td><td>持续数回合</td></tr>
         <tr><td><b>技能免疫</b></td><td>本回合免疫技能伤害</td><td>黑暗抹杀</td></tr>
-        <tr><td><b>先手选择</b></td><td>拥有者可以在对手锁定之后再选择行动；AI 拥有先手时，你能看到它选了什么</td><td>黎明前夜</td></tr>
+        <tr><td><b>先手选择</b></td><td>拥有者必须<b>先</b>选择行动，对手能看到这个选择后再出招（对手视角即“后手”）；AI 或在线对手拥有该状态时，你能先看到对方选了什么</td><td>黎明前夜</td></tr>
         <tr><td><b>蓄力 / 强化</b></td><td>增加后续攻击的伤害</td><td>状态栏会显示剩余次数</td></tr>
       </table></div>
       <h3>施加控制 / 恐惧的条件</h3>
       <p>控制、恐惧等附加效果只有在目标<b>没有护盾、没有无敌、没有技能免疫</b>，且<b>攻击确实造成了伤害</b>时才会生效。所以对手举盾时，这类技能会失效。</p>
       <h3>解除</h3>
       <p>“斗志复燃”可以解除控制、恐惧、虚弱、沉默、压制，并且即使身处这些状态也能使用。“堕落复仇杀”释放时无视负面效果。</p>`,
+    online:`
+      <h3>如何开始</h3>
+      <ul><li>在开始界面选择“在线匹配”（需要登录），选好神明后进入在线大厅。</li>
+      <li><b>随机匹配</b>：点击后系统会在同样正在匹配的玩家中为你配对。</li>
+      <li><b>邀请玩家</b>：在“在线玩家”列表中点击“邀请”，对方接受后立刻开战。对方可以拒绝或不理会。</li></ul>
+      <h3>对战规则</h3>
+      <ul><li>规则与人机对战完全相同，双方同时锁定行动后同时结算。</li>
+      <li>双方都可以选择任意神明，包括相同的神明。</li>
+      <li>在线对局的胜负会计入你的战绩和排行榜。</li>
+      <li>对局中途退出或掉线（超过约 15 秒）不会判负，也不会给对手记录胜场，本局不计战绩。</li></ul>
+      <div class="tip">在线对战要求双方都保持页面打开。如果长时间没有回应，请耐心等待对手或选择退出。</div>`,
     tips:`
       <h3>基础策略</h3>
       <ul><li><b>前期聚气</b>：气是爆发的本钱，但一直聚气会被对手先手压制，要根据对手血量和气量判断。</li>
@@ -2739,6 +2947,127 @@
       <ul><li><b>按钮灰了？</b> 气不够，或第 1 回合只能聚气，或技能次数已用尽。</li>
       <li><b>为什么没造成伤害？</b> 可能被无敌、护盾、格挡抵挡，或被对手同类型伤害抵消，战斗日志里会逐条说明。</li>
       <li><b>战斗日志</b>：在战斗界面下方，记录每回合的完整结算过程，遇到不理解的结果请先看这里。</li></ul>`
+  };
+  const rulesPagesEn = {
+    basic:`
+      <h3>Goal</h3>
+      <p>Duel one-on-one against an AI (or another player). The first side to reduce the opponent's HP to <b>0</b> wins. If both sides fall on the same turn, it's a <b>draw</b>. There is no turn limit.</p>
+      <h3>Starting state</h3>
+      <ul><li>Every god has <b>10</b> HP, <b>0</b> Qi and no shield.</li>
+      <li><b>On turn 1 both sides are forced to “Gather Qi”</b> (Qi +1) — no attacks or skills.</li></ul>
+      <h3>Turn flow</h3>
+      <ul><li>Each turn you pick <b>one action</b> from the basic actions or your hero's skills and press “Lock Action”.</li>
+      <li>Your opponent chooses at the same time, and the actions are <b>revealed and resolved simultaneously</b> — you can't see what they pick (unless they have “initiative”, see Status Effects).</li>
+      <li>Qi is <b>kept between turns</b>; shield, block and invulnerability are <b>cleared at the end of every turn</b>.</li></ul>
+      <h3>Resources</h3>
+      <ul><li><b>Qi</b>: spent on attack and shield basic actions. Gather Qi for +1 each time (War God's “Undying Fighting Spirit” gives +3).</li>
+      <li><b>Shield</b>: lasts only this turn and absorbs damage from <b>one</b> hit only.</li>
+      <li><b>Block</b>: reduces damage this turn and can stop several hits until it runs out.</li>
+      <li><b>Skills</b>: most can be used only <b>once</b> per match; a few list a number of uses (e.g. Smiting Shot ×5, Soul Interference ×2).</li></ul>
+      <div class="tip">Each match, the AI opponent is picked at random from the three gods you didn't choose. Guests can play, but results aren't recorded; when logged in, wins and losses go to your profile and the leaderboard.</div>`,
+    actions:`
+      <h3>Basic actions (shared by all gods)</h3>
+      <div class="scroll-x"><table>
+        <tr><th>Name</th><th>Cost</th><th>Effect</th></tr>
+        <tr><td>Gather Qi</td><td>0</td><td>Qi +1</td></tr>
+        <tr><td>Single / Double Punch</td><td>1 / 2 Qi</td><td>Normal damage 1 / 2</td></tr>
+        <tr><td>Single / Double Chop</td><td>3 / 4 Qi</td><td>Normal damage 3 / 4</td></tr>
+        <tr><td>Sky Eye</td><td>5 Qi</td><td>Normal damage 5</td></tr>
+        <tr><td>Single Guard</td><td>0</td><td>Shield +2</td></tr>
+        <tr><td>Double / Splitting Guard</td><td>1 / 2 Qi</td><td>Shield +3 / +4</td></tr>
+        <tr><td>Spray</td><td>3 Qi</td><td>Shield +5</td></tr>
+        <tr><td>Golden Dragon Barrier</td><td>4 Qi</td><td>Shield +7</td></tr>
+        <tr><td>Void Ward</td><td>5 Qi</td><td>Shield +9</td></tr>
+      </table></div>
+      <h3>Hero skills</h3>
+      <p>Every god has their own skill set. Skills <b>cost no Qi</b>, but have limited uses and can't be used on turn 1. See the “Codex” for details.</p>
+      <h3>Passives</h3>
+      <p>Every god has a passive that triggers automatically and doesn't use up your action.</p>`,
+    order:`
+      <h3>How a turn resolves</h3>
+      <ol style="margin:4px 0;padding-left:20px">
+        <li><b>Action check</b>: a fighter who is Controlled, Feared or Suppressed fails their action; a Silenced fighter fails skills (basic actions still work). “Rekindled Will” and “Fallen Vengeance”, which cure or ignore debuffs, are exempt.</li>
+        <li><b>Priority action</b>: skills that “hit before skills take effect” (Night Raid) resolve first, before the opponent gains this turn's shield or invulnerability, so they <b>can punch straight through defenses</b>. If this knocks the opponent out, their action this turn doesn't happen.</li>
+        <li><b>Self effects</b>: spending Qi, gaining shield / block / invulnerability, healing, applying Weak, and so on.</li>
+        <li><b>Damage cancelling</b>: damage of the same type from both sides cancels out first (see “Damage & Defense”).</li>
+        <li><b>Damage resolution</b>: remaining damage goes through defenses and finally reduces HP. Both sides' damage is simultaneous, so a mutual KO is possible.</li>
+        <li><b>Follow-up effects</b>: life steal, Control / Fear application, Fallen Vengeance's bonus true damage, Hellsoul Quake aftershocks, the Thousand-Split Fist mark, and so on.</li>
+        <li><b>End of turn</b>: shield, block and invulnerability are cleared; the remaining duration of each status goes down by 1.</li>
+      </ol>
+      <div class="tip">Control and Fear are applied at the end of the turn, so they affect the opponent from the <b>next turn</b>.</div>`,
+    damage:`
+      <h3>Four damage types</h3>
+      <div class="scroll-x"><table>
+        <tr><th>Type</th><th>Source</th><th>Notes</th></tr>
+        <tr><td><b>Normal</b></td><td>Basic attacks (Single Punch – Sky Eye), Chaos Strike</td><td>Only cancels the opponent's normal damage</td></tr>
+        <tr><td><b>Physical</b></td><td>Most hero skills</td><td>Only cancels the opponent's physical damage</td></tr>
+        <tr><td><b>Magic</b></td><td>Apollo's attacks</td><td>Only cancels the opponent's magic damage</td></tr>
+        <tr><td><b>True</b></td><td>Demon Eye, passive bonuses, Fallen Vengeance's bonus</td><td>Can't be cancelled and <b>ignores shields</b></td></tr>
+      </table></div>
+      <h3>Damage cancelling (same-type clashes)</h3>
+      <ul><li><b>Normal vs normal</b>: the larger side swallows all of the other's normal damage and <b>keeps its own in full</b>; if equal, both cancel completely.</li>
+      <li><b>Physical vs physical, magic vs magic</b>: the totals are subtracted; the larger side's remainder carries on; if equal, both cancel completely.</li>
+      <li>Different types <b>never</b> cancel each other (e.g. your normal damage can't cancel their physical damage).</li></ul>
+      <h3>Defense order</h3>
+      <ol style="margin:4px 0;padding-left:20px">
+        <li><b>Phantom Shield</b>: fully blocks the first hit over 3 damage this turn.</li>
+        <li><b>Invulnerable</b>: all damage is negated.</li>
+        <li><b>Skill Immune</b>: damage from skills is negated.</li>
+        <li><b>Block</b>: each point of block stops 1 damage and can stop several hits.</li>
+        <li><b>Shield</b>: absorbs up to its value, but works on <b>only one hit</b> and then disappears — later hits of a multi-hit attack aren't absorbed. True damage ignores shields.</li>
+        <li>Whatever is left reduces HP.</li>
+      </ol>
+      <h3>Pierce</h3>
+      <p>An attack with “Pierce N” makes block and shield absorb N less damage (Underworld God's Chaos Strike and Hellsoul Quake have Pierce 1).</p>
+      <div class="tip">Multi-hit attacks (like Thousand-Split Fist 1×4) are great against shields — a shield only stops the first hit. Conversely, against multi-hit attacks, block is more reliable than shield.</div>`,
+    status:`
+      <div class="scroll-x"><table>
+        <tr><th>Status</th><th>Effect</th><th>Notes</th></tr>
+        <tr><td><b>Invulnerable</b></td><td>All damage this turn is negated</td><td>Ends with the turn</td></tr>
+        <tr><td><b>Control / Suppression</b></td><td>The action next turn fails</td><td>See conditions below</td></tr>
+        <tr><td><b>Fear</b></td><td>The action next turn fails; Underworld God deals 3 extra true damage to a feared opponent</td><td>From Demon Eye or the Underworld God's passive</td></tr>
+        <tr><td><b>Silence</b></td><td>Can't use hero skills; basic actions still work</td><td></td></tr>
+        <tr><td><b>Weak</b></td><td>Every hit the afflicted fighter deals is reduced by 1 (minimum 0)</td><td>Lasts several turns</td></tr>
+        <tr><td><b>Skill Immune</b></td><td>Immune to skill damage this turn</td><td>Dark Annihilation</td></tr>
+        <tr><td><b>Initiative</b></td><td>The holder must choose <b>first</b>, and the opponent chooses after seeing it; when an AI or online opponent has this status, you see what they chose first</td><td>Night Before Dawn</td></tr>
+        <tr><td><b>Charge / Empower</b></td><td>Increases the damage of later attacks</td><td>The status bar shows remaining uses</td></tr>
+      </table></div>
+      <h3>Conditions for applying Control / Fear</h3>
+      <p>Control, Fear and similar riders only take effect if the target has <b>no shield, no invulnerability and no skill immunity</b>, and the <b>attack actually dealt damage</b>. So when the opponent raises a shield, these skills fizzle.</p>
+      <h3>Cleansing</h3>
+      <p>“Rekindled Will” removes Control, Fear, Weak, Silence and Suppression, and can be used even while under them. “Fallen Vengeance” ignores debuffs when cast.</p>`,
+    online:`
+      <h3>Getting started</h3>
+      <ul><li>On the start screen choose “Online Match” (login required); after picking a god you enter the online lobby.</li>
+      <li><b>Random Match</b>: click it and the system pairs you with another player who is also searching.</li>
+      <li><b>Invite a player</b>: click “Invite” in the “Players Online” list; the duel starts as soon as they accept. They can decline or ignore it.</li></ul>
+      <h3>Duel rules</h3>
+      <ul><li>The rules are exactly the same as vs AI: both sides lock in actions and resolve simultaneously.</li>
+      <li>Both players may pick any god, including the same one.</li>
+      <li>Online results count toward your record and the leaderboard.</li>
+      <li>Quitting mid-match or disconnecting (for about 15 seconds) is neither a loss for you nor a win for your opponent — the match is not recorded.</li></ul>
+      <div class="tip">Online play requires both players to keep the page open. If the opponent stops responding for a long time, be patient or leave the match.</div>`,
+    tips:`
+      <h3>Basic strategy</h3>
+      <ul><li><b>Gather early</b>: Qi is the capital for your bursts, but gathering all the time can get you pressured by an opponent with initiative — judge by their HP and Qi.</li>
+      <li><b>Read your opponent</b>: if they lack Qi they can't attack and can only gather or defend; then your shield is wasted and attacking or gathering pays off more.</li>
+      <li><b>Normal damage swallowing</b>: when both sides use basic attacks, only the one with more Qi spent (higher damage) really deals damage.</li>
+      <li><b>Invulnerable turns</b>: Holy Light, Hellsoul Quake, and any War God skill turn are good moments to counter an opponent's heavy hit.</li>
+      <li><b>Don't forget draws</b>: if both HPs hit 0 on the same turn it's a draw — watch for the opponent's burst when you're low.</li></ul>
+      <h3>FAQ</h3>
+      <ul><li><b>Button greyed out?</b> Not enough Qi, or it's turn 1 (gather only), or the skill has no uses left.</li>
+      <li><b>Why no damage?</b> It may have been stopped by invulnerability, shield or block, or cancelled by the opponent's damage of the same type. The battle log explains each step.</li>
+      <li><b>Battle log</b>: below the battlefield, it records the full resolution of every turn — check it first when a result confuses you.</li></ul>`
+  };
+  const codexInfoEn = {
+    black:{style:"An ambush type. Presses with priority actions and heavy physical damage; opponents with low HP keep taking damage from the passive.",
+      notes:{night:"Priority action: resolves before the opponent's shield and invulnerability — the key counter to defensive play.",eye:"True damage ignores shields; on hit it makes the opponent Feared (fizzles against a shield).",orb:"A single 3-damage physical hit; easily clashes with the opponent's physical damage.",shadow:"3 hits of 1 physical damage — great against a single shield.",darkkill:"4 physical damage, and you are immune to skill damage this turn.",resolve:"Removes all negative statuses — the antidote when you are controlled.",dawn:"Forces the opponent to choose first for the next 2 turns, so you can answer after seeing their move.",phantom:"Invulnerable this turn, and leaves a ward that blocks one later hit of more than 3 damage.",double:"Shield 3, and stores 3 charge damage (with no other attack that turn it fires at once as 3 physical damage).",revenge:"Ultimate: 5 physical damage plus true damage equal to half the damage dealt, invulnerable while casting, ignores your own debuffs."}},
+    underworld:{style:"A fear-pursuit type. Pressures with control and fear, then reaps with combo bursts.",
+      notes:{blades:"2 hits of 2 physical damage.",hell:"2 physical damage, and you steal HP equal to the damage dealt.",interfere:"Controls the opponent; 2 uses; misses if the opponent has a shield.",gather:"Your next attack gains +2, and the opponent is Weakened for 2 turns.",mind:"Your next attack's damage is doubled, and the opponent is Weakened for 1 turn.",chaos:"Normal damage 4 with Pierce 1. Being normal damage, it clashes with and swallows the opponent's normal damage.",soulquake:"Ultimate: invulnerable this turn, 3 physical damage (Pierce 1); for the next 3 turns, deal 1 more physical damage and heal 2 HP each turn."}},
+    apollo:{style:"A ranged magic type. Even basic attacks deal magic damage, and the more skills you cast the cheaper your attacks get.",
+      notes:{radiance:"2 hits of 3 magic damage — 6 in total, your main burst.",bow:"Ultimate: 2 physical damage, plus Shield 3 and Block 1 — offense and defense in one.",heat:"5 magic damage, and on hit the opponent is Controlled.",judgement:"3 magic damage, usable 5 times in a row — steady, sustained damage.",light:"Invulnerable this turn, heal 4 HP, and Weaken the opponent for 2 turns."}},
+    war:{style:"A flurry-burst type with skill invulnerability. Casting a skill is a safe turn, and empowered basic attacks hit very hard.",
+      notes:{warqi:"Gain 3 Qi at once, and thanks to the passive you are invulnerable — a safe way to stock up fast.",thousand:"4 hits of 1 physical damage, and marks you: your next basic attack deals 1 extra physical damage.",slash:"2 hits of 2 physical damage.",soul:"Ultimate: your next 3 basic attacks deal double damage — devastating combined with Sky Eye and other expensive attacks.",recover:"Heal 4 HP, and you are invulnerable this turn as well."}}
   };
   const codexInfo = {
     black:{title:"THE SHADOW REAPER",style:"先手突袭型。擅长用优先行动和高额物伤压制，血线低的对手会被被动持续追伤。",
@@ -2758,13 +3087,16 @@
   function setupDocModal(btnId, modalId){
     $(btnId).addEventListener("click",()=>{ $(modalId).hidden=false; $(modalId).querySelector(".doc-tabs button.on")?.focus(); });
   }
+  let rulesCur="basic", codexCur=heroIds[0];
   function showRules(t){
-    $("rules-body").innerHTML=rulesPages[t]; $("rules-body").scrollTop=0;
+    rulesCur=t;
+    $("rules-body").innerHTML=(I18N.lang==="en"?rulesPagesEn:rulesPages)[t]; $("rules-body").scrollTop=0;
     $("rules-tabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   }
   $("rules-tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]"); if(b)showRules(b.dataset.t);});
   function showCodex(id){
-    const h=heroes[id], info=codexInfo[id];
+    codexCur=id;
+    const h=heroes[id], base=codexInfo[id], en=I18N.lang==="en", info=en?{...base,...codexInfoEn[id]}:base;
     $("codex-tabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
     const skills=h.skills.map(([sid,name,desc,ef])=>{
       const isUlt=info.ult.includes(sid);
@@ -2783,6 +3115,10 @@
   $("codex-tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-id]"); if(b)showCodex(b.dataset.id);});
   setupDocModal("rules-btn","rules-modal"); setupDocModal("codex-btn","codex-modal");
   showRules("basic"); showCodex(heroIds[0]);
+  window.addEventListener("langchange",()=>{
+    showRules(rulesCur); showCodex(codexCur);
+    document.querySelectorAll("#log .log-item").forEach(el=>{ if(el.dataset.zh)el.innerHTML=I18N.trLog(el.dataset.zh); });
+  });
   });
 })();
 </script>
@@ -2820,6 +3156,7 @@
         <button type="button" data-t="order">回合结算</button>
         <button type="button" data-t="damage">伤害与防御</button>
         <button type="button" data-t="status">状态效果</button>
+        <button type="button" data-t="online">在线对战</button>
         <button type="button" data-t="tips">新手提示</button>
       </div>
       <div class="doc-body" id="rules-body"></div>
@@ -2832,6 +3169,14 @@
       <h2 id="codex-title">角色图鉴</h2>
       <div class="doc-tabs" id="codex-tabs" role="tablist"></div>
       <div class="doc-body" id="codex-body"></div>
+    </div>
+  </div>
+  <div id="invite-modal" class="acct-modal" hidden>
+    <div class="acct-card" role="dialog" aria-modal="true" aria-labelledby="invite-title">
+      <div class="eyebrow">DUEL INVITE</div>
+      <h2 id="invite-title">对战邀请</h2>
+      <p id="invite-text" style="margin:0;color:#d6dcea;line-height:1.7"></p>
+      <div class="invite-btns"><button id="invite-accept" class="primary" type="button">接受</button><button id="invite-decline" class="secondary" type="button">拒绝</button></div>
     </div>
   </div>
   <div id="board-modal" class="acct-modal" hidden>
@@ -2944,6 +3289,7 @@ $("acct-form").addEventListener("submit",async e=>{
 window.addEventListener("duel:finish",async e=>{
   const box=$("result-save"); if(!box) return;
   box.hidden=false;
+  if(e.detail.noRecord){ box.textContent=e.detail.note||"本局不计战绩。"; return; }
   if(!sb){ box.hidden=true; return; }
   if(!user){ box.innerHTML='游客模式：本局战绩未保存。<button type="button" class="acct-link inline" id="rs-login">登录后记录战绩</button>'; $("rs-login").onclick=()=>{showForm("login");open("acct-modal");}; return; }
   const {hero,enemy,result,rounds}=e.detail;
@@ -2966,6 +3312,164 @@ $("board-btn").addEventListener("click",async()=>{
     data.map((r,i)=>`<tr class="${profile&&r.username===profile.username?"me":""}"><td>${i+1}</td><td>${esc(r.username)}</td><td>${r.wins}</td><td>${r.losses}</td><td>${r.draws}</td><td>${r.win_rate??0}%</td><td class="fav-${esc(r.favorite_hero)}">${esc(heroNames[r.favorite_hero]||"—")}</td></tr>`).join("")
   }</tbody></table>`;
 });
+
+/* ---- 在线对战（Supabase Realtime：大厅 Presence + 对局 Broadcast） ---- */
+const net = { lobby:null, duel:null, status:"idle", hero:null, pending:null, invite:null, players:[], matched:false, lastAction:null, timers:{} };
+const myName = () => profile?.username || ("玩家" + String(user?.id||"").slice(0,4));
+const rid = () => Math.random().toString(36).slice(2,10);
+const lobbyMeta = () => ({ uid:user.id, name:myName(), hero:net.hero, status:net.status });
+const trackLobby = () => net.lobby?.track(lobbyMeta());
+function setLobbyStatus(t,kind=""){ const el=$("lobby-status"); el.textContent=t; el.className="lobby-status "+kind; }
+function showOnly(id){ for(const s of ["mode-screen","choose-screen","lobby-screen","battle-screen"]) $(s).hidden = s!==id; }
+function closeInvite(){ net.invite=null; $("invite-modal").hidden=true; }
+async function closeLobby(){ if(net.lobby){ const ch=net.lobby; net.lobby=null; try{ await sb.removeChannel(ch); }catch{} } }
+
+window.godsNet = {
+  ready: () => !!sb,
+  loggedIn: () => !!user,
+  requireLogin(){ showForm("login"); open("acct-modal"); },
+  enterLobby, 
+};
+
+async function enterLobby(hero){
+  if(!sb||!user){ window.godsNet.requireLogin(); return; }
+  if(!profile) await loadProfile();
+  leaveDuel(false);
+  net.hero=hero; net.status="idle"; net.pending=null; net.matched=false; net.players=[]; closeInvite();
+  showOnly("lobby-screen");
+  $("lobby-me").innerHTML=`<img src="assets/hero-${esc(hero)}.webp" alt="" onerror="this.remove()"><div><b>${esc(myName())}</b><small>出战神明：${esc(heroNames[hero]||hero)}</small></div>`;
+  renderLobby(); setLobbyStatus("正在连接大厅…");
+  await closeLobby();
+  const ch = sb.channel("gods-lobby",{config:{presence:{key:user.id},broadcast:{self:false}}});
+  net.lobby = ch;
+  ch.on("presence",{event:"sync"},onLobbySync)
+    .on("broadcast",{event:"invite"},({payload})=>onInvite(payload))
+    .on("broadcast",{event:"reply"},({payload})=>onReply(payload))
+    .subscribe(async st=>{
+      if(net.lobby!==ch) return;
+      if(st==="SUBSCRIBED"){ await trackLobby(); setLobbyStatus("已连接大厅。可以随机匹配，或邀请下方的在线玩家。"); }
+      else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT") setLobbyStatus("连接大厅失败，请检查网络，或稍后重试。（若持续失败，请确认 Supabase 已开启 Realtime）","err");
+    });
+}
+function onLobbySync(){
+  const st=net.lobby?.presenceState()||{};
+  net.players=Object.values(st).map(a=>a[a.length-1]).filter(p=>p&&p.uid&&p.uid!==user.id);
+  renderLobby(); tryAutoMatch();
+}
+function renderLobby(){
+  const searching=net.status==="searching";
+  const btn=$("lobby-random"); btn.textContent=searching?"✕ 取消匹配":"⚡ 随机匹配";
+  $("lobby-count").textContent=`（${net.players.length + 1} 人在线）`;
+  const list=$("lobby-list");
+  if(!net.players.length){ list.innerHTML='<div class="lobby-empty">暂时没有其他玩家在线。你可以点击“随机匹配”等待，或把游戏链接发给朋友一起玩。</div>'; return; }
+  list.innerHTML=net.players.map(p=>`<div class="lp-row"><span class="lp-name">${esc(p.name)}</span><span class="lp-hero">${esc(heroNames[p.hero]||"")}</span><span class="lp-st ${p.status==="searching"?"searching":""}">${p.status==="searching"?"匹配中":"空闲"}</span><button type="button" data-uid="${esc(p.uid)}" ${searching||net.pending?"disabled":""}>邀请</button></div>`).join("");
+}
+$("lobby-list").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-uid]"); if(!b||b.disabled) return;
+  const p=net.players.find(x=>x.uid===b.dataset.uid); if(p) sendInvite(p,false);
+});
+$("lobby-random").addEventListener("click",()=>{
+  if(!net.lobby||net.matched) return;
+  if(net.status==="searching"){
+    net.status="idle"; if(net.pending?.auto){ clearTimeout(net.pending.timer); net.pending=null; }
+    setLobbyStatus("已取消匹配。");
+  } else { net.status="searching"; setLobbyStatus("正在匹配对手…","searching"); }
+  trackLobby(); renderLobby(); tryAutoMatch();
+});
+$("lobby-back").addEventListener("click",async()=>{
+  await closeLobby(); closeInvite(); net.pending=null; net.status="idle";
+  showOnly("choose-screen"); window.godsGame?.showChoose();
+});
+function tryAutoMatch(){
+  if(net.status!=="searching"||net.pending||net.matched) return;
+  // 双方都在匹配时，只由 uid 较小的一方发起，避免互相发邀请
+  const cand=net.players.filter(p=>p.status==="searching"&&p.uid>user.id).sort((a,b)=>a.uid<b.uid?-1:1)[0];
+  if(cand) sendInvite(cand,true);
+}
+function sendInvite(p,auto){
+  if(net.pending||!net.lobby) return;
+  const id=rid();
+  net.pending={id,to:p.uid,auto,timer:setTimeout(()=>{
+    if(net.pending?.id!==id) return;
+    net.pending=null; renderLobby();
+    if(auto) tryAutoMatch(); else setLobbyStatus(`${p.name} 没有回应邀请。`);
+  },auto?4000:25000)};
+  net.lobby.send({type:"broadcast",event:"invite",payload:{id,to:p.uid,auto,from:{uid:user.id,name:myName(),hero:net.hero}}});
+  if(!auto) setLobbyStatus(`已向 ${p.name} 发出邀请，等待回应…`,"searching");
+  renderLobby();
+}
+function reply(to,id,accept,auto){
+  net.lobby?.send({type:"broadcast",event:"reply",payload:{id,to,accept,auto,from:{uid:user.id,name:myName(),hero:net.hero}}});
+}
+function onInvite(pl){
+  if(!pl||pl.to!==user.id||!net.lobby||!pl.from) return;
+  if(pl.auto){
+    if(net.status==="searching"&&!net.matched){ net.matched=true; reply(pl.from.uid,pl.id,true,true); startDuel({id:pl.id,host:false,oppName:pl.from.name,oppHero:pl.from.hero}); }
+    return;
+  }
+  if(net.matched||net.invite){ reply(pl.from.uid,pl.id,false,false); return; }
+  net.invite=pl;
+  $("invite-text").textContent=`${pl.from.name} 邀请你对战（对方神明：${heroNames[pl.from.hero]||pl.from.hero}）。接受后将立即开始。`;
+  open("invite-modal");
+}
+$("invite-accept").addEventListener("click",()=>{
+  const pl=net.invite; closeInvite(); if(!pl||net.matched||!net.lobby) return;
+  net.matched=true; reply(pl.from.uid,pl.id,true,false);
+  startDuel({id:pl.id,host:false,oppName:pl.from.name,oppHero:pl.from.hero});
+});
+$("invite-decline").addEventListener("click",()=>{ const pl=net.invite; closeInvite(); if(pl) reply(pl.from.uid,pl.id,false,false); });
+function onReply(pl){
+  if(!pl||pl.to!==user.id||!net.pending||net.pending.id!==pl.id||!pl.from) return;
+  clearTimeout(net.pending.timer); const auto=net.pending.auto; net.pending=null;
+  if(!pl.accept){ renderLobby(); if(!auto) setLobbyStatus(`${pl.from.name} 拒绝了邀请。`); else tryAutoMatch(); return; }
+  if(net.matched) return;
+  net.matched=true; startDuel({id:pl.id,host:true,oppName:pl.from.name,oppHero:pl.from.hero});
+}
+
+/* ---- 对局通道 ---- */
+async function startDuel(o){
+  net.status="busy"; closeInvite(); clearTimeout(net.pending?.timer); net.pending=null;
+  await closeLobby();
+  setLobbyStatus(`正在进入与 ${o.oppName} 的对决…`,"searching");
+  const ch = sb.channel("gods-duel-"+o.id,{config:{presence:{key:user.id},broadcast:{self:false}}});
+  net.duel=ch; let started=false;
+  const hello = ack => ch.send({type:"broadcast",event:"hello",payload:{hero:net.hero,name:myName(),ack}});
+  const stopHello = () => { clearInterval(net.timers.hello); clearTimeout(net.timers.giveUp); };
+  ch.on("broadcast",{event:"hello"},({payload})=>{
+      if(started||!payload) return; started=true; stopHello();
+      if(!payload.ack) hello(true);
+      const oppHero = heroNames[payload.hero] ? payload.hero : o.oppHero;
+      window.godsGame.startOnline({hero:net.hero,oppHero,oppName:String(payload.name||o.oppName).slice(0,16),host:o.host});
+      clearInterval(net.timers.resend);
+      net.timers.resend=setInterval(()=>{ if(net.duel&&net.lastAction) net.duel.send({type:"broadcast",event:"action",payload:net.lastAction}); },2500);
+    })
+    .on("broadcast",{event:"action"},({payload})=>{ if(payload) window.godsGame.remoteAction(payload.round,payload.token); })
+    .on("broadcast",{event:"leave"},()=>{ if(started) window.godsGame.opponentLeft(); })
+    .on("presence",{event:"leave"},()=>{ if(!started) return; clearTimeout(net.timers.opp); net.timers.opp=setTimeout(()=>window.godsGame.opponentLeft(),15000); })
+    .on("presence",{event:"join"},()=>clearTimeout(net.timers.opp))
+    .subscribe(async st=>{
+      if(net.duel!==ch) return;
+      if(st==="SUBSCRIBED"){ await ch.track({uid:user.id}); hello(false); net.timers.hello=setInterval(()=>hello(false),800); }
+      else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"){ if(!started) failDuel("连接对局失败，请重试。"); }
+    });
+  net.timers.giveUp=setTimeout(()=>{ if(!started) failDuel("对方没有进入对局（可能已取消），已返回大厅。"); },12000);
+}
+function failDuel(text){
+  const hero=net.hero; leaveDuel(false);
+  enterLobby(hero).then(()=>setLobbyStatus(text,"err"));
+}
+function leaveDuel(notify){
+  for(const k of Object.keys(net.timers)){ clearInterval(net.timers[k]); clearTimeout(net.timers[k]); }
+  net.timers={}; net.lastAction=null;
+  const ch=net.duel; net.duel=null;
+  if(ch){ if(notify){ try{ ch.send({type:"broadcast",event:"leave",payload:{}}); }catch{} } setTimeout(()=>{ try{ sb.removeChannel(ch); }catch{} },notify?300:0); }
+}
+window.addEventListener("duel:send",e=>{
+  if(!net.duel) return;
+  net.lastAction=e.detail;
+  net.duel.send({type:"broadcast",event:"action",payload:e.detail});
+});
+window.addEventListener("duel:leave",()=>leaveDuel(true));
 
 /* ---- 初始化 ---- */
 setMode("login");
