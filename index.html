@@ -112,7 +112,8 @@
     .fighter { position:absolute; z-index:2; display:flex; width:42%; height:53%; align-items:center; gap:2%; padding:0; overflow:visible; transition:filter .25s ease; }
     .fighter.player { bottom:2%; left:2%; flex-direction:row-reverse; }
     .fighter.enemy { top:2%; right:2%; flex-direction:row; }
-    .fighter.hero-black,.fighter.hero-underworld,.fighter.hero-apollo,.fighter.hero-war { background:none; }
+    .fighter.hero-black,.fighter.hero-underworld,.fighter.hero-apollo,.fighter.hero-war,.fighter.hero-yishen { background:none; }
+    .hero-yishen { --hero-color:#d9c4ff; --hero-glow:rgba(190,150,255,.62); background:radial-gradient(ellipse at 50% 30%,rgba(150,110,230,.22),transparent 68%),linear-gradient(160deg,rgba(40,32,64,.96),rgba(14,13,28,.98)); }
     .fighter-sprite { position:relative; display:grid; width:47%; height:100%; flex:none; align-items:end; place-items:center; }
     .skill-banner { position:absolute; z-index:8; top:12%; left:50%; max-width:180%; padding:7px 14px; color:#f8e6bf; border:1px solid rgba(244,216,163,.58); border-radius:4px 14px 4px 14px; background:linear-gradient(100deg,rgba(8,14,18,.2),rgba(12,18,22,.94) 18%,rgba(27,31,34,.96) 82%,rgba(8,14,18,.2)); box-shadow:0 0 22px color-mix(in srgb,var(--fx-color,#e4c57f) 38%,transparent),inset 0 0 12px rgba(255,255,255,.08); font-family:Georgia,"Songti SC",serif; font-size:clamp(11px,1.3vw,16px); font-weight:800; letter-spacing:.12em; white-space:nowrap; text-shadow:0 1px 8px var(--fx-color,#e4c57f); transform:translateX(-50%); animation:skillBanner 1.7s ease-out forwards; pointer-events:none; }
     .fighter.enemy .skill-banner { top:12%; }
@@ -323,6 +324,7 @@
     .hero-card[data-hero="black"] { --hero-color:#a78bfa; }
     .hero-card[data-hero="underworld"] { --hero-color:#67d8b1; }
     .hero-card[data-hero="apollo"] { --hero-color:#f6c66a; }
+    .hero-card[data-hero="yishen"] { --hero-color:#cdb5ff; --mote:#e6d3ff; }
     .hero-card[data-hero="war"] { --hero-color:#e85d68; }
     .hero-card::before { position:absolute; inset:12px 12px auto auto; z-index:3; content:""; }
     .hero-card.selected { z-index:2; transform:translateY(-10px) scale(1.028); border-color:var(--hero-color); box-shadow:inset 0 0 0 1px var(--hero-color),0 0 34px color-mix(in srgb,var(--hero-color) 25%,transparent); }
@@ -407,6 +409,7 @@
     #control-panel[data-hero="black"] { --action-accent:#a78bfa; }
     #control-panel[data-hero="underworld"] { --action-accent:#67d8b1; }
     #control-panel[data-hero="apollo"] { --action-accent:#f6c66a; }
+    #control-panel[data-hero="yishen"] { --action-accent:#c9a7ff; }
     #control-panel[data-hero="war"] { --action-accent:#e85d68; }
     .lock-row { padding-top:12px; }
     .lock-row .primary { min-height:54px; border-radius:4px; letter-spacing:.16em; }
@@ -831,11 +834,20 @@
     .aura-black .orbit { position:absolute; left:50%; top:44%; width:0; height:0; transform:scaleY(.38); }
     .aura-black i { position:absolute; width:20px; height:20px; margin:-10px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#e9ddff 0 8%,#7b4fd6 32%,#160828 72%); box-shadow:0 0 14px #a78bfa,0 0 30px rgba(167,139,250,.6); animation:orbitBall 5.4s linear infinite; animation-delay:calc(var(--i) * -1.8s); }
     @keyframes orbitBall { from { transform:rotate(0) translateX(var(--orbit-r)) rotate(0) scaleY(2.6); } to { transform:rotate(360deg) translateX(var(--orbit-r)) rotate(-360deg) scaleY(2.6); } }
-    .aura-underworld i,.aura-apollo i,.aura-war i { position:absolute; bottom:8%; left:var(--x); border-radius:50%; animation:auraRise 2.6s ease-in infinite; animation-delay:var(--d); }
+    .clone-layer { position:absolute; inset:0; z-index:0; pointer-events:none; }
+    .clone-shadow { position:absolute; left:50%; bottom:0; width:auto; height:100%; max-width:none; aspect-ratio:337/768; object-fit:cover; opacity:.38; scale:.9; transform-origin:50% 100%;
+      translate:calc(-50% + var(--dx,0%)) var(--dy,0%); filter:brightness(.8) sepia(1) hue-rotate(228deg) saturate(2.6) drop-shadow(0 0 8px rgba(190,140,255,.85));
+      animation:cloneIn .7s ease-out both,cloneFloat 4.6s ease-in-out infinite; animation-delay:0s,calc(var(--i,0) * -.9s); }
+    .clone-shadow:nth-child(1) { --dx:-58%; --dy:-1%; } .clone-shadow:nth-child(2) { --dx:58%; --dy:-1%; } .clone-shadow:nth-child(3) { --dx:-108%; --dy:1%; opacity:.32; }
+    .clone-shadow:nth-child(4) { --dx:108%; --dy:1%; opacity:.32; } .clone-shadow:nth-child(5) { --dx:-24%; --dy:-4%; opacity:.28; } .clone-shadow:nth-child(6) { --dx:24%; --dy:-4%; opacity:.28; }
+    .fighter.defeated .clone-layer { display:none; }
+    @keyframes cloneIn { from { opacity:0; scale:.7; } }
+    @keyframes cloneFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
+    .aura-yishen i { width:4px; height:4px; background:#efe3ff; box-shadow:0 0 10px #b98cff,0 0 4px #ffe29a; animation-duration:3.2s; }
+    .aura-underworld i,.aura-apollo i,.aura-war i,.aura-yishen i { position:absolute; bottom:8%; left:var(--x); border-radius:50%; animation:auraRise 2.6s ease-in infinite; animation-delay:var(--d); }
     .aura-underworld i { width:12px; height:26px; border-radius:50% 50% 45% 45%/60% 60% 40% 40%; background:radial-gradient(ellipse at 50% 70%,#e6fff6 0 10%,#67d8b1 40%,transparent 70%); filter:blur(.8px); }
     .aura-underworld::before { position:absolute; left:4%; right:4%; bottom:0; height:22%; border-radius:50%; background:radial-gradient(ellipse,rgba(103,216,177,.4),transparent 70%); content:""; animation:heatPulse 2.4s ease-in-out infinite; }
     .aura-apollo i { width:5px; height:5px; background:#fff3c4; box-shadow:0 0 10px #ffd66b; animation-duration:3.6s; }
-    .aura-apollo::before { position:absolute; left:50%; top:3%; width:64%; aspect-ratio:1; translate:-50% 0; border-radius:50%; background:repeating-conic-gradient(rgba(255,220,130,.6) 0 2deg,transparent 2deg 12deg); -webkit-mask:radial-gradient(circle,transparent 46%,#000 48% 60%,transparent 64%); mask:radial-gradient(circle,transparent 46%,#000 48% 60%,transparent 64%); content:""; animation:spin 18s linear infinite; }
     .aura-war i { width:5px; height:5px; background:#ffb36b; box-shadow:0 0 8px #ff5a3d,0 0 14px #ff3d2e; animation-duration:3.2s; }
     .aura-war::before { position:absolute; left:8%; right:8%; bottom:0; height:16%; border-radius:50%; background:radial-gradient(ellipse,rgba(255,80,60,.55),transparent 70%); content:""; animation:heatPulse 1.6s ease-in-out infinite; }
     @keyframes auraRise { 0% { transform:translate(0,0) scale(1); opacity:0; } 15% { opacity:1; } 100% { transform:translate(14px,calc(-1 * var(--rise))) scale(.3); opacity:0; } }
@@ -917,6 +929,7 @@
     .u-black { background:none; }
     .u-underworld { background:radial-gradient(ellipse at 50% 105%,rgba(93,255,196,.16),transparent 45%); }
     .u-war { background:radial-gradient(ellipse at var(--ax) 100%,rgba(255,60,30,.18),transparent 45%); }
+    .u-yishen { background:radial-gradient(ellipse at 50% 35%,rgba(165,105,255,.22),transparent 55%); }
     .u-apollo { background:radial-gradient(circle at 50% 12%,rgba(255,240,190,.14),transparent 40%); }
     .ult-bar { left:0; right:0; height:10%; background:#000; animation:uBar 3.2s cubic-bezier(.7,0,.3,1) both; }
     .ult-bar.top { top:0; transform-origin:top; box-shadow:0 1px 0 color-mix(in srgb,var(--c) 60%,transparent); }
@@ -1100,7 +1113,7 @@
     #hero-grid.hall-track.dragging { scroll-snap-type:none; cursor:grabbing; }
     #hero-grid.hall-track.dragging .gate { pointer-events:none; }
     .gate { --gc:#e8c77e; position:relative; flex:0 0 var(--gw); height:100%; padding:0; color:var(--text); border:0; background:none; cursor:pointer; scroll-snap-align:center; text-align:center; outline:none; }
-    .gate-black { --gc:#a78bfa; --gc2:#5b2fd0; } .gate-underworld { --gc:#67d8b1; --gc2:#0f8a6a; } .gate-apollo { --gc:#f6c66a; --gc2:#d08a1d; } .gate-war { --gc:#e85d68; --gc2:#a3162a; }
+    .gate-black { --gc:#a78bfa; --gc2:#5b2fd0; } .gate-underworld { --gc:#67d8b1; --gc2:#0f8a6a; } .gate-apollo { --gc:#f6c66a; --gc2:#d08a1d; } .gate-war { --gc:#e85d68; --gc2:#a3162a; } .gate-yishen { --gc:#c9a7ff; --gc2:#6a3fd0; }
     .gate > span,.gate > img { position:absolute; }
     .gate-light { left:-20%; right:-20%; top:6%; height:72%; z-index:0; background:radial-gradient(ellipse 50% 55% at 50% 45%,color-mix(in srgb,var(--gc) 22%,transparent),transparent 70%); opacity:.55; transition:opacity .4s; pointer-events:none; }
     .gate-arch { left:9%; right:9%; top:11%; height:61%; z-index:1; border-radius:50% 50% 6px 6px / 30% 30% 6px 6px; background:linear-gradient(180deg,#1c2236,#0b0f1a); padding:7px; box-shadow:0 0 0 2px rgba(10,12,20,.9),0 0 0 4px color-mix(in srgb,var(--gc) 40%,#2a2f40),0 0 0 7px #0c0f18,0 20px 50px rgba(0,0,0,.7),0 0 40px color-mix(in srgb,var(--gc) 18%,transparent); transition:box-shadow .4s; }
@@ -1164,7 +1177,7 @@
     .hall-dots { display:flex; gap:10px; }
     .hall-dot { width:28px; height:5px; padding:0; border:0; border-radius:3px; background:rgba(255,255,255,.16); cursor:pointer; transition:background .25s,width .25s; }
     .hall-dot.on { width:44px; background:var(--gold); }
-    .dot-black.on { background:#a78bfa; } .dot-underworld.on { background:#67d8b1; } .dot-apollo.on { background:#f6c66a; } .dot-war.on { background:#e85d68; }
+    .dot-black.on { background:#a78bfa; } .dot-underworld.on { background:#67d8b1; } .dot-apollo.on { background:#f6c66a; } .dot-war.on { background:#e85d68; } .dot-yishen.on { background:#c9a7ff; }
     .hall-hint { color:#7f8ba0; font-size:10px; letter-spacing:.2em; }
     .hall:not(.scrollable) ~ .hall-meta .hall-hint { visibility:hidden; }
     #choose-screen .start-row { margin-top:8px; }
@@ -1308,7 +1321,13 @@
     .board td { padding:8px 6px; border-bottom:1px solid rgba(255,255,255,.06); }
     .board tr:nth-child(1) td:first-child { color:#ffd76b; font-weight:900; } .board tr:nth-child(2) td:first-child { color:#d8dde8; font-weight:900; } .board tr:nth-child(3) td:first-child { color:#e0a070; font-weight:900; }
     .board tr.me td { background:rgba(232,199,126,.1); }
-    .fav-black { color:#bba6ff; } .fav-underworld { color:#7ff0c6; } .fav-apollo { color:#ffd98a; } .fav-war { color:#ff8a94; }
+    .fav-black { color:#bba6ff; } .fav-underworld { color:#7ff0c6; } .fav-apollo { color:#ffd98a; } .fav-war { color:#ff8a94; } .fav-yishen { color:#d8c2ff; }
+    .convert-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:8px 0 2px; padding:8px 10px; border:1px solid rgba(201,167,255,.4); border-radius:10px; background:rgba(120,80,200,.1); }
+    .convert-row .cv-label { flex:1 1 100%; color:#d8c2ff; font-size:12px; font-weight:800; letter-spacing:.04em; }
+    .cv-chip { padding:5px 12px; color:#d8c2ff; border:1px solid rgba(201,167,255,.45); border-radius:999px; background:rgba(8,11,18,.6); font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
+    .cv-hit { display:flex; flex-wrap:wrap; align-items:center; gap:6px; flex:1 1 100%; color:#e8edf5; font-size:12.5px; }
+    .cv-hit > span { margin-right:4px; font-weight:800; }
+    .cv-chip.on { color:#1a1030; border-color:transparent; background:linear-gradient(135deg,#e6d3ff,#a98bff); }
     .result-save { margin-top:10px; color:#a8b8d0; font-size:12px; }
     @media (max-width:600px) { .acct-bar { margin-left:6px; gap:5px; } .acct-btn { padding:6px 9px; font-size:10px; } .brand-version { display:none; } .board th:nth-child(7),.board td:nth-child(7) { display:none; } }
   </style>
@@ -1381,7 +1400,7 @@
         <div class="eyebrow">THE DIVINE ARENA</div>
         <h1>选择你的神明</h1>
         <div class="selection-english">CHOOSE YOUR GOD</div>
-        <p class="subtitle">四位神明，四种战斗方式。选择你的神明，进入神域决斗。</p>
+        <p class="subtitle">五位神明，五种战斗方式。选择你的神明，进入神域决斗。</p>
       </header>
       <div class="hall" id="hall">
         <button class="hall-nav prev" type="button" aria-label="上一位神明">‹</button>
@@ -1457,12 +1476,13 @@
         </div>
         <div id="basic-actions" class="options" data-action-panel="basic" role="tabpanel"></div>
         <div id="skill-actions" class="options" data-action-panel="skills" role="tabpanel" hidden></div>
+ <div id="convert-row" class="convert-row" hidden></div>
         <div class="lock-row"><button id="lock-button" class="primary" disabled>锁定行动</button></div>
       </section>
       </div>
       <details class="rules panel">
         <summary>本原型的结算规则</summary>
-        <div style="margin-top:9px">首回合双方必须聚气。通常双方同步选行动；获得先手时，先手方先选，后手方看到选择后再选。「夜袭」会在对手本回合技能生效前造成伤害，因此对手本回合新获得的无敌、护盾或格挡来不及防御。物伤只与物伤抵消，法伤只与法伤抵消；物伤和法伤同时出招时各自结算。普伤只有数值较高的一方造成伤害，数值相同时相互抵消。伤害依次经过格挡、免伤、护盾、生命；真伤无视护盾。护盾只吸收本回合首次受到的非真伤，之后的多段伤害不再被护盾吸收。控制在目标有护盾时不生效；受控或恐惧时不能行动，包括释放无敌技能。无敌只阻挡伤害，不会解除已有控制或负面效果。技能次数、护盾持续和复杂联动已按这四名角色做了可玩的简化处理。</div>
+        <div style="margin-top:9px">首回合双方必须聚气。通常双方同步选行动；获得先手时，先手方先选，后手方看到选择后再选。「夜袭」会在对手本回合技能生效前造成伤害，因此对手本回合新获得的无敌、护盾或格挡来不及防御。物伤只与物伤对撞、法伤只与法伤对撞：各有一段伤害直接相互抵消，无视数值大小（多段伤害只抵消其中一段）；物伤与法伤相遇不发生任何事，正常结算。普伤只有数值较高的一方造成伤害，数值相同时相互抵消。伤害依次经过格挡、免伤、护盾、生命；真伤无视护盾。护盾只吸收本回合首次受到的非真伤，之后的多段伤害不再被护盾吸收。控制在目标有护盾时不生效；受控或恐惧时不能行动，包括释放无敌技能。无敌只阻挡伤害，不会解除已有控制或负面效果。技能次数、护盾持续和复杂联动已按各角色做了可玩的简化处理。</div>
       </details>
       <footer class="credits">角色立绘、神域场景与特效均为页面内嵌 SVG / CSS 绘制，无需外部图片资源</footer>
     </section>
@@ -1513,13 +1533,31 @@
     },
     war: {
       name:"战神", short:"战神", icon:"⚔️", hp:10, tagline:"技能无敌 · 连拳爆发",
-      passive:"释放角色技能时，本回合获得无敌。",
+      passive:"释放角色技能时，本回合获得无敌；普通攻击（单拳～天眼）所需气 -1。",
       skills:[
         ["warqi","不灭斗气","气 +3",{qi:3}],
         ["thousand","千裂拳","物伤 1 × 4 · 标记",{hits:[{type:"physical",n:1},{type:"physical",n:1},{type:"physical",n:1},{type:"physical",n:1}],mark:true}],
         ["slash","幻灭斩","物伤 2 × 2",{hits:[{type:"physical",n:2},{type:"physical",n:2}]}],
         ["soul","战魂破","强化接下来 3 次普通攻击",{empower:3}],
         ["recover","气力回复","恢复 4",{heal:4}]
+      ]
+    },
+    yishen: {
+      name:"异神·圣辉", short:"异神", icon:"🌌", hp:10, tagline:"分身战术 · 伤害转换",
+      passive:"双方行动揭晓后，可将自己的一段伤害转化为物伤 / 法伤 / 真伤，使其与对手的伤害相抵或不相抵；整场限用 2 次。",
+      skills:[
+        ["pulse","幽能释放","法伤 3",{hits:[{type:"magic",n:3}]}],
+        ["ashield","异能护盾","护盾 3",{shield:3}],
+        ["clones","无尽分身","召唤 3 个分身",{summon:3}],
+        ["cburst","分身-爆","消耗 1 分身 · 物伤 3 · 真伤 1 · 下回合真伤 1",{cloneCost:1,hits:[{type:"physical",n:3},{type:"true",n:1}],trueNext:1,uses:99}],
+        ["cblock","分身-挡","消耗 1 分身 · 本回合与下回合护盾 2 · 恢复 1",{cloneCost:1,shield:2,heal:1,guardNext:true,uses:99}],
+        ["cbind","分身-定","消耗 1 分身 · 格挡 1 · 控制",{cloneCost:1,block:1,apply:"control",uses:99}],
+        ["cslice","分身-时空剪切","消耗 3 分身 · 无敌 · 法伤 5 · 恢复 3",{cloneCost:3,invuln:true,hits:[{type:"magic",n:5}],heal:3}],
+        ["absorb","异能吸收","本回合与下回合每回合恢复 2",{heal:2,regenNext:2}],
+        ["devour","异能吞噬","复制对手本回合所用技能 · 其效果无效但伤害仍打在你身上",{devour:true}],
+        ["charge","蓄力","格挡 2 · 蓄力 +1（最多连续 3 次）",{block:2,chargeUp:true,uses:99}],
+        ["rushatk","冲锋","普伤 = 连续蓄力次数 × 2（最高 6）",{rushAttack:true,uses:99}],
+        ["annihilate","时空泯灭","物伤 5 · 沉默：对手本回合的非无敌技能无效",{hits:[{type:"physical",n:5}],silenceNow:true}]
       ]
     }
   };
@@ -1545,7 +1583,8 @@
     double:"◈",revenge:"✦",blades:"⚔",hell:"☠",interfere:"⛓",gather:"◎",mind:"◉",chaos:"ϟ",
     soulquake:"◌",radiance:"☼",bow:"➶",heat:"➶",judgement:"✧",light:"✚",warqi:"◎",
     thousand:"✣",slash:"⚔",soul:"✦",recover:"✚",punch1:"✦",punch2:"✦",chop1:"╱",
-    chop2:"╱",skyeye:"✧",guard1:"⬡",guard2:"⬡",breakguard:"⬡",spray:"⬡",gold:"龙",ward:"⬡"
+    chop2:"╱",skyeye:"✧",guard1:"⬡",guard2:"⬡",breakguard:"⬡",spray:"⬡",gold:"龙",ward:"⬡",
+    pulse:"✦",ashield:"⬡",clones:"◈",cburst:"✺",cblock:"⬡",cbind:"⛓",cslice:"✂",absorb:"◎",devour:"◉",charge:"◎",rushatk:"➤",annihilate:"✹"
   };
   const actionColors = {
     eye:"#ffd36b",night:"#ff5b73",orb:"#b18bff",shadow:"#b18bff",darkkill:"#ff4d61",
@@ -1555,7 +1594,8 @@
     judgement:"#83cfff",light:"#ffe59a",warqi:"#ff8d8d",thousand:"#ff5b73",slash:"#ff6473",
     soul:"#ffad7d",recover:"#ff9a9a",punch1:"#ff6678",punch2:"#ff596f",chop1:"#ff596f",
     chop2:"#ff4d61",skyeye:"#ffd36b",guard1:"#65c7ff",guard2:"#65c7ff",breakguard:"#65c7ff",
-    spray:"#65c7ff",gold:"#ffd36b",ward:"#65c7ff"
+    spray:"#65c7ff",gold:"#ffd36b",ward:"#65c7ff",
+    pulse:"#c9a7ff",ashield:"#e6d3ff",clones:"#d8c2ff",cburst:"#ffe29a",cblock:"#e6d3ff",cbind:"#b57bff",cslice:"#f3e8ff",absorb:"#c9a7ff",devour:"#b57bff",charge:"#ffe29a",rushatk:"#ffe29a",annihilate:"#b57bff"
   };
 
   let artSeq = 0;
@@ -1563,7 +1603,8 @@
     black:{hi:"#5a4682",mid:"#22163a",lo:"#07040e",cHi:"#2c1a4a",cLo:"#05030a",glow:"#a78bfa",rim:"#cbb9ff"},
     underworld:{hi:"#355a50",mid:"#132621",lo:"#030908",cHi:"#11231f",cLo:"#020605",glow:"#67d8b1",rim:"#a6f3d8"},
     apollo:{hi:"#fff3c8",mid:"#e3a945",lo:"#7a4c12",cHi:"#fffaf0",cLo:"#c7ad83",glow:"#f6c66a",rim:"#fff2c4"},
-    war:{hi:"#56403f",mid:"#1e1416",lo:"#060304",cHi:"#8a1826",cLo:"#22040a",glow:"#e85d68",rim:"#ff9ea5"}
+    war:{hi:"#56403f",mid:"#1e1416",lo:"#060304",cHi:"#8a1826",cLo:"#22040a",glow:"#e85d68",rim:"#ff9ea5"},
+    yishen:{hi:"#f6ecff",mid:"#7a5bd0",lo:"#150c2c",cHi:"#efe3ff",cLo:"#3a2478",glow:"#c9a7ff",rim:"#fff0c2"}
   };
   function artDefs(u,c) {
     return `<defs>
@@ -1694,9 +1735,21 @@
         <path d="M150 162V290" stroke="${c.glow}" stroke-width="6" opacity=".5" filter="url(#${u}b)"/>
         <path class="art-rune" d="M150 162V290" stroke="#ff6a74" stroke-width="2"/>
       </g>
-      <circle cx="150" cy="140" r="9" fill="#24181a" stroke="${c.glow}" stroke-opacity=".7"/>`
+      <circle cx="150" cy="140" r="9" fill="#24181a" stroke="${c.glow}" stroke-opacity=".7"/>`,
+    yishen:(u,c)=>{
+      const rays=Array.from({length:24},(_,i)=>{const a=i*Math.PI/12,r1=46,r2=i%2?58:70;return `M${(128+r1*Math.cos(a)).toFixed(1)} ${(60+r1*Math.sin(a)).toFixed(1)}L${(128+r2*Math.cos(a)).toFixed(1)} ${(60+r2*Math.sin(a)).toFixed(1)}`;}).join("");
+      return `${artDefs(u,c)}
+      <ellipse class="art-aura" cx="124" cy="130" rx="116" ry="136" fill="url(#${u}a)"/>
+      <g class="art-halo"><circle cx="128" cy="60" r="46" fill="url(#${u}g)" opacity=".5"/><circle cx="128" cy="60" r="42" fill="none" stroke="#ffe3a0" stroke-width="2"/><path d="${rays}" stroke="#ffe3a0" stroke-width="2" stroke-linecap="round"/></g>
+      ${ground}
+      <path d="M92 110C84 170 62 240 44 304H212C192 240 168 170 160 110Z" fill="url(#${u}c)" stroke="${c.glow}" stroke-opacity=".7"/>
+      <path d="M104 96C100 134 102 172 104 200H152C154 172 156 134 152 96 140 88 116 88 104 96Z" fill="url(#${u}m)" stroke="#fff0c0" stroke-opacity=".85"/>
+      <circle cx="128" cy="78" r="17" fill="#f6ecff" stroke="${c.glow}"/>
+      <path d="M104 90C84 130 78 190 70 250M152 90C172 130 178 190 186 250" stroke="#ffe3a0" stroke-opacity=".6" stroke-width="3" fill="none"/>`;
+    }
   };
   const cardBackdrops = {
+    yishen:`<circle cx="150" cy="110" r="84" fill="none" stroke="#c9a7ff" stroke-opacity=".3" stroke-width="3"/><circle cx="150" cy="110" r="60" fill="none" stroke="#ffe29a" stroke-opacity=".28" stroke-dasharray="6 8"/><circle cx="150" cy="110" r="40" fill="#c9a7ff" opacity=".14"/><g stroke="#ffe29a" stroke-opacity=".3" stroke-width="3">${Array.from({length:16},(_,i)=>{const a=i*Math.PI/8;return `<path d="M${(150+88*Math.cos(a)).toFixed(1)} ${(110+88*Math.sin(a)).toFixed(1)}L${(150+(i%2?100:116)*Math.cos(a)).toFixed(1)} ${(110+(i%2?100:116)*Math.sin(a)).toFixed(1)}"/>`;}).join("")}</g>`,
     black:`<path d="M214 22A58 58 0 1 0 272 108 46 46 0 1 1 214 22Z" fill="#cbb9ff" opacity=".3"/><circle cx="150" cy="150" r="118" fill="none" stroke="#a78bfa" stroke-opacity=".22" stroke-dasharray="1 9"/><path d="M0 250Q150 200 300 250V300H0Z" fill="#0a0614" opacity=".8"/>`,
     underworld:`<path d="M60 300V120Q150 30 240 120V300" fill="none" stroke="#67d8b1" stroke-opacity=".22" stroke-width="10"/><path d="M90 300V150Q150 90 210 150V300" fill="#04100c" opacity=".7"/><circle cx="150" cy="170" r="98" fill="none" stroke="#67d8b1" stroke-opacity=".22" stroke-dasharray="14 6 2 6"/><path d="M0 260Q150 220 300 260V300H0Z" fill="#031009" opacity=".85"/>`,
     apollo:`<circle cx="150" cy="96" r="76" fill="#ffd77a" opacity=".2"/><circle cx="150" cy="96" r="54" fill="#fff0c0" opacity=".16"/><g stroke="#fff0c0" stroke-opacity=".18" stroke-width="10">${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<path d="M${150+90*Math.cos(a)} ${96+90*Math.sin(a)}L${150+190*Math.cos(a)} ${96+190*Math.sin(a)}"/>`;}).join("")}</g><path d="M40 300V200M80 300V190M220 300V190M260 300V200" stroke="#fff0c0" stroke-opacity=".14" stroke-width="14"/><path d="M28 196H112L70 172Z M188 196H272L230 172Z" fill="#fff0c0" opacity=".12"/>`,
@@ -1798,7 +1851,7 @@
     $("battle-grid").append(number);
     window.setTimeout(()=>number.remove(),1650+slot*110);
   }
-  const elementColors={black:"#c39bff",underworld:"#72ffd0",apollo:"#ffd66b",war:"#ff5a64"};
+  const elementColors={black:"#c39bff",underworld:"#72ffd0",apollo:"#ffd66b",war:"#ff5a64",yishen:"#c9a7ff"};
   const damageLabels={physical:"物伤",magic:"法伤",true:"真伤",normal:"普伤"};
   let strikeClock=0, strikeSeq=0;
   function motionAllowed() { return !window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
@@ -2038,13 +2091,26 @@
     thousand:(a,b,c)=>{ for(let i=0;i<5;i++)fxBeam({x:a.x+40*fxS,y:a.y+(i-2)*22*fxS},{x:b.x,y:b.y+(i-2)*22*fxS},c,3,40+i*60,260); for(let i=0;i<9;i++){ const p={x:b.x+(Math.random()-.5)*120*fxS,y:b.y+(Math.random()-.5)*140*fxS}; fxBurst(p,i%2?"#ffffff":c,64+Math.random()*40,140+i*72); fxStar(p,c,140+i*72); } },
     slash:(a,b,c,f)=>{ fxClone(f,{to:b,c,dur:340}); fxSlash(b,c,-42,230,310); fxSlash(b,c,42,340,310); fxBurst(b,"#ffffff",170,420); },
     soul:(a,b,c)=>{ fxGlyph({x:a.x,y:a.y-a.h*.36},'<span class="calli">魂</span>',c,{size:170,dur:1300}); fxRings(a,c,3,150,320,false); fxParticles(a,c,{n:16,spread:150,delay:120}); },
-    recover:(a,b,c)=>{ fxRise(groundOf(a),"#9ef0c8",{n:16,width:150,height:230,cls:"plus",size:18}); fxRings(groundOf(a),"#9ef0c8",2,0,230); }
+    recover:(a,b,c)=>{ fxRise(groundOf(a),"#9ef0c8",{n:16,width:150,height:230,cls:"plus",size:18}); fxRings(groundOf(a),"#9ef0c8",2,0,230); },
+    pulse:(a,b,c)=>{ fxParticles(a,c,{n:14,spread:90,inward:true,dur:420}); const t=fxProjectile(a,b,c,{size:84,delay:300,dur:500,cls:"sig-orb big"}); fxBurst(b,c,230,t-30); fxRings(b,"#fff4cf",2,t-30,230,false); fxStar(b,"#ffe29a",t-20); },
+    ashield:(a,b,c)=>{ fxHex(a,c,{layers:2}); fxRings(groundOf(a),"#e6d3ff",2,0,230); fxParticles(a,"#ffe29a",{n:10,spread:80,delay:120}); },
+    clones:(a,b,c,f)=>{ fxRings(groundOf(a),c,3,0,320); fxParticles(a,c,{n:22,spread:170,delay:100}); fxPillar(a,c,{width:150,delay:150}); },
+    cburst:(a,b,c,f)=>{ fxClone(f,{to:b,c,dur:420,op:.75}); fxBurst(b,"#ffffff",210,380); fxParticles(b,c,{n:16,spread:150,delay:380}); fxRings(groundOf(b),"#ffe29a",2,400,240); },
+    cblock:(a,b,c,f)=>{ fxClone(f,{dx:-56*fxS,c,dur:800,op:.7}); fxHex(a,c,{layers:2,delay:140}); },
+    cbind:(a,b,c)=>{ fxChain(a,b,c); fxBind(b,c,380); fxRings(b,c,2,420,200,false); },
+    cslice:(a,b,c)=>{ fxPillar(a,"#e6d3ff",{width:150}); fxRise(groundOf(a),"#e6d3ff",{n:16,width:150,height:240,cls:"plus",size:16,delay:100}); fxRings(groundOf(a),c,3,100,270); },
+    absorb:(a,b,c)=>{ fxParticles(a,c,{n:26,spread:180,inward:true,dur:800}); fxRingIn(a,c); fxHex(a,c,{delay:320}); },
+    devour:(a,b,c)=>{ fxVoid(b,c,240); fxParticles(b,c,{n:18,spread:170,inward:true,delay:100,dur:620}); fxStream(b,a,c,{n:14,delay:320}); fxRings(groundOf(a),"#ffe29a",2,700,230); },
+    charge:(a,b,c)=>{ fxParticles(a,"#ffe29a",{n:22,spread:130,inward:true,dur:700}); fxRingIn(a,c); fxHex(a,"#ffe29a",{delay:260}); },
+    rushatk:(a,b,c,f)=>{ fxClone(f,{to:b,c:"#ffe29a",dur:380,op:.8}); fxBeam(a,b,"#ffe29a",12,0,420); fxBurst(b,"#ffffff",230,360); fxRings(groundOf(b),"#ffe29a",3,380,280); },
+    annihilate:()=>{}
   };
   const ultimates={
     revenge:{en:"FALLEN VENGEANCE",c:"#b06bff",omen:"black",tag:"暗影分身 · 空间撕裂 · 紫色黑洞"},
     soulquake:{en:"HELLSOUL QUAKE",c:"#5dffc4",omen:"underworld",tag:"冥界之门 · 亡灵军团 · 幽魂巨手"},
     soul:{en:"WAR SOUL BREAKER",c:"#ff3b3b",omen:"war",tag:"战魂融合 · 红色冲锋 · 神影斩击"},
-    bow:{en:"SUNCHASER'S BOW",c:"#ffcf5a",omen:"apollo",tag:"太阳神环 · 逐日光箭 · 天空贯穿"}
+    bow:{en:"SUNCHASER'S BOW",c:"#ffcf5a",omen:"apollo",tag:"太阳神环 · 逐日光箭 · 天空贯穿"},
+    annihilate:{en:"SPACETIME ANNIHILATION",c:"#b57bff",omen:"yishen",tag:"圣辉星环 · 分身列阵 · 紫色星核"}
   };
   const ULT_MS=3200;
   const ultHand='<svg viewBox="0 0 200 260"><path d="M60 250C40 200 18 160 22 128c3-18 22-20 30-4l14 30V40c0-14 20-14 20 0v84V20c0-14 22-14 22 0v100V30c0-14 22-14 22 0v94V52c0-14 20-14 20 0v108c0 42-14 70-30 90Z" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="5"/><path d="M76 120V48M98 112V30M120 112V40M142 118V62" stroke="#fff" stroke-opacity=".6" stroke-width="2"/></svg>';
@@ -2107,6 +2173,16 @@
       hit(2050); at(2050,()=>{ fxSun(b,u.c,{size:170,ringOnly:true}); fxRings(b,"#fff4cf",2,0,260,false); });
       at(2350,()=>fxRise({x:W/2,y:-10},"#fff3c4",{n:12,width:W/fxS*.8,height:-H*.8/fxS,cls:"spark",size:5,dur:1300}));
     }
+    else if(u.omen==="yishen") {
+      const core={x:W*.5,y:H*.3};
+      at(250,()=>fxRings(groundOf(a),"#ffe29a",3,0,320));
+      at(500,()=>{ fxSun({x:a.x,y:a.y-a.h*.28},"#ffe29a",{size:210,ringOnly:true}); fxParticles(a,"#ffe29a",{n:18,spread:150,inward:true,dur:700,size:5}); });
+      at(900,()=>{ [-1,0,1].forEach((k,i)=>fxClone(f,{dx:k*115*fxS,c:u.c,dur:900,op:.6,delay:i*90})); });
+      at(1250,()=>fxVoid(core,u.c,210));
+      at(1500,()=>{ fxBeam({x:a.x,y:a.y-a.h*.3},core,"#ffe29a",10,0,500); fxBeam(core,b,u.c,16,300,650); fxBeam(core,b,"#f3e8ff",5,300,650); });
+      hit(2050); at(2050,()=>{ fxBurst(b,u.c,300,0); fxRings(ground,u.c,3,0,300); fxStar(b,"#ffe29a",80); });
+      at(2350,()=>fxRise({x:W/2,y:-10},"#e6d3ff",{n:12,width:W/fxS*.8,height:-H*.8/fxS,cls:"spark",size:5,dur:1300}));
+    }
     const holdRounds={black:2,apollo:3}[u.omen];
     if(holdRounds)afterState.set(f,{type:u.omen,until:game.round+holdRounds-1});
   }
@@ -2156,7 +2232,7 @@
     run(anchorOf(f),anchorOf(target),elementColors[f.id]||"#e8c77e",f);
   }
   function heroAura(id) {
-    const n={black:3,underworld:9,apollo:8,war:12}[id]||0;
+    const n={black:3,underworld:9,apollo:8,war:12,yishen:9}[id]||0;
     const parts=Array.from({length:n},(_,i)=>`<i style="--i:${i};--d:${(-i*.53-(i%3)*.4).toFixed(2)}s;--x:${8+(i*37)%84}%"></i>`).join("");
     return `<span class="hero-aura aura-${id}" aria-hidden="true">${id==="black"?`<span class="orbit">${parts}</span>`:parts}</span>`;
   }
@@ -2196,11 +2272,13 @@
     return {id,side,name:h.name,hp:h.hp,maxHp:h.hp,qi:0,shield:0,shieldUsed:false,block:0,invuln:false,
     skillImmune:false,heavyWard:false,control:0,fear:0,weak:0,silence:0,suppressed:0,firstTurns:0,charge:0,
       nextDamage:0,nextDouble:false,soulquake:0,empower:0,marked:false,hitCount:0,uses:{},discount:false,
+      clones:0,convUses:2,trueQueue:0,trueReady:0,guardQueue:0,guardReady:0,regenQueue:0,regenReady:0,
+      chargeStreak:0,chargeInterrupts:0,chargeDead:false,chargeActed:false,stolen:[],
       passiveWard:false, logName:side==="player"?"你":"AI"};
   }
   function heroMarkup(id) {
     const h=heroes[id];
-    const titles={black:"THE SHADOW REAPER",underworld:"LORD OF THE UNDERWORLD",apollo:"THE SUN ARCHER",war:"GOD OF WAR"};
+    const titles={black:"THE SHADOW REAPER",underworld:"LORD OF THE UNDERWORLD",apollo:"THE SUN ARCHER",war:"GOD OF WAR",yishen:"THE ALIEN GOD"};
     return `<button class="gate gate-${id}" data-hero="${id}" role="option" aria-pressed="false" aria-label="${h.name} · ${h.tagline}">
       <span class="gate-light" aria-hidden="true"></span>
       <span class="gate-arch" aria-hidden="true"><span class="gate-glass"></span><span class="gate-rays"></span></span>
@@ -2325,14 +2403,14 @@
 
   const rematchLabel=$("result-rematch").textContent;
   function startOnline(o) {
-    chosen=o.hero; online={remote:{},mine:null,host:!!o.host};
+    chosen=o.hero; online={remote:{},remoteConv:{},pending:null,mine:null,host:!!o.host};
     busy=false; selected=null;
     document.querySelector('[data-action-tab="basic"]').click();
     game={round:1,player:makeFighter(o.hero,"player"),enemy:makeFighter(o.oppHero,"enemy"),over:false,log:[],aiCommitted:null,online:true};
     game.enemy.logName=o.oppName||"对手";
     setOppRole(true); $("result-rematch").textContent="返回大厅";
     $("lobby-screen").hidden=true; $("choose-screen").hidden=true; $("battle-screen").hidden=false;
-    $("result-box").hidden=true; $("turn-state").textContent="等待出招"; $("lock-button").textContent="锁定行动";
+    $("result-box").hidden=true; $("turn-state").textContent="等待出招"; $("lock-button").textContent="锁定行动"; convCb=null; $("convert-row").hidden=true;
     $("log").innerHTML="";
     addLog(`你选择了<strong>${heroes[o.hero].name}</strong>，对手 <strong>${game.enemy.logName}</strong> 派出<strong>${heroes[o.oppHero].name}</strong>。`);
     $("result-box").removeAttribute("data-result");
@@ -2352,8 +2430,39 @@
     $("battle-grid").classList.remove("clash"); void $("battle-grid").offsetWidth; $("battle-grid").classList.add("clash");
     window.setTimeout(()=>$("battle-grid").classList.remove("clash"),760);
     addLog(`行动揭晓：你使用 <strong>${my.name}</strong>，${opp()} 使用 <strong>${theirs.name}</strong>。`);
+    const turnGame=game, rnd=game.round;
+    window.setTimeout(()=>{ if(game===turnGame)beginOnlineResolve(my,theirs,rnd); },620);
+  }
+  function beginOnlineResolve(my,theirs,rnd) {
     const turnGame=game;
-    window.setTimeout(()=>{if(game===turnGame)resolveTurn(my,theirs);},620);
+    const mh=convHits(game.player,my), th=convHits(game.enemy,theirs);
+    const st={rnd,theirs,th,myDone:!mh,theirDone:!th};
+    online.pending=st;
+    const check=()=>{ if(game===turnGame&&online.pending===st&&st.myDone&&st.theirDone){ online.pending=null; resolveTurn(my,theirs); } };
+    st.check=check;
+    if(th&&online.remoteConv[rnd]!==undefined) {
+      const c=online.remoteConv[rnd]; delete online.remoteConv[rnd];
+      if(c&&th[c.idx]&&["physical","magic","true"].includes(c.type))theirs.convPlan={idx:c.idx,type:c.type};
+      st.theirDone=true;
+    }
+    if(mh) {
+      promptConv(game.player,mh,theirs,plan=>{
+        if(game!==turnGame)return;
+        if(plan)my.convPlan=plan;
+        st.myDone=true;
+        window.dispatchEvent(new CustomEvent("duel:send",{detail:{round:rnd,kind:"conv",conv:plan}}));
+        check();
+      });
+    }
+    check();
+  }
+  function remoteConv(round,conv) {
+    if(!game||!game.online||game.over||round<game.round)return;
+    const st=online.pending;
+    if(st&&st.rnd===round&&st.th&&!st.theirDone) {
+      if(conv&&st.th[conv.idx]&&["physical","magic","true"].includes(conv.type))st.theirs.convPlan={idx:conv.idx,type:conv.type};
+      st.theirDone=true; st.check();
+    } else if(!st||st.rnd!==round)online.remoteConv[round]=conv||null;
   }
   function onlineSyncLead() {
     game.aiCommitted=null;
@@ -2377,7 +2486,7 @@
     if(!game||!game.online||game.over)return;
     finish("win",{noRecord:true,note:"对手已离开对局，本局不计战绩"});
   }
-  window.godsGame={startOnline,remoteAction,opponentLeft,showChoose(){$("choose-screen").hidden=false;requestAnimationFrame(hallUpdate);}};
+  window.godsGame={startOnline,remoteAction,remoteConv,opponentLeft,showChoose(){$("choose-screen").hidden=false;requestAnimationFrame(hallUpdate);}};
   function startGame() {
     if(!chosen)return;
     busy=false; selected=null;
@@ -2387,7 +2496,7 @@
     online=null; setOppRole(false); $("result-rematch").textContent=rematchLabel;
     game={round:1,player:makeFighter(chosen,"player"),enemy:makeFighter(enemyId,"enemy"),over:false,log:[],aiCommitted:null};
     $("choose-screen").hidden=true; $("battle-screen").hidden=false;
-    $("result-box").hidden=true; $("turn-state").textContent="等待出招"; $("lock-button").textContent="锁定行动";
+    $("result-box").hidden=true; $("turn-state").textContent="等待出招"; $("lock-button").textContent="锁定行动"; convCb=null; $("convert-row").hidden=true;
     $("log").innerHTML="";
     addLog(`你选择了<strong>${heroes[chosen].name}</strong>，AI 派出<strong>${heroes[enemyId].name}</strong>。`);
     $("result-box").removeAttribute("data-result");
@@ -2409,6 +2518,38 @@
     const el=document.createElement("div"); el.className=`log-item log-${category}`; el.dataset.zh=msg; el.innerHTML=I18N.trLog(msg);
     $("log").prepend(el);
   }
+  const typeName={normal:"普伤",physical:"物伤",magic:"法伤",true:"真伤"};
+  let convCb=null;
+  function convHits(f,a) {
+    if(f.id!=="yishen"||f.convUses<=0||!a)return null;
+    let hs=[];
+    if(a.kind==="basic")hs=a.hit?[{type:"normal",n:a.hit}]:[];
+    else if(a.effect?.rushAttack)hs=f.chargeStreak>0?[{type:"normal",n:f.chargeStreak*2}]:[];
+    else hs=(a.effect?.hits||[]).map(h=>({type:h.type,n:h.n}));
+    return hs.length?hs:null;
+  }
+  function promptConv(f,hits,oppAct,cb) {
+    const row=$("convert-row");
+    row.hidden=false;
+    row.innerHTML=`<span class="cv-label">被动 · 转换伤害（剩余 ${f.convUses} 次）：对手使用 ${oppAct.name}。可将你的一段伤害转为：</span>`+
+      hits.map((h,i)=>`<div class="cv-hit"><span>第 ${i+1} 段 · ${typeName[h.type]} ${h.n}</span>${["physical","magic","true"].filter(t=>t!==h.type).map(t=>`<button type="button" class="cv-chip" data-i="${i}" data-t="${t}">转为${typeName[t]}</button>`).join("")}</div>`).join("")+
+      `<button type="button" class="cv-chip" data-skip="1">不转换</button>`;
+    $("turn-state").textContent="选择是否转换伤害";
+    convCb=plan=>{ row.hidden=true; row.innerHTML=""; convCb=null; cb(plan); };
+  }
+  $("convert-row").addEventListener("click",e=>{
+    const b=e.target.closest("button.cv-chip"); if(!b||!convCb)return;
+    if(b.dataset.skip)convCb(null); else convCb({idx:+b.dataset.i,type:b.dataset.t});
+  });
+  function skillReason(f,ef) {
+    if(ef.cloneCost&&f.clones<ef.cloneCost)return "分身不足";
+    if(ef.chargeUp||ef.rushAttack) {
+      if(f.chargeDead)return "已失效";
+      if(ef.chargeUp&&f.chargeStreak>=3)return "蓄力已满";
+      if(ef.rushAttack&&f.chargeStreak<1)return "需先蓄力";
+    }
+    return "";
+  }
   function drawActions() {
     const p=game.player, hero=heroes[p.id];
     const openingTurn=game.round===1;
@@ -2428,19 +2569,20 @@
     $("basic-actions").innerHTML=basic.map(a=>{
       let cost=a.cost||0;
       if(p.id==="apollo"&&p.discount&&a.hit)cost=Math.max(0,cost-2);
-      if(p.id==="war"&&a.hit&&p.empower>0)cost=Math.max(0,cost-0);
+      if(p.id==="war"&&a.hit)cost=Math.max(0,cost-1);
       const disabled=busy||p.qi<cost||(openingTurn&&a.id!=="gather");
       const glyph=actionGlyphs[a.id]||"✦";
       const reason=busy?"锁定中":openingTurn&&a.id!=="gather"?"首回合":p.qi<cost?"气不足":"";
       const kind=a.hit?"attack":a.shield?"guard":"charge";
-      return `<button class="action-button basic-action kind-${kind}" data-action="basic:${a.id}" data-reason="${reason}" ${disabled?"disabled":""}><span class="action-icon">${glyph==="eye"?"◉":glyph}</span><span class="action-copy"><b>${a.name}</b><small>${openingTurn&&a.id==="gather"?"首回合固定行动 · 气 +1":a.desc}</small></span></button>`;
+      return `<button class="action-button basic-action kind-${kind}" data-action="basic:${a.id}" data-reason="${reason}" ${disabled?"disabled":""}><span class="action-icon">${glyph==="eye"?"◉":glyph}</span><span class="action-copy"><b>${a.name}</b><small>${openingTurn&&a.id==="gather"?"首回合固定行动 · 气 +1":(a.cost&&cost!==a.cost?a.desc.replace(/消耗 \d+ 气/,`消耗 ${cost} 气`):a.desc)}</small></span></button>`;
     }).join("");
-    $("skill-actions").innerHTML=hero.skills.map(s=>{
+    $("skill-actions").innerHTML=[...hero.skills,...(p.stolen||[]).map(x=>[x[0],x[1],`夺取 · ${x[2]}`,x[3]])].map(s=>{
       const [id,name,desc,effect]=s, uses=p.uses[id]||0, max=effect.uses||1;
-      const disabled=busy||openingTurn||uses>=max;
+      const sr=skillReason(p,effect);
+      const disabled=busy||openingTurn||uses>=max||!!sr;
       const glyph=actionGlyphs[id]||"✦";
-      const reason=busy?"锁定中":openingTurn?"首回合":uses>=max?"已用尽":"";
-      return `<button class="action-button skill-action skill-${id}" data-action="skill:${id}" data-reason="${reason}" ${disabled?"disabled":""}><span class="action-icon">${glyph==="eye"?"◉":glyph}</span><span class="action-copy"><b>${name}${effect.uses?` (${max-uses} 次)`:""}</b><small>${openingTurn?"首回合必须聚气":desc}</small></span></button>`;
+      const reason=busy?"锁定中":openingTurn?"首回合":uses>=max?"已用尽":sr;
+      return `<button class="action-button skill-action skill-${id}" data-action="skill:${id}" data-reason="${reason}" ${disabled?"disabled":""}><span class="action-icon">${glyph==="eye"?"◉":glyph}</span><span class="action-copy"><b>${name}${effect.uses&&effect.uses<99?` (${max-uses} 次)`:""}</b><small>${openingTurn?"首回合必须聚气":desc}</small></span></button>`;
     }).join("");
     document.querySelectorAll(".action-button").forEach(btn=>btn.addEventListener("click",()=>{
       if(btn.disabled||busy||game.over)return;
@@ -2462,16 +2604,18 @@
       if(!a)return null;
       let cost=a.cost||0;
       if(f.id==="apollo"&&f.discount&&a.hit)cost=Math.max(0,cost-2);
+      if(f.id==="war"&&a.hit)cost=Math.max(0,cost-1);
       if(f.qi<cost)return null;
       return {id,name:a.name,kind:"basic",cost,hit:a.hit,shield:a.shield,qi:a.qi};
     }
-    const sk=heroes[f.id].skills.find(x=>x[0]===id);
+    const sk=[...heroes[f.id].skills,...(f.stolen||[])].find(x=>x[0]===id);
     if(!sk||(f.uses[id]||0)>=(sk[3].uses||1))return null;
+    if(skillReason(f,sk[3]))return null;
     return {id,name:sk[1],kind:"skill",effect:structuredClone(sk[3])};
   }
   function lockAction() {
     if(!selected||busy||game.over)return;
-    const p=game.player, action=getAction(p,selected);
+    const p=game.player, tok=selected, action=getAction(p,tok);
     if(!action)return;
     if(game.online&&game.round>1&&game.enemy.firstTurns>0&&!game.aiCommitted)return;
     busy=true; $("lock-button").disabled=true; $("lock-button").textContent="行动已锁定";
@@ -2482,7 +2626,7 @@
       online.mine=action;
       $("turn-state").textContent="等待对手锁定…";
       $("control-panel").classList.add("is-locked");
-      window.dispatchEvent(new CustomEvent("duel:send",{detail:{round:game.round,token:selected}}));
+      window.dispatchEvent(new CustomEvent("duel:send",{detail:{round:game.round,token:tok}}));
       onlineTryResolve();
       return;
     }
@@ -2495,7 +2639,12 @@
     addLog(`行动揭晓：你使用 <strong>${action.name}</strong>，AI 使用 <strong>${aiAction.name}</strong>。`);
     const turnGame=game;
     $("control-panel").classList.add("is-locked");
-    window.setTimeout(()=>{if(game===turnGame)resolveTurn(action,aiAction);},620);
+    window.setTimeout(()=>{
+      if(game!==turnGame)return;
+      const hs=convHits(p,action);
+      const go=plan=>{ if(game!==turnGame)return; if(plan)action.convPlan=plan; resolveTurn(action,aiAction); };
+      if(hs)promptConv(p,hs,aiAction,go); else go(null);
+    },620);
   }
   function chooseAI(ai, player) {
     if(game.round===1)return getAction(ai,"basic:gather");
@@ -2521,6 +2670,12 @@
       if(ef.qi)score+=ai.qi<2?2:0;
       if(ef.nextDamage||ef.nextDouble)score+=1.2;
       if(ef.weaken)score+=1;
+      if(ef.summon)score+=ai.clones<2?3:-1;
+      if(ef.cloneCost)score+=1.2;
+      if(ef.devour)score+=1.8;
+      if(ef.silenceNow)score+=2.2;
+      if(ef.chargeUp)score+=ai.chargeStreak>=2?-1:.8;
+      if(ef.rushAttack)score+=1.5+ai.chargeStreak;
       if((ai.uses[id]||0)>0)score-=.3;
       add(`skill:${id}`,score);
     }
@@ -2543,7 +2698,11 @@
     }
     const p=game.player,e=game.enemy, actors=[{f:p,a:pa,o:e},{f:e,a:ea,o:p}];
     if(game.online&&!online.host)actors.reverse();
-    for(const {f} of actors)f.shieldUsed=false;
+    for(const {f} of actors) {
+      f.shieldUsed=false;
+      if(f.guardReady>0){ f.shield+=2*f.guardReady; showBarrier(f,"shield"); heal(f,f.guardReady,"恢复"); f.guardReady=0; }
+      if(f.regenReady>0){ heal(f,f.regenReady,"恢复"); f.regenReady=0; }
+    }
     const oldTimers=new Map(actors.map(({f})=>[f,{control:f.control,fear:f.fear,weak:f.weak,silence:f.silence,suppressed:f.suppressed,firstTurns:f.firstTurns}]));
     for(const {f} of actors)f.lastDamage=0;
     for(const {f,a} of actors) {
@@ -2553,6 +2712,22 @@
         const effect=f.control>0?"控制":f.fear>0?"恐惧":f.suppressed>0?"压制":"沉默";
         addLog(`${f.logName}受到${effect}影响，行动未能执行。`);
         continue;
+      }
+    }
+    for(const X of actors) {
+      const xe=X.a.effect; if(X.a.blocked||!xe)continue;
+      const O=actors.find(y=>y!==X);
+      if(xe.devour&&O.a.kind==="skill"&&!O.a.blocked&&!O.a.negated) {
+        O.a.negated=true;
+        addLog(`${X.f.logName}发动异能吞噬，复制了 <strong>${O.a.name}</strong>：其效果无效，仅伤害仍会命中。`);
+        const def=[...heroes[O.f.id].skills,...(O.f.stolen||[])].find(x=>x[0]===O.a.id);
+        if(def&&!heroes[X.f.id].skills.some(x=>x[0]===def[0])&&!X.f.stolen.some(x=>x[0]===def[0])) {
+          X.f.stolen.push(def);
+          addLog(`${X.f.logName}获得了技能 <strong>${O.a.name}</strong>。`);
+        }
+      } else if(xe.silenceNow&&O.a.kind==="skill"&&!O.a.blocked&&!O.a.effect?.invuln) {
+        O.f.uses[O.a.id]=(O.f.uses[O.a.id]||0)+1; O.a.blocked=true;
+        addLog(`${O.f.logName}的 <strong>${O.a.name}</strong> 被时空泯灭沉默，无效。`);
       }
     }
     const fast=actors.find(x=>x.a.effect?.priority&&!x.a.blocked);
@@ -2566,23 +2741,23 @@
     if(batches.length===2)cancelClashes(batches[0].hits,batches[1].hits,batches[0].f,batches[1].f);
     for(const b of batches)for(const hit of b.hits)if(hit.n>0)dealHit(b.f,b.o,hit);
     for(const {f,a,o} of actors) {
-      if(a.kind==="skill"&&a.effect?.bonusTrue) {
+      if(a.kind==="skill"&&!a.negated&&a.effect?.bonusTrue) {
         const dealt=f.lastDamage||0;
         if(dealt>0)dealHit(f,o,{type:"true",n:Math.floor(dealt*a.effect.bonusTrue),bonus:true,fromSkill:true});
       }
-      if(a.kind==="skill"&&a.effect?.apply&&(f.lastDamage>0||!a.effect.hits?.length)&&o.shield===0&&!o.invuln&&!o.skillImmune&&!o.silence&&!o.suppressed) {
+      if(a.kind==="skill"&&!a.negated&&a.effect?.apply&&(f.lastDamage>0||!a.effect.hits?.length)&&o.shield===0&&!o.invuln&&!o.skillImmune&&!o.silence&&!o.suppressed) {
         if(a.effect.apply==="fear")o.fear=Math.max(o.fear,1);
         else if(a.effect.apply==="control")o.control=Math.max(o.control,1);
         addLog(`${o.logName}受到<strong>${a.effect.apply==="fear"?"恐惧":"控制"}</strong>效果。`);
       }
-      if(a.kind==="skill"&&a.effect?.lifesteal&&f.lastDamage>0)heal(f,f.lastDamage,"吸取");
+      if(a.kind==="skill"&&!a.negated&&a.effect?.lifesteal&&f.lastDamage>0)heal(f,f.lastDamage,"吸取");
       if(f.soulquake>0&&f.hp>0&&!game.over) {
         f.soulquake--;
         addLog(`${f.logName}的<strong>地狱冥魂震</strong>余震（剩余 ${f.soulquake} 回合）。`);
         dealHit(f,o,{type:"physical",n:1,pierce:1,fromSkill:true,technique:"soulquake",actionName:"地狱冥魂震"});
         heal(f,2,"冥魂回复");
       }
-      if(a.kind==="skill"&&a.effect?.aftershock&&!a.blocked)f.soulquake=a.effect.aftershock;
+      if(a.kind==="skill"&&!a.negated&&a.effect?.aftershock&&!a.blocked)f.soulquake=a.effect.aftershock;
       if(f.marked&&a.kind==="basic"&&a.hit) { addLog(`${f.logName}触发<strong>千裂拳标记</strong>，追加 1 点物伤。`);dealHit(f,o,{type:"physical",n:1,technique:"thousand",actionName:"千裂拳"});f.marked=false; }
       if(f.id==="underworld") {
         f.hitCount+=f.damageTakenThisTurn||0;
@@ -2591,6 +2766,17 @@
     }
     for(const {f} of actors) {
       f.shield=0; f.block=0; f.invuln=false; f.skillImmune=false;
+      f.trueReady=f.trueQueue; f.trueQueue=0;
+      f.guardReady=f.guardQueue; f.guardQueue=0; f.regenReady=f.regenQueue; f.regenQueue=0;
+      if(f.id==="yishen") {
+        const act=actors.find(x=>x.f===f).a;
+        if(f.chargeStreak>0&&!f.chargeActed&&!act.blocked) {
+          f.chargeStreak=0; f.chargeInterrupts++;
+          addLog(f.chargeInterrupts>=2?`${f.logName}的蓄力再次被中断，<strong>蓄力冲锋永久失效</strong>。`:`${f.logName}的蓄力被中断，连续蓄力次数清零。`);
+          if(f.chargeInterrupts>=2)f.chargeDead=true;
+        }
+        f.chargeActed=false;
+      }
       f.damageTakenThisTurn=0;
       const old=oldTimers.get(f);
       if(old.control>0)f.control=Math.max(0,f.control-1);
@@ -2635,6 +2821,7 @@
       return;
     }
     const ef=a.effect||{};
+    if(a.negated){ if(a.kind==="skill")f.uses[a.id]=(f.uses[a.id]||0)+1; return; }
     presentAction(f,a,o);
     if(a.kind==="skill") {
       f.uses[a.id]=(f.uses[a.id]||0)+1;
@@ -2671,6 +2858,20 @@
     }
     if(ef.opponentFirst)o.firstTurns=Math.max(o.firstTurns,ef.opponentFirst);
     if(ef.mark)f.marked=true;
+    if(a.convPlan) {
+      f.convUses--;
+      addLog(`${f.logName}发动被动，将第 ${a.convPlan.idx+1} 段伤害转换为<strong>${typeName[a.convPlan.type]}</strong>。`);
+    }
+    if(ef.summon) {
+      f.clones=Math.min(6,f.clones+ef.summon);
+      addLog(`${f.logName}召唤了分身（共 ${f.clones} 个）。`);
+    }
+    if(ef.cloneCost)f.clones-=ef.cloneCost;
+    if(ef.trueNext)f.trueQueue+=ef.trueNext;
+    if(ef.guardNext)f.guardQueue+=1;
+    if(ef.regenNext)f.regenQueue+=ef.regenNext;
+    if(ef.chargeUp){ f.chargeStreak=Math.min(3,f.chargeStreak+1); f.chargeActed=true; addLog(`${f.logName}蓄力（连续 ${f.chargeStreak} 次）。`); }
+    if(ef.rushAttack){ const n=f.chargeStreak*2; a.resolvedHits=[{type:"normal",n}]; f.chargeStreak=0; f.chargeActed=true; }
     if(a.kind==="basic"&&a.hit) {
       let type=f.id==="apollo"?"magic":"normal";
       let n=a.hit+(f.id==="apollo"?1:0)+(f.id==="black"&&o.hp<5?1:0);
@@ -2683,8 +2884,13 @@
     if(a.blocked||f.hp<=0)return [];
     const ef=a.effect||{};
     let hits=a.resolvedHits||ef.hits?.map(h=>({...h}))||[];
+    if(a.negated)hits=hits.map(h=>({...h,unimmune:true}));
+    if(a.convPlan&&hits[a.convPlan.idx])hits=hits.map((h,i)=>i===a.convPlan.idx?{...h,type:a.convPlan.type}:h);
     if(!hits.length&&f.charge>0){hits=[{type:"physical",n:f.charge}];f.charge=0;}
-    if(!hits.length)return [];
+    const extra=[];
+    if(f.trueReady>0){extra.push({type:"true",n:f.trueReady});f.trueReady=0;}
+    const ex=extra.map(h=>({...h,fromSkill:a.kind==="skill",technique:a.id,actionName:a.name}));
+    if(!hits.length)return ex;
     const x=hits.map(h=>({...h,fromSkill:a.kind==="skill",technique:a.id,actionName:a.name}));
     if(f.id==="black"&&target.hp<5)x.push({type:"true",n:1,technique:a.id,actionName:a.name});
     if(f.id==="underworld"&&target.fear>0)x.push({type:"true",n:3,technique:a.id,actionName:a.name});
@@ -2692,6 +2898,7 @@
     if(f.nextDamage){x[0].n+=f.nextDamage;f.nextDamage=0;}
     if(f.nextDouble){for(const h of x)h.n*=2;f.nextDouble=false;}
     if(f.weak>0&&!ef.ignoreNegative)for(const h of x)h.n=Math.max(0,h.n-1);
+    x.push(...ex);
     return x;
   }
   function cancelClashes(ah,bh,a,b) {
@@ -2702,28 +2909,21 @@
       else if(normalA>normalB){bh.forEach(h=>{if(h.type==="normal")h.n=0;});addLog(`${a.logName}的普伤吞噬对手普伤。`);}
       else {ah.forEach(h=>{if(h.type==="normal")h.n=0;});addLog(`${b.logName}的普伤吞噬对手普伤。`);}
     }
+    // 物伤只与物伤、法伤只与法伤对撞：各有一段伤害直接相互抵消，无视数值大小（多段伤害只抵消其中一段）；物伤与法伤之间不发生任何事
     for(const type of ["physical","magic"]) {
-      const hitsA=ah.filter(h=>h.n>0&&h.type===type);
-      const hitsB=bh.filter(h=>h.n>0&&h.type===type);
-      if(!hitsA.length||!hitsB.length)continue;
-      const totalA=hitsA.reduce((n,h)=>n+h.n,0);
-      const totalB=hitsB.reduce((n,h)=>n+h.n,0);
-      const canceled=Math.min(totalA,totalB);
-      const label=type==="physical"?"物伤":"法伤";
-      let remain=canceled;
-      ah.forEach(h=>{if(h.type===type&&remain>0){const used=Math.min(h.n,remain);h.n-=used;remain-=used;}});
-      remain=canceled;
-      bh.forEach(h=>{if(h.type===type&&remain>0){const used=Math.min(h.n,remain);h.n-=used;remain-=used;}});
-      if(totalA===totalB)addLog(`${label}相等，<strong>相互抵消</strong>。`);
-      else addLog(`${totalA>totalB?a.logName:b.logName}的${label}抵消对手的${label}，剩余伤害结算。`);
+      const x=ah.find(h=>h.n>0&&h.type===type), y=bh.find(h=>h.n>0&&h.type===type);
+      if(!x||!y)continue;
+      addLog(`${typeName[type]}对撞：${a.logName}的${typeName[type]} ${x.n} 与 ${b.logName}的${typeName[type]} ${y.n}，<strong>无视数值大小，相互抵消</strong>。`);
+      x.n=0; y.n=0;
     }
   }
   function dealHit(attacker,target,hit) {
     if(game.over||hit.n<=0)return 0;
-    if(target.heavyWard&&hit.n>3){target.heavyWard=false;addLog(`${target.logName}的幽幻之盾抵挡了超过 3 点的强攻。`);return 0;}
-    if(target.invuln){addLog(`${target.logName}处于<strong>无敌</strong>，伤害无效。`);return 0;}
+    if(target.heavyWard&&hit.n>3&&!hit.unimmune){target.heavyWard=false;addLog(`${target.logName}的幽幻之盾抵挡了超过 3 点的强攻。`);return 0;}
+    if(target.invuln&&!hit.unimmune){addLog(`${target.logName}处于<strong>无敌</strong>，伤害无效。`);return 0;}
     if(attacker.id==="war"&&attacker.side!=="player"){} // passive is applied when selecting a skill
-    if(target.skillImmune&&hit.fromSkill){addLog(`${target.logName}的<strong>技能免疫</strong>抵挡伤害。`);return 0;}
+    if(target.skillImmune&&hit.fromSkill&&!hit.unimmune){
+      addLog(`${target.logName}的<strong>技能免疫</strong>抵挡伤害。`);return 0;}
     createCombatEffect(attacker,target,hit.type,hit.n,{id:hit.technique||"punch1",name:hit.actionName||"追加攻击"});
     if(target.block>0){const blocked=Math.min(Math.max(0,target.block-(hit.pierce||0)),hit.n);target.block-=blocked;hit.n-=blocked;if(blocked)addLog(`${target.logName}格挡 ${blocked} 点伤害。`);}
     if(hit.n<=0)return 0;
@@ -2771,7 +2971,11 @@
     if(f.firstTurns)s.push(`先手选择 ${f.firstTurns} 回合`); if(f.charge)s.push(`蓄力 +${f.charge}`);
     if(f.soulquake)s.push(`冥魂余震 ${f.soulquake}`);
     if(f.empower)s.push(`普攻强化 ×${f.empower}`); if(f.nextDamage)s.push(`攻击强化 +${f.nextDamage}`);
-    const statusClasses={无敌:"invulnerable",受控:"control",恐惧:"fear",虚弱:"weak",沉默:"silence",压制:"suppressed",技能免疫:"immune",幽幻守护:"ward",先手选择:"initiative",蓄力:"charge",普攻强化:"empower",攻击强化:"buff",冥魂余震:"charge"};
+    if(f.clones)s.push(`分身 ×${f.clones}`);
+    if(f.chargeStreak)s.push(`蓄力 ${f.chargeStreak}/3`); if(f.chargeDead)s.push("蓄力失效"); else if(f.chargeInterrupts)s.push(`蓄力中断 ×${f.chargeInterrupts}`);
+    if(f.trueQueue||f.trueReady)s.push("真伤待发"); if(f.guardQueue||f.guardReady)s.push("护盾待发"); if(f.regenQueue||f.regenReady)s.push("恢复待发");
+    if(f.id==="yishen"&&f.convUses>0)s.push(`转换 ×${f.convUses}`);
+    const statusClasses={无敌:"invulnerable",受控:"control",恐惧:"fear",虚弱:"weak",沉默:"silence",压制:"suppressed",技能免疫:"immune",幽幻守护:"ward",先手选择:"initiative",蓄力:"charge",普攻强化:"empower",攻击强化:"buff",分身:"buff",蓄力失效:"suppressed",蓄力中断:"weak",真伤待发:"charge",护盾待发:"ward",恢复待发:"buff",转换:"initiative",冥魂余震:"charge"};
     return s.map(x=>`<span class="status status-${statusClasses[x.split(" ")[0]]||"default"}">${x}</span>`).join("");
   }
   function render() {
@@ -2783,6 +2987,10 @@
       const sprite=$(`${p}-icon`);
       sprite.className="fighter-sprite";
       if(sprite.dataset.hero!==f.id){sprite.dataset.hero=f.id;sprite.innerHTML=heroArt(f.id)+heroAura(f.id)+afterMarkup;}
+      let cl=sprite.querySelector(".clone-layer");
+      if(!cl){cl=document.createElement("span");cl.className="clone-layer";cl.setAttribute("aria-hidden","true");sprite.prepend(cl);}
+      const cn=f.clones||0;
+      if(cl.dataset.n!==String(cn)){cl.dataset.n=cn;cl.innerHTML=Array.from({length:cn},(_,i)=>`<img class="clone-shadow" src="assets/hero-${f.id}.webp" style="--i:${i}" alt="" draggable="false">`).join("");}
       $(`${p}-hp-text`).textContent=`${f.hp} / ${f.maxHp}`;
       $(`${p}-hp-bar`).style.width=`${Math.max(0,100*f.hp/f.maxHp)}%`;
       const fighterEl=$(`${p}-fighter`);
@@ -2853,7 +3061,7 @@
       <li><b>护盾</b>：只存在于当前回合，只会吸收<b>一次</b>受到的伤害。</li>
       <li><b>格挡</b>：当前回合内减免伤害，可以连续抵挡多次直到用完。</li>
       <li><b>技能</b>：多数技能整场只能使用 <b>1 次</b>；个别技能标有可用次数（例如惩戒射击 5 次、灵魂干涉 2 次）。</li></ul>
-      <div class="tip">每次对局随机从你没选的三位神明中抽一位作为 AI 对手。游客可以游玩，但不会记录战绩；登录后胜负会进入个人档案和排行榜。</div>`,
+      <div class="tip">每次对局随机从你没选的神明中抽一位作为 AI 对手。游客可以游玩，但不会记录战绩；登录后胜负会进入个人档案和排行榜。</div>`,
     actions:`
       <h3>基础行动（所有神明通用）</h3>
       <div class="scroll-x"><table>
@@ -2889,14 +3097,14 @@
       <div class="scroll-x"><table>
         <tr><th>类型</th><th>来源</th><th>特点</th></tr>
         <tr><td><b>普伤</b></td><td>基础攻击（单拳～天眼）、混沌狂击</td><td>只与对手的普伤互相抵消</td></tr>
-        <tr><td><b>物伤</b></td><td>多数角色技能</td><td>只与对手的物伤互相抵消</td></tr>
-        <tr><td><b>法伤</b></td><td>阿波罗的攻击</td><td>只与对手的法伤互相抵消</td></tr>
+        <tr><td><b>物伤</b></td><td>多数角色技能</td><td>只与对手的物伤直接相互抵消，无视数值；与法伤相遇不发生任何事</td></tr>
+        <tr><td><b>法伤</b></td><td>阿波罗的攻击</td><td>只与对手的法伤直接相互抵消，无视数值；与物伤相遇不发生任何事</td></tr>
         <tr><td><b>真伤</b></td><td>魔眼、被动追加、堕落复仇杀追加</td><td>不能被抵消，<b>无视护盾</b></td></tr>
       </table></div>
-      <h3>伤害抵消（同类对撞）</h3>
+      <h3>伤害抵消</h3>
       <ul><li><b>普伤对普伤</b>：数值大的一方把对方的普伤全部吞噬，自己的伤害<b>完整保留</b>；数值相等则双方全部抵消。</li>
-      <li><b>物伤对物伤、法伤对法伤</b>：双方总量相减，较大的一方剩余部分继续结算；相等则全部抵消。</li>
-      <li>不同类型之间<b>不会</b>互相抵消（例如你的普伤打不掉对手的物伤）。</li></ul>
+      <li><b>物伤对物伤、法伤对法伤</b>：各有一段伤害<b>直接相互抵消，无视数值大小</b>。多段伤害只抵消其中一段，其余照常结算。</li>
+      <li><b>物伤与法伤相遇不发生任何事</b>，各自正常结算；普伤只与普伤抵消，真伤不能被抵消。</li></ul>
       <h3>防御结算顺序</h3>
       <ol style="margin:4px 0;padding-left:20px">
         <li><b>幽幻之盾</b>：本回合第一次超过 3 点的伤害被完全抵挡。</li>
@@ -2920,6 +3128,7 @@
         <tr><td><b>技能免疫</b></td><td>本回合免疫技能伤害</td><td>黑暗抹杀</td></tr>
         <tr><td><b>先手选择</b></td><td>拥有者必须<b>先</b>选择行动，对手能看到这个选择后再出招（对手视角即“后手”）；AI 或在线对手拥有该状态时，你能先看到对方选了什么</td><td>黎明前夜</td></tr>
         <tr><td><b>蓄力 / 强化</b></td><td>增加后续攻击的伤害</td><td>状态栏会显示剩余次数</td></tr>
+        <tr><td><b>分身</b></td><td>异神的资源（上限 6 个），用于释放“分身-”系列技能</td><td>无尽分身</td></tr>
       </table></div>
       <h3>施加控制 / 恐惧的条件</h3>
       <p>控制、恐惧等附加效果只有在目标<b>没有护盾、没有无敌、没有技能免疫</b>，且<b>攻击确实造成了伤害</b>时才会生效。所以对手举盾时，这类技能会失效。</p>
@@ -2964,7 +3173,7 @@
       <li><b>Shield</b>: lasts only this turn and absorbs damage from <b>one</b> hit only.</li>
       <li><b>Block</b>: reduces damage this turn and can stop several hits until it runs out.</li>
       <li><b>Skills</b>: most can be used only <b>once</b> per match; a few list a number of uses (e.g. Smiting Shot ×5, Soul Interference ×2).</li></ul>
-      <div class="tip">Each match, the AI opponent is picked at random from the three gods you didn't choose. Guests can play, but results aren't recorded; when logged in, wins and losses go to your profile and the leaderboard.</div>`,
+      <div class="tip">Each match, the AI opponent is picked at random from the gods you didn't choose. Guests can play, but results aren't recorded; when logged in, wins and losses go to your profile and the leaderboard.</div>`,
     actions:`
       <h3>Basic actions (shared by all gods)</h3>
       <div class="scroll-x"><table>
@@ -3000,14 +3209,14 @@
       <div class="scroll-x"><table>
         <tr><th>Type</th><th>Source</th><th>Notes</th></tr>
         <tr><td><b>Normal</b></td><td>Basic attacks (Single Punch – Sky Eye), Chaos Strike</td><td>Only cancels the opponent's normal damage</td></tr>
-        <tr><td><b>Physical</b></td><td>Most hero skills</td><td>Only cancels the opponent's physical damage</td></tr>
-        <tr><td><b>Magic</b></td><td>Apollo's attacks</td><td>Only cancels the opponent's magic damage</td></tr>
+        <tr><td><b>Physical</b></td><td>Most hero skills</td><td>Only cancels directly against the opponent's physical damage, regardless of value; nothing happens against magic</td></tr>
+        <tr><td><b>Magic</b></td><td>Apollo's attacks</td><td>Only cancels directly against the opponent's magic damage, regardless of value; nothing happens against physical</td></tr>
         <tr><td><b>True</b></td><td>Demon Eye, passive bonuses, Fallen Vengeance's bonus</td><td>Can't be cancelled and <b>ignores shields</b></td></tr>
       </table></div>
-      <h3>Damage cancelling (same-type clashes)</h3>
+      <h3>Damage cancelling</h3>
       <ul><li><b>Normal vs normal</b>: the larger side swallows all of the other's normal damage and <b>keeps its own in full</b>; if equal, both cancel completely.</li>
-      <li><b>Physical vs physical, magic vs magic</b>: the totals are subtracted; the larger side's remainder carries on; if equal, both cancel completely.</li>
-      <li>Different types <b>never</b> cancel each other (e.g. your normal damage can't cancel their physical damage).</li></ul>
+      <li><b>Physical vs physical, magic vs magic</b>: one hit from each side <b>cancels directly, regardless of value</b>. For multi-hit attacks only one segment is cancelled; the rest resolve normally.</li>
+      <li><b>Physical vs magic: nothing happens</b> — both resolve normally. Normal damage only cancels normal damage, and true damage can't be cancelled.</li></ul>
       <h3>Defense order</h3>
       <ol style="margin:4px 0;padding-left:20px">
         <li><b>Phantom Shield</b>: fully blocks the first hit over 3 damage this turn.</li>
@@ -3031,6 +3240,7 @@
         <tr><td><b>Skill Immune</b></td><td>Immune to skill damage this turn</td><td>Dark Annihilation</td></tr>
         <tr><td><b>Initiative</b></td><td>The holder must choose <b>first</b>, and the opponent chooses after seeing it; when an AI or online opponent has this status, you see what they chose first</td><td>Night Before Dawn</td></tr>
         <tr><td><b>Charge / Empower</b></td><td>Increases the damage of later attacks</td><td>The status bar shows remaining uses</td></tr>
+        <tr><td><b>Clones</b></td><td>Alien God's resource (max 6), spent on the “Clone:” skills</td><td>Endless Clones</td></tr>
       </table></div>
       <h3>Conditions for applying Control / Fear</h3>
       <p>Control, Fear and similar riders only take effect if the target has <b>no shield, no invulnerability and no skill immunity</b>, and the <b>attack actually dealt damage</b>. So when the opponent raises a shield, these skills fizzle.</p>
@@ -3061,17 +3271,19 @@
   };
   const codexInfoEn = {
     black:{style:"An ambush type. Presses with priority actions and heavy physical damage; opponents with low HP keep taking damage from the passive.",
-      notes:{night:"Priority action: resolves before the opponent's shield and invulnerability — the key counter to defensive play.",eye:"True damage ignores shields; on hit it makes the opponent Feared (fizzles against a shield).",orb:"A single 3-damage physical hit; easily clashes with the opponent's physical damage.",shadow:"3 hits of 1 physical damage — great against a single shield.",darkkill:"4 physical damage, and you are immune to skill damage this turn.",resolve:"Removes all negative statuses — the antidote when you are controlled.",dawn:"Forces the opponent to choose first for the next 2 turns, so you can answer after seeing their move.",phantom:"Invulnerable this turn, and leaves a ward that blocks one later hit of more than 3 damage.",double:"Shield 3, and stores 3 charge damage (with no other attack that turn it fires at once as 3 physical damage).",revenge:"Ultimate: 5 physical damage plus true damage equal to half the damage dealt, invulnerable while casting, ignores your own debuffs."}},
+      notes:{night:"Priority action: resolves before the opponent's shield and invulnerability — the key counter to defensive play.",eye:"True damage ignores shields; on hit it makes the opponent Feared (fizzles against a shield).",orb:"A single 3-damage physical hit; easily cancels against the opponent's physical damage.",shadow:"3 hits of 1 physical damage — great against a single shield.",darkkill:"4 physical damage, and you are immune to skill damage this turn.",resolve:"Removes all negative statuses — the antidote when you are controlled.",dawn:"Forces the opponent to choose first for the next 2 turns, so you can answer after seeing their move.",phantom:"Invulnerable this turn, and leaves a ward that blocks one later hit of more than 3 damage.",double:"Shield 3, and stores 3 charge damage (with no other attack that turn it fires at once as 3 physical damage).",revenge:"Ultimate: 5 physical damage plus true damage equal to half the damage dealt, invulnerable while casting, ignores your own debuffs."}},
     underworld:{style:"A fear-pursuit type. Pressures with control and fear, then reaps with combo bursts.",
       notes:{blades:"2 hits of 2 physical damage.",hell:"2 physical damage, and you steal HP equal to the damage dealt.",interfere:"Controls the opponent; 2 uses; misses if the opponent has a shield.",gather:"Your next attack gains +2, and the opponent is Weakened for 2 turns.",mind:"Your next attack's damage is doubled, and the opponent is Weakened for 1 turn.",chaos:"Normal damage 4 with Pierce 1. Being normal damage, it clashes with and swallows the opponent's normal damage.",soulquake:"Ultimate: invulnerable this turn, 3 physical damage (Pierce 1); for the next 3 turns, deal 1 more physical damage and heal 2 HP each turn."}},
     apollo:{style:"A ranged magic type. Even basic attacks deal magic damage, and the more skills you cast the cheaper your attacks get.",
       notes:{radiance:"2 hits of 3 magic damage — 6 in total, your main burst.",bow:"Ultimate: 2 physical damage, plus Shield 3 and Block 1 — offense and defense in one.",heat:"5 magic damage, and on hit the opponent is Controlled.",judgement:"3 magic damage, usable 5 times in a row — steady, sustained damage.",light:"Invulnerable this turn, heal 4 HP, and Weaken the opponent for 2 turns."}},
+    yishen:{style:"A clone-tactics type. Endless Clones can be cast only once (3 clones), so you must budget them between Detonate, Guard, Bind and Spacetime Shear; the passive lets one hit change type after the opponent's action is revealed, deciding whether it cancels against their damage or not.",
+      notes:{pulse:"3 magic damage — plain, steady output.",ashield:"Gain Shield 3, enough to stop a single attack.",clones:"Summon 3 clones, once per match. Every clone skill consumes clones, so budget the 3 carefully.",cburst:"Spend 1 clone: deal 3 physical + 1 true damage now, and 1 more true damage next turn. Repeatable, limited only by clones.",cblock:"Spend 1 clone: gain Shield 2 and heal 1 this turn and again next turn.",cbind:"Spend 1 clone: gain Block 1 and Control the opponent for 1 turn (fizzles against a shield, invulnerability or skill immunity).",cslice:"Spend 3 clones (all of them): invulnerable this turn, deal 5 magic damage and heal 3; once per match.",absorb:"Heal 2 HP this turn and 2 more next turn.",devour:"Copy the skill the opponent uses this turn: all its effects on both sides are negated, but its damage still hits you (ignoring your invulnerability and skill immunity). You gain that skill and can use it later.",charge:"Gain Block 2 and +1 charge, up to 3 in a row. On the following turn you may keep charging or rush.",rushatk:"Deal normal damage equal to consecutive charges × 2 (max 6), then reset the charge. Doing anything else after charging counts as an interruption and restarts the count; after two interruptions Charge and Rush are disabled for good.",annihilate:"Ultimate: deal 5 physical damage and negate the opponent's non-invulnerability skill this turn (it still uses up one of their uses)."}},
     war:{style:"A flurry-burst type with skill invulnerability. Casting a skill is a safe turn, and empowered basic attacks hit very hard.",
       notes:{warqi:"Gain 3 Qi at once, and thanks to the passive you are invulnerable — a safe way to stock up fast.",thousand:"4 hits of 1 physical damage, and marks you: your next basic attack deals 1 extra physical damage.",slash:"2 hits of 2 physical damage.",soul:"Ultimate: your next 3 basic attacks deal double damage — devastating combined with Sky Eye and other expensive attacks.",recover:"Heal 4 HP, and you are invulnerable this turn as well."}}
   };
   const codexInfo = {
     black:{title:"THE SHADOW REAPER",style:"先手突袭型。擅长用优先行动和高额物伤压制，血线低的对手会被被动持续追伤。",
-      notes:{night:"优先行动：先于对手的护盾和无敌结算，是克制防守的利器。",eye:"真伤无视护盾；命中后令对手恐惧（对手举盾时不生效）。",orb:"单段 3 点物伤，容易与对手的物伤对撞。",shadow:"3 段 1 点物伤，对付单次护盾效果好。",darkkill:"4 点物伤，同时本回合免疫技能伤害。",resolve:"解除所有负面状态，被控制时的解药。",dawn:"让对手之后 2 回合先出招，你能后手应对。",phantom:"本回合无敌，并留下可挡一次大于 3 点伤害的护符。",double:"护盾 3，并积蓄 3 点蓄力伤害（当回合没有其他攻击时会立即打出 3 点物伤）。",revenge:"终极技：5 点物伤，按造成伤害的一半追加真伤，释放期间无敌，无视自身负面状态。"},
+      notes:{night:"优先行动：先于对手的护盾和无敌结算，是克制防守的利器。",eye:"真伤无视护盾；命中后令对手恐惧（对手举盾时不生效）。",orb:"单段 3 点物伤，容易与对手的物伤直接抵消。",shadow:"3 段 1 点物伤，对付单次护盾效果好。",darkkill:"4 点物伤，同时本回合免疫技能伤害。",resolve:"解除所有负面状态，被控制时的解药。",dawn:"让对手之后 2 回合先出招，你能后手应对。",phantom:"本回合无敌，并留下可挡一次大于 3 点伤害的护符。",double:"护盾 3，并积蓄 3 点蓄力伤害（当回合没有其他攻击时会立即打出 3 点物伤）。",revenge:"终极技：5 点物伤，按造成伤害的一半追加真伤，释放期间无敌，无视自身负面状态。"},
       ult:["revenge"]},
     underworld:{title:"LORD OF THE UNDERWORLD",style:"恐惧追击型。用控制和恐惧压制对手，再用连段爆发收割。",
       notes:{blades:"2 段 2 点物伤。",hell:"2 点物伤并按造成的伤害吸取生命。",interfere:"令对手控制，限用 2 次；对手举盾时会落空。",gather:"下一次攻击 +2，并使对手虚弱 2 回合。",mind:"下一次攻击伤害翻倍，并使对手虚弱 1 回合。",chaos:"普伤 4、穿透 1。属于普伤，会与对手的普伤互相吞噬。",soulquake:"终极技：本回合无敌，3 点物伤（穿透 1）；随后 3 回合，每回合追加 1 点物伤并恢复 2 点生命。"},
@@ -3081,7 +3293,10 @@
       ult:["bow"]},
     war:{title:"GOD OF WAR",style:"技能无敌的连拳爆发型。放技能就是安全回合，靠强化普攻打出高伤害。",
       notes:{warqi:"一次获得 3 点气，并因被动无敌，可以安全地快速攒气。",thousand:"4 段 1 点物伤，并标记自己：下一次基础攻击追加 1 点物伤。",slash:"2 段 2 点物伤。",soul:"终极技：接下来 3 次基础攻击伤害翻倍，配合天眼等高消耗攻击效果惊人。",recover:"恢复 4 点生命，同样无敌。"},
-      ult:["soul"]}
+      ult:["soul"]},
+    yishen:{title:"THE ALIEN GOD",style:"分身战术型。无尽分身只能召唤一次（3 个分身），要在爆、挡、定与时空剪切之间分配；被动让攻击的一段伤害在对方行动揭晓后临场改变类型，决定与对手的伤害相抵或不相抵。",
+      notes:{pulse:"3 点法伤，朴素而稳定的输出。",ashield:"获得 3 点护盾，单次攻击能挡下。",clones:"召唤 3 个分身，整场限用 1 次。所有分身类技能都消耗分身，所以 3 个分身要精打细算。",cburst:"消耗 1 个分身：本回合造成 3 点物伤和 1 点真伤，下回合再造成 1 点真伤。可多次使用，只受分身数量限制。",cblock:"消耗 1 个分身：本回合与下回合各获得 2 点护盾并恢复 1 点生命。",cbind:"消耗 1 个分身：获得 1 点格挡，并控制对手 1 回合（对手有护盾、无敌或技能免疫时无效）。",cslice:"消耗 3 个分身（相当于用掉全部分身）：本回合无敌，造成 5 点法伤并恢复 3 点生命，整场限用 1 次。",absorb:"本回合与下回合每回合恢复 2 点生命。",devour:"复制对手本回合所用的技能：该技能施加给双方的效果全部无效，但它造成的伤害仍会打在你身上（无视你的无敌与技能免疫）。你会获得这个技能，之后可以自己使用。",charge:"获得 2 点格挡，蓄力层数 +1，最多连续 3 次。蓄力后的下一回合可以继续蓄力或冲锋。",rushatk:"造成「连续蓄力次数 × 2」点普伤，最高 6 点，并清空蓄力。蓄力后若改用其他行动则视为中断，从头计算；中断两次后蓄力与冲锋永久失效。",annihilate:"终极技：造成 5 点物伤，并使对手本回合的非无敌技能失效（仍消耗其使用次数）。"},
+      ult:["annihilate"]}
   };
   document.addEventListener("DOMContentLoaded",()=>{
   function setupDocModal(btnId, modalId){
@@ -3100,7 +3315,7 @@
     $("codex-tabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
     const skills=h.skills.map(([sid,name,desc,ef])=>{
       const isUlt=info.ult.includes(sid);
-      const uses=ef.uses?`可用 ${ef.uses} 次`:"限用 1 次";
+      const uses=ef.uses>=99?"不限次数":ef.uses?`可用 ${ef.uses} 次`:"限用 1 次";
       return `<div class="skill-card${isUlt?" ult":""}"><b class="nm">${name}${isUlt?`<span class="ult-badge">终极</span>`:""}</b><div class="sd">${desc} · ${uses}</div><div class="sn">${info.notes[sid]||""}</div></div>`;
     }).join("");
     $("codex-body").innerHTML=`
@@ -3195,7 +3410,7 @@ const SUPABASE_URL = "https://mwtizmkccxsfujzwyagc.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_hjFp0fRrb8bNP3CCI9cHYA_H0gKl5nH";
 
 const $ = id => document.getElementById(id);
-const heroNames = {black:"夜魔之神·布莱克",underworld:"冥神",apollo:"太阳神·阿波罗",war:"战神"};
+const heroNames = {black:"夜魔之神·布莱克",underworld:"冥神",apollo:"太阳神·阿波罗",war:"战神",yishen:"异神·圣辉"};
 const resultText = {win:"胜",loss:"负",draw:"平"};
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let sb = null, user = null, profile = null, mode = "login";
@@ -3443,7 +3658,7 @@ async function startDuel(o){
       clearInterval(net.timers.resend);
       net.timers.resend=setInterval(()=>{ if(net.duel&&net.lastAction) net.duel.send({type:"broadcast",event:"action",payload:net.lastAction}); },2500);
     })
-    .on("broadcast",{event:"action"},({payload})=>{ if(payload) window.godsGame.remoteAction(payload.round,payload.token); })
+    .on("broadcast",{event:"action"},({payload})=>{ if(!payload)return; if(payload.kind==="conv")window.godsGame.remoteConv(payload.round,payload.conv); else window.godsGame.remoteAction(payload.round,payload.token); })
     .on("broadcast",{event:"leave"},()=>{ if(started) window.godsGame.opponentLeft(); })
     .on("presence",{event:"leave"},()=>{ if(!started) return; clearTimeout(net.timers.opp); net.timers.opp=setTimeout(()=>window.godsGame.opponentLeft(),15000); })
     .on("presence",{event:"join"},()=>clearTimeout(net.timers.opp))
