@@ -835,11 +835,11 @@
     .aura-black i { position:absolute; width:20px; height:20px; margin:-10px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#e9ddff 0 8%,#7b4fd6 32%,#160828 72%); box-shadow:0 0 14px #a78bfa,0 0 30px rgba(167,139,250,.6); animation:orbitBall 5.4s linear infinite; animation-delay:calc(var(--i) * -1.8s); }
     @keyframes orbitBall { from { transform:rotate(0) translateX(var(--orbit-r)) rotate(0) scaleY(2.6); } to { transform:rotate(360deg) translateX(var(--orbit-r)) rotate(-360deg) scaleY(2.6); } }
     .clone-layer { position:absolute; inset:0; z-index:0; pointer-events:none; }
-    .clone-shadow { position:absolute; left:50%; bottom:0; width:auto; height:100%; max-width:none; aspect-ratio:337/768; object-fit:cover; opacity:.38; scale:.9; transform-origin:50% 100%;
-      translate:calc(-50% + var(--dx,0%)) var(--dy,0%); filter:brightness(.8) sepia(1) hue-rotate(228deg) saturate(2.6) drop-shadow(0 0 8px rgba(190,140,255,.85));
+    .clone-shadow { position:absolute; left:50%; bottom:2%; width:30%; height:74%; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 240'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23c9a7ff' stop-opacity='.95'/%3E%3Cstop offset='.6' stop-color='%237a4fe0' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%234a2aa0' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='30' r='15' fill='url(%23g)'/%3E%3Cpath d='M50 48C34 50 26 64 24 90 20 130 14 190 6 238H94C86 190 80 130 76 90 74 64 66 50 50 48Z' fill='url(%23g)'/%3E%3C/svg%3E") center bottom/contain no-repeat; opacity:.55; transform-origin:50% 100%;
+      translate:calc(-50% + var(--dx,0%)) var(--dy,0%); filter:drop-shadow(0 0 8px rgba(170,120,255,.8)) blur(.4px);
       animation:cloneIn .7s ease-out both,cloneFloat 4.6s ease-in-out infinite; animation-delay:0s,calc(var(--i,0) * -.9s); }
-    .clone-shadow:nth-child(1) { --dx:-58%; --dy:-1%; } .clone-shadow:nth-child(2) { --dx:58%; --dy:-1%; } .clone-shadow:nth-child(3) { --dx:-108%; --dy:1%; opacity:.32; }
-    .clone-shadow:nth-child(4) { --dx:108%; --dy:1%; opacity:.32; } .clone-shadow:nth-child(5) { --dx:-24%; --dy:-4%; opacity:.28; } .clone-shadow:nth-child(6) { --dx:24%; --dy:-4%; opacity:.28; }
+    .clone-shadow:nth-child(1) { --dx:-155%; --dy:-1%; } .clone-shadow:nth-child(2) { --dx:155%; --dy:-1%; } .clone-shadow:nth-child(3) { --dx:-255%; --dy:1%; opacity:.42; }
+    .clone-shadow:nth-child(4) { --dx:255%; --dy:1%; opacity:.42; } .clone-shadow:nth-child(5) { --dx:-95%; --dy:-6%; opacity:.4; } .clone-shadow:nth-child(6) { --dx:95%; --dy:-6%; opacity:.4; }
     .fighter.defeated .clone-layer { display:none; }
     @keyframes cloneIn { from { opacity:0; scale:.7; } }
     @keyframes cloneFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
@@ -1543,7 +1543,7 @@
       ]
     },
     yishen: {
-      name:"异神·圣辉", short:"异神", icon:"🌌", hp:10, tagline:"分身战术 · 伤害转换",
+      name:"异神", short:"异神", icon:"🌌", hp:10, tagline:"分身战术 · 伤害转换",
       passive:"双方行动揭晓后，可将自己的一段伤害转化为物伤 / 法伤 / 真伤，使其与对手的伤害相抵或不相抵；整场限用 2 次。",
       skills:[
         ["pulse","幽能释放","法伤 3",{hits:[{type:"magic",n:3}]}],
@@ -1557,6 +1557,7 @@
         ["devour","异能吞噬","复制对手本回合所用技能 · 其效果无效但伤害仍打在你身上",{devour:true}],
         ["charge","蓄力","格挡 2 · 蓄力 +1（最多连续 3 次）",{block:2,chargeUp:true,uses:99}],
         ["rushatk","冲锋","普伤 = 连续蓄力次数 × 2（最高 6）",{rushAttack:true,uses:99}],
+        ["shuttle","穿梭攻击","真伤 1 · 无敌",{hits:[{type:"true",n:1}],invuln:true}],
         ["annihilate","时空泯灭","物伤 5 · 沉默：对手本回合的非无敌技能无效",{hits:[{type:"physical",n:5}],silenceNow:true}]
       ]
     }
@@ -1584,7 +1585,7 @@
     soulquake:"◌",radiance:"☼",bow:"➶",heat:"➶",judgement:"✧",light:"✚",warqi:"◎",
     thousand:"✣",slash:"⚔",soul:"✦",recover:"✚",punch1:"✦",punch2:"✦",chop1:"╱",
     chop2:"╱",skyeye:"✧",guard1:"⬡",guard2:"⬡",breakguard:"⬡",spray:"⬡",gold:"龙",ward:"⬡",
-    pulse:"✦",ashield:"⬡",clones:"◈",cburst:"✺",cblock:"⬡",cbind:"⛓",cslice:"✂",absorb:"◎",devour:"◉",charge:"◎",rushatk:"➤",annihilate:"✹"
+    pulse:"✦",ashield:"⬡",clones:"◈",cburst:"✺",cblock:"⬡",cbind:"⛓",cslice:"✂",absorb:"◎",devour:"◉",charge:"◎",rushatk:"➤",shuttle:"⇢",annihilate:"✹"
   };
   const actionColors = {
     eye:"#ffd36b",night:"#ff5b73",orb:"#b18bff",shadow:"#b18bff",darkkill:"#ff4d61",
@@ -1595,7 +1596,7 @@
     soul:"#ffad7d",recover:"#ff9a9a",punch1:"#ff6678",punch2:"#ff596f",chop1:"#ff596f",
     chop2:"#ff4d61",skyeye:"#ffd36b",guard1:"#65c7ff",guard2:"#65c7ff",breakguard:"#65c7ff",
     spray:"#65c7ff",gold:"#ffd36b",ward:"#65c7ff",
-    pulse:"#c9a7ff",ashield:"#e6d3ff",clones:"#d8c2ff",cburst:"#ffe29a",cblock:"#e6d3ff",cbind:"#b57bff",cslice:"#f3e8ff",absorb:"#c9a7ff",devour:"#b57bff",charge:"#ffe29a",rushatk:"#ffe29a",annihilate:"#b57bff"
+    pulse:"#c9a7ff",ashield:"#e6d3ff",clones:"#d8c2ff",cburst:"#ffe29a",cblock:"#e6d3ff",cbind:"#b57bff",cslice:"#f3e8ff",absorb:"#c9a7ff",devour:"#b57bff",charge:"#ffe29a",rushatk:"#ffe29a",shuttle:"#e6d3ff",annihilate:"#b57bff"
   };
 
   let artSeq = 0;
@@ -2103,6 +2104,7 @@
     devour:(a,b,c)=>{ fxVoid(b,c,240); fxParticles(b,c,{n:18,spread:170,inward:true,delay:100,dur:620}); fxStream(b,a,c,{n:14,delay:320}); fxRings(groundOf(a),"#ffe29a",2,700,230); },
     charge:(a,b,c)=>{ fxParticles(a,"#ffe29a",{n:22,spread:130,inward:true,dur:700}); fxRingIn(a,c); fxHex(a,"#ffe29a",{delay:260}); },
     rushatk:(a,b,c,f)=>{ fxClone(f,{to:b,c:"#ffe29a",dur:380,op:.8}); fxBeam(a,b,"#ffe29a",12,0,420); fxBurst(b,"#ffffff",230,360); fxRings(groundOf(b),"#ffe29a",3,380,280); },
+    shuttle:(a,b,c,f)=>{ fxClone(f,{to:b,c,dur:360,op:.8}); fxBeam({x:a.x,y:a.y},{x:b.x,y:b.y},"#f3e8ff",8,0,380); fxBurst(b,"#ffffff",190,320); fxStar(b,c,300); fxHex(a,c,{layers:1,delay:380}); },
     annihilate:()=>{}
   };
   const ultimates={
@@ -2992,7 +2994,7 @@
       let cl=sprite.querySelector(".clone-layer");
       if(!cl){cl=document.createElement("span");cl.className="clone-layer";cl.setAttribute("aria-hidden","true");sprite.prepend(cl);}
       const cn=f.clones||0;
-      if(cl.dataset.n!==String(cn)){cl.dataset.n=cn;cl.innerHTML=Array.from({length:cn},(_,i)=>`<img class="clone-shadow" src="assets/hero-${f.id}.webp" style="--i:${i}" alt="" draggable="false">`).join("");}
+      if(cl.dataset.n!==String(cn)){cl.dataset.n=cn;cl.innerHTML=Array.from({length:cn},(_,i)=>`<span class="clone-shadow" style="--i:${i}"></span>`).join("");}
       $(`${p}-hp-text`).textContent=`${f.hp} / ${f.maxHp}`;
       $(`${p}-hp-bar`).style.width=`${Math.max(0,100*f.hp/f.maxHp)}%`;
       const fighterEl=$(`${p}-fighter`);
@@ -3279,7 +3281,7 @@
     apollo:{style:"A ranged magic type. Even basic attacks deal magic damage, and the more skills you cast the cheaper your attacks get.",
       notes:{radiance:"2 hits of 3 magic damage — 6 in total, your main burst.",bow:"Ultimate: 2 physical damage, plus Shield 3 and Block 1 — offense and defense in one.",heat:"5 magic damage, and on hit the opponent is Controlled.",judgement:"3 magic damage, usable 5 times in a row — steady, sustained damage.",light:"Invulnerable this turn, heal 4 HP, and Weaken the opponent for 2 turns."}},
     yishen:{style:"A clone-tactics type. Endless Clones can be cast only once (3 clones), so you must budget them between Detonate, Guard, Bind and Spacetime Shear; the passive lets one hit change type after the opponent's action is revealed, deciding whether it cancels against their damage or not.",
-      notes:{pulse:"3 magic damage — plain, steady output.",ashield:"Gain Shield 3, enough to stop a single attack.",clones:"Summon 3 clones, once per match. Every clone skill consumes clones, so budget the 3 carefully.",cburst:"Spend 1 clone: deal 3 physical + 1 true damage now, and 1 more true damage next turn. Repeatable, limited only by clones.",cblock:"Spend 1 clone: gain Shield 2 and heal 1 this turn and again next turn.",cbind:"Spend 1 clone: gain Block 1 and Control the opponent for 1 turn (fizzles against a shield, invulnerability or skill immunity).",cslice:"Spend 3 clones (all of them): invulnerable this turn, deal 5 magic damage and heal 3; once per match.",absorb:"Heal 2 HP this turn and 2 more next turn.",devour:"Copy the skill the opponent uses this turn: all its effects on both sides are negated, but its damage still hits you (ignoring your invulnerability and skill immunity). You gain that skill and can use it later.",charge:"Gain Block 2 and +1 charge, up to 3 in a row. On the following turn you may keep charging or rush.",rushatk:"Deal normal damage equal to consecutive charges × 2 (max 6), then reset the charge. Doing anything else after charging counts as an interruption and restarts the count; after two interruptions Charge and Rush are disabled for good.",annihilate:"Ultimate: deal 5 physical damage and negate the opponent's non-invulnerability skill this turn (it still uses up one of their uses)."}},
+      notes:{pulse:"3 magic damage — plain, steady output.",ashield:"Gain Shield 3, enough to stop a single attack.",clones:"Summon 3 clones, once per match. Every clone skill consumes clones, so budget the 3 carefully.",cburst:"Spend 1 clone: deal 3 physical + 1 true damage now, and 1 more true damage next turn. Repeatable, limited only by clones.",cblock:"Spend 1 clone: gain Shield 2 and heal 1 this turn and again next turn.",cbind:"Spend 1 clone: gain Block 1 and Control the opponent for 1 turn (fizzles against a shield, invulnerability or skill immunity).",cslice:"Spend 3 clones (all of them): invulnerable this turn, deal 5 magic damage and heal 3; once per match.",absorb:"Heal 2 HP this turn and 2 more next turn.",devour:"Copy the skill the opponent uses this turn: all its effects on both sides are negated, but its damage still hits you (ignoring your invulnerability and skill immunity). You gain that skill and can use it later.",charge:"Gain Block 2 and +1 charge, up to 3 in a row. On the following turn you may keep charging or rush.",rushatk:"Deal normal damage equal to consecutive charges × 2 (max 6), then reset the charge. Doing anything else after charging counts as an interruption and restarts the count; after two interruptions Charge and Rush are disabled for good.",shuttle:"Deal 1 true damage (ignores shields) and become invulnerable this turn — offense and defense at once. Once per match.",annihilate:"Ultimate: deal 5 physical damage and negate the opponent's non-invulnerability skill this turn (it still uses up one of their uses)."}},
     war:{style:"A flurry-burst type with skill invulnerability. Casting a skill is a safe turn, and empowered basic attacks hit very hard.",
       notes:{warqi:"Gain 3 Qi at once, and thanks to the passive you are invulnerable — a safe way to stock up fast.",thousand:"4 hits of 1 physical damage, and marks you: your next basic attack deals 1 extra physical damage.",slash:"2 hits of 2 physical damage.",soul:"Ultimate: your next 3 basic attacks deal double damage — devastating combined with Sky Eye and other expensive attacks.",recover:"Heal 4 HP, and you are invulnerable this turn as well."}}
   };
@@ -3297,7 +3299,7 @@
       notes:{warqi:"一次获得 3 点气，并因被动无敌，可以安全地快速攒气。",thousand:"4 段 1 点物伤，并标记自己：下一次基础攻击追加 1 点物伤。",slash:"2 段 2 点物伤。",soul:"终极技：接下来 3 次基础攻击伤害翻倍，配合天眼等高消耗攻击效果惊人。",recover:"恢复 4 点生命，同样无敌。"},
       ult:["soul"]},
     yishen:{title:"THE ALIEN GOD",style:"分身战术型。无尽分身只能召唤一次（3 个分身），要在爆、挡、定与时空剪切之间分配；被动让攻击的一段伤害在对方行动揭晓后临场改变类型，决定与对手的伤害相抵或不相抵。",
-      notes:{pulse:"3 点法伤，朴素而稳定的输出。",ashield:"获得 3 点护盾，单次攻击能挡下。",clones:"召唤 3 个分身，整场限用 1 次。所有分身类技能都消耗分身，所以 3 个分身要精打细算。",cburst:"消耗 1 个分身：本回合造成 3 点物伤和 1 点真伤，下回合再造成 1 点真伤。可多次使用，只受分身数量限制。",cblock:"消耗 1 个分身：本回合与下回合各获得 2 点护盾并恢复 1 点生命。",cbind:"消耗 1 个分身：获得 1 点格挡，并控制对手 1 回合（对手有护盾、无敌或技能免疫时无效）。",cslice:"消耗 3 个分身（相当于用掉全部分身）：本回合无敌，造成 5 点法伤并恢复 3 点生命，整场限用 1 次。",absorb:"本回合与下回合每回合恢复 2 点生命。",devour:"复制对手本回合所用的技能：该技能施加给双方的效果全部无效，但它造成的伤害仍会打在你身上（无视你的无敌与技能免疫）。你会获得这个技能，之后可以自己使用。",charge:"获得 2 点格挡，蓄力层数 +1，最多连续 3 次。蓄力后的下一回合可以继续蓄力或冲锋。",rushatk:"造成「连续蓄力次数 × 2」点普伤，最高 6 点，并清空蓄力。蓄力后若改用其他行动则视为中断，从头计算；中断两次后蓄力与冲锋永久失效。",annihilate:"终极技：造成 5 点物伤，并使对手本回合的非无敌技能失效（仍消耗其使用次数）。"},
+      notes:{pulse:"3 点法伤，朴素而稳定的输出。",ashield:"获得 3 点护盾，单次攻击能挡下。",clones:"召唤 3 个分身，整场限用 1 次。所有分身类技能都消耗分身，所以 3 个分身要精打细算。",cburst:"消耗 1 个分身：本回合造成 3 点物伤和 1 点真伤，下回合再造成 1 点真伤。可多次使用，只受分身数量限制。",cblock:"消耗 1 个分身：本回合与下回合各获得 2 点护盾并恢复 1 点生命。",cbind:"消耗 1 个分身：获得 1 点格挡，并控制对手 1 回合（对手有护盾、无敌或技能免疫时无效）。",cslice:"消耗 3 个分身（相当于用掉全部分身）：本回合无敌，造成 5 点法伤并恢复 3 点生命，整场限用 1 次。",absorb:"本回合与下回合每回合恢复 2 点生命。",devour:"复制对手本回合所用的技能：该技能施加给双方的效果全部无效，但它造成的伤害仍会打在你身上（无视你的无敌与技能免疫）。你会获得这个技能，之后可以自己使用。",charge:"获得 2 点格挡，蓄力层数 +1，最多连续 3 次。蓄力后的下一回合可以继续蓄力或冲锋。",rushatk:"造成「连续蓄力次数 × 2」点普伤，最高 6 点，并清空蓄力。蓄力后若改用其他行动则视为中断，从头计算；中断两次后蓄力与冲锋永久失效。",shuttle:"造成 1 点真伤（无视护盾），并让自己本回合无敌，攻守兼备。整场限用 1 次。",annihilate:"终极技：造成 5 点物伤，并使对手本回合的非无敌技能失效（仍消耗其使用次数）。"},
       ult:["annihilate"]}
   };
   document.addEventListener("DOMContentLoaded",()=>{
@@ -3412,7 +3414,7 @@ const SUPABASE_URL = "https://mwtizmkccxsfujzwyagc.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_hjFp0fRrb8bNP3CCI9cHYA_H0gKl5nH";
 
 const $ = id => document.getElementById(id);
-const heroNames = {black:"夜魔之神·布莱克",underworld:"冥神",apollo:"太阳神·阿波罗",war:"战神",yishen:"异神·圣辉"};
+const heroNames = {black:"夜魔之神·布莱克",underworld:"冥神",apollo:"太阳神·阿波罗",war:"战神",yishen:"异神"};
 const resultText = {win:"胜",loss:"负",draw:"平"};
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let sb = null, user = null, profile = null, mode = "login";
