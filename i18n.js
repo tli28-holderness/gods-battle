@@ -212,6 +212,7 @@
     [/^(.+?)获得了技能 <strong>(.+?)<\/strong>。$/, (f,a)=>`${f} ${vb(f,"gain")} the skill <strong>${a}</strong>.`],
     [/^(.+?)蓄力（连续 (\d+) 次）。$/, (f,n)=>`${f} ${vb(f,"charge")} up (${n} in a row).`],
     [/^(.+?)的蓄力被中断，连续蓄力次数清零。$/, f=>`${poss(f)} charge is interrupted; the streak resets.`],
+    [/^(.+?)发动冲锋，<strong>蓄力与冲锋失效<\/strong>，不再刷新。$/, f=>`${f} rushes — <strong>Charge & Rush are now disabled</strong> and do not refresh.`],
     [/^(.+?)的蓄力再次被中断，<strong>蓄力冲锋永久失效<\/strong>。$/, f=>`${poss(f)} charge is interrupted again — <strong>Charge & Rush are permanently disabled</strong>.`],
     [/^异能吸收 (\d+)$/, n=>`Absorbing ${n}`],
     [/^转换 ×(\d+)$/, n=>`Convert ×${n}`],
