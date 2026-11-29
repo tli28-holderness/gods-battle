@@ -831,9 +831,10 @@
     @keyframes portraitLive { 0%,100% { transform:translateY(0) rotate(0); } 33% { transform:translateY(-5px) rotate(.4deg) scale(1.015); } 66% { transform:translateY(-2px) rotate(-.4deg) scale(1.025); } }
     .hero-aura { position:absolute; inset:0; z-index:2; pointer-events:none; mix-blend-mode:screen; --orbit-r:92px; --rise:220px; }
     .aura-black { mix-blend-mode:normal; }
-    .aura-black .orbit { position:absolute; left:50%; top:44%; width:0; height:0; transform:scaleY(.38); }
+    .aura-black { z-index:auto; }
+    .aura-black .orbit { position:absolute; left:50%; top:44%; width:0; height:0; }
     .aura-black i { position:absolute; width:20px; height:20px; margin:-10px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#e9ddff 0 8%,#7b4fd6 32%,#160828 72%); box-shadow:0 0 14px #a78bfa,0 0 30px rgba(167,139,250,.6); animation:orbitBall 5.4s linear infinite; animation-delay:calc(var(--i) * -1.8s); }
-    @keyframes orbitBall { from { transform:rotate(0) translateX(var(--orbit-r)) rotate(0) scaleY(2.6); } to { transform:rotate(360deg) translateX(var(--orbit-r)) rotate(-360deg) scaleY(2.6); } }
+    @keyframes orbitBall { 0.000% { transform:translate(calc(var(--orbit-r) * 1.0000),calc(var(--orbit-r) * 0.0000)); z-index:2; } 2.778% { transform:translate(calc(var(--orbit-r) * 0.9848),calc(var(--orbit-r) * 0.0660)); z-index:2; } 5.556% { transform:translate(calc(var(--orbit-r) * 0.9397),calc(var(--orbit-r) * 0.1300)); z-index:2; } 8.333% { transform:translate(calc(var(--orbit-r) * 0.8660),calc(var(--orbit-r) * 0.1900)); z-index:2; } 11.111% { transform:translate(calc(var(--orbit-r) * 0.7660),calc(var(--orbit-r) * 0.2443)); z-index:2; } 13.889% { transform:translate(calc(var(--orbit-r) * 0.6428),calc(var(--orbit-r) * 0.2911)); z-index:2; } 16.667% { transform:translate(calc(var(--orbit-r) * 0.5000),calc(var(--orbit-r) * 0.3291)); z-index:2; } 19.444% { transform:translate(calc(var(--orbit-r) * 0.3420),calc(var(--orbit-r) * 0.3571)); z-index:2; } 22.222% { transform:translate(calc(var(--orbit-r) * 0.1736),calc(var(--orbit-r) * 0.3742)); z-index:2; } 25.000% { transform:translate(calc(var(--orbit-r) * 0.0000),calc(var(--orbit-r) * 0.3800)); z-index:2; } 27.778% { transform:translate(calc(var(--orbit-r) * -0.1736),calc(var(--orbit-r) * 0.3742)); z-index:2; } 30.556% { transform:translate(calc(var(--orbit-r) * -0.3420),calc(var(--orbit-r) * 0.3571)); z-index:2; } 33.333% { transform:translate(calc(var(--orbit-r) * -0.5000),calc(var(--orbit-r) * 0.3291)); z-index:2; } 36.111% { transform:translate(calc(var(--orbit-r) * -0.6428),calc(var(--orbit-r) * 0.2911)); z-index:2; } 38.889% { transform:translate(calc(var(--orbit-r) * -0.7660),calc(var(--orbit-r) * 0.2443)); z-index:2; } 41.667% { transform:translate(calc(var(--orbit-r) * -0.8660),calc(var(--orbit-r) * 0.1900)); z-index:2; } 44.444% { transform:translate(calc(var(--orbit-r) * -0.9397),calc(var(--orbit-r) * 0.1300)); z-index:2; } 47.222% { transform:translate(calc(var(--orbit-r) * -0.9848),calc(var(--orbit-r) * 0.0660)); z-index:2; } 50.000% { transform:translate(calc(var(--orbit-r) * -1.0000),calc(var(--orbit-r) * 0.0000)); z-index:2; } 52.768% { transform:translate(calc(var(--orbit-r) * -0.9848),calc(var(--orbit-r) * -0.0660)); z-index:2; } 52.778% { transform:translate(calc(var(--orbit-r) * -0.9848),calc(var(--orbit-r) * -0.0660)); z-index:0; } 55.556% { transform:translate(calc(var(--orbit-r) * -0.9397),calc(var(--orbit-r) * -0.1300)); z-index:0; } 58.333% { transform:translate(calc(var(--orbit-r) * -0.8660),calc(var(--orbit-r) * -0.1900)); z-index:0; } 61.111% { transform:translate(calc(var(--orbit-r) * -0.7660),calc(var(--orbit-r) * -0.2443)); z-index:0; } 63.889% { transform:translate(calc(var(--orbit-r) * -0.6428),calc(var(--orbit-r) * -0.2911)); z-index:0; } 66.667% { transform:translate(calc(var(--orbit-r) * -0.5000),calc(var(--orbit-r) * -0.3291)); z-index:0; } 69.444% { transform:translate(calc(var(--orbit-r) * -0.3420),calc(var(--orbit-r) * -0.3571)); z-index:0; } 72.222% { transform:translate(calc(var(--orbit-r) * -0.1736),calc(var(--orbit-r) * -0.3742)); z-index:0; } 75.000% { transform:translate(calc(var(--orbit-r) * -0.0000),calc(var(--orbit-r) * -0.3800)); z-index:0; } 77.778% { transform:translate(calc(var(--orbit-r) * 0.1736),calc(var(--orbit-r) * -0.3742)); z-index:0; } 80.556% { transform:translate(calc(var(--orbit-r) * 0.3420),calc(var(--orbit-r) * -0.3571)); z-index:0; } 83.333% { transform:translate(calc(var(--orbit-r) * 0.5000),calc(var(--orbit-r) * -0.3291)); z-index:0; } 86.111% { transform:translate(calc(var(--orbit-r) * 0.6428),calc(var(--orbit-r) * -0.2911)); z-index:0; } 88.889% { transform:translate(calc(var(--orbit-r) * 0.7660),calc(var(--orbit-r) * -0.2443)); z-index:0; } 91.667% { transform:translate(calc(var(--orbit-r) * 0.8660),calc(var(--orbit-r) * -0.1900)); z-index:0; } 94.444% { transform:translate(calc(var(--orbit-r) * 0.9397),calc(var(--orbit-r) * -0.1300)); z-index:0; } 97.222% { transform:translate(calc(var(--orbit-r) * 0.9848),calc(var(--orbit-r) * -0.0660)); z-index:0; } 100.000% { transform:translate(calc(var(--orbit-r) * 1.0000),calc(var(--orbit-r) * -0.0000)); z-index:0; } }
     .clone-layer { position:absolute; inset:0; z-index:0; pointer-events:none; }
     .clone-shadow { position:absolute; left:50%; bottom:2%; width:30%; height:74%; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 240'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23c9a7ff' stop-opacity='.95'/%3E%3Cstop offset='.6' stop-color='%237a4fe0' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%234a2aa0' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='30' r='15' fill='url(%23g)'/%3E%3Cpath d='M50 48C34 50 26 64 24 90 20 130 14 190 6 238H94C86 190 80 130 76 90 74 64 66 50 50 48Z' fill='url(%23g)'/%3E%3C/svg%3E") center bottom/contain no-repeat; opacity:.55; transform-origin:50% 100%;
       translate:calc(-50% + var(--dx,0%)) var(--dy,0%); filter:drop-shadow(0 0 8px rgba(170,120,255,.8)) blur(.4px);
@@ -1229,7 +1230,7 @@
     .skill-card b.nm { display:block; color:#f6e3b0; font-size:14px; }
     .skill-card .sd { color:#aab4c6; font-size:12.5px; line-height:1.55; }
     .skill-card .sn { margin-top:4px; color:#8fa0bd; font-size:12px; line-height:1.5; }
-    .skill-card.ult { border-color:rgba(232,199,126,.55); background:linear-gradient(160deg,rgba(232,199,126,.14),rgba(255,255,255,.03)); }
+    .skill-card.is-ult { border-color:rgba(232,199,126,.55); background:linear-gradient(160deg,rgba(232,199,126,.14),rgba(255,255,255,.03)); }
     .skill-card .ult-badge { margin-left:6px; padding:0 7px; color:#1a1410; border-radius:999px; background:var(--gold); font-size:10px; font-weight:900; letter-spacing:.08em; }
     @media (max-width:600px) { .codex-head img { width:84px; height:84px; } }
     /* ---- 语言切换 ---- */
@@ -1330,6 +1331,29 @@
     .cv-chip.on { color:#1a1030; border-color:transparent; background:linear-gradient(135deg,#e6d3ff,#a98bff); }
     .result-save { margin-top:10px; color:#a8b8d0; font-size:12px; }
     @media (max-width:600px) { .acct-bar { margin-left:6px; gap:5px; } .acct-btn { padding:6px 9px; font-size:10px; } .brand-version { display:none; } .board th:nth-child(7),.board td:nth-child(7) { display:none; } }
+
+    /* ---------- Bigger fighters, background faded around the figure ---------- */
+    @media (min-width:761px) {
+    .fighter-sprite { height:92%; width:64%; }
+    .fighter.player .fighter-sprite { left:24%; bottom:1%; }
+    .fighter.enemy .fighter-sprite { right:24%; bottom:1%; transform:scaleX(-1); }
+    .hero-aura { inset:-10% -28% 0; --orbit-r:130px; --rise:340px; }
+    .aura-black i { width:36px; height:36px; margin:-18px; }
+    .aura-underworld i { width:22px; height:46px; }
+    .aura-apollo i,.aura-war i { width:9px; height:9px; }
+    .aura-yishen i { width:8px; height:8px; }
+    .aura-underworld::before,.aura-war::before { left:-4%; right:-4%; height:26%; }
+    .fighter-sprite::before { inset:-4% -26% -2%; border-width:3px; }
+    .fighter.shielded .fighter-sprite::before { box-shadow:0 0 38px rgba(74,164,255,.55),inset 0 0 30px rgba(74,164,255,.3); }
+    .fighter.invulnerable .fighter-sprite::before { box-shadow:0 0 46px rgba(255,196,86,.6),inset 0 0 30px rgba(255,214,119,.3); }
+    .fighter-sprite::after { left:-14%; right:-14%; height:17%; }
+    .clone-shadow { width:38%; height:86%; }
+    .fighter-hud { scale:.78; }
+    .fighter.player .fighter-hud { transform-origin:0 0; }
+    .fighter.enemy .fighter-hud { transform-origin:100% 0; }
+    .fighter-sprite .hero-img { -webkit-mask-image:radial-gradient(ellipse 52% 64% at 50% 52%,#000 62%,rgba(0,0,0,.6) 82%,transparent 100%),linear-gradient(180deg,#000 0,#000 94%,transparent); -webkit-mask-composite:source-in;
+      mask-image:radial-gradient(ellipse 52% 64% at 50% 52%,#000 62%,rgba(0,0,0,.6) 82%,transparent 100%),linear-gradient(180deg,#000 0,#000 94%,transparent); mask-composite:intersect; }
+    }
   </style>
 </head>
 <body>
@@ -1525,7 +1549,7 @@
       passive:"普通攻击改为法伤并 +1；释放技能后，下次普通攻击少消耗 2 点气。",
       skills:[
         ["radiance","辉光之辰","法伤 3 × 2",{hits:[{type:"magic",n:3},{type:"magic",n:3}]}],
-        ["bow","逐日之弓","物伤 2 · 护盾 3 · 格挡 1",{hits:[{type:"physical",n:2}],shield:3,block:1}],
+        ["bow","逐日之弓","物伤 2 · 护盾 3 · 格挡 1 · 之后 5 回合每回合格挡 1",{hits:[{type:"physical",n:2}],shield:3,block:1,bowBlock:5}],
         ["heat","灼热射击","法伤 5 · 控制",{hits:[{type:"magic",n:5}],apply:"control"}],
         ["judgement","惩戒射击","法伤 3 · 可用 5 次",{hits:[{type:"magic",n:3}],uses:5}],
         ["light","圣光普照","本回合无敌 · 恢复 4 · 削弱对手攻击 2 回合",{invuln:true,heal:4,weaken:2}]
@@ -2273,7 +2297,7 @@
     const h = heroes[id];
     return {id,side,name:h.name,hp:h.hp,maxHp:h.hp,qi:0,shield:0,shieldUsed:false,block:0,invuln:false,
     skillImmune:false,heavyWard:false,control:0,fear:0,weak:0,silence:0,suppressed:0,firstTurns:0,charge:0,
-      nextDamage:0,nextDouble:false,soulquake:0,empower:0,marked:false,hitCount:0,uses:{},discount:false,
+      nextDamage:0,nextDouble:false,soulquake:0,bowTurns:0,empower:0,marked:false,hitCount:0,uses:{},discount:false,
       clones:0,convUses:2,trueQueue:0,trueReady:0,guardQueue:0,guardReady:0,regenQueue:0,regenReady:0,
       chargeStreak:0,chargeInterrupts:0,chargeDead:false,chargeActed:false,stolen:[],
       passiveWard:false, logName:side==="player"?"你":"AI"};
@@ -2734,6 +2758,7 @@
         addLog(`${O.f.logName}的 <strong>${O.a.name}</strong> 被时空泯灭沉默，无效。`);
       }
     }
+    for(const {f} of actors)if(f.bowTurns>0&&f.hp>0){ f.bowTurns--; f.block+=1; addLog(`${f.logName}的<strong>逐日之弓</strong>余威：本回合格挡 +1（剩余 ${f.bowTurns} 回合）。`); }
     const fast=actors.find(x=>x.a.effect?.priority&&!x.a.blocked);
     if(fast) {
       applyOwnEffect(fast.f,fast.a,fast.o);
@@ -2839,6 +2864,7 @@
     if(ef.shield)f.shield+=ef.shield;
     if(a.shield||ef.shield)showBarrier(f,"shield");
     if(ef.block)f.block+=ef.block;
+    if(ef.bowBlock)f.bowTurns=ef.bowBlock;
     if(ef.heal)heal(f,ef.heal,"恢复");
     if(ef.invuln){f.invuln=true;showBarrier(f,"invuln");}
     if(ef.skillImmune)f.skillImmune=true;
@@ -2977,7 +3003,7 @@
     if(f.weak)s.push(`虚弱 ${f.weak}`); if(f.silence)s.push("沉默"); if(f.suppressed)s.push("压制");
     if(f.skillImmune)s.push("技能免疫"); if(f.heavyWard)s.push("幽幻守护（待挡 >3）");
     if(f.firstTurns)s.push(`先手选择 ${f.firstTurns} 回合`); if(f.charge)s.push(`蓄力 +${f.charge}`);
-    if(f.soulquake)s.push(`冥魂余震 ${f.soulquake}`);
+    if(f.soulquake)s.push(`冥魂余震 ${f.soulquake}`); if(f.bowTurns)s.push(`逐日格挡 ${f.bowTurns}`);
     if(f.empower)s.push(`普攻强化 ×${f.empower}`); if(f.nextDamage)s.push(`攻击强化 +${f.nextDamage}`);
     if(f.clones)s.push(`分身 ×${f.clones}`);
     if(f.chargeStreak)s.push(`蓄力 ${f.chargeStreak}/3`); if(f.chargeDead)s.push("蓄力失效"); else if(f.chargeInterrupts)s.push(`蓄力中断 ×${f.chargeInterrupts}`);
@@ -3283,7 +3309,7 @@
     underworld:{style:"A fear-pursuit type. Pressures with control and fear, then reaps with combo bursts.",
       notes:{blades:"2 hits of 2 physical damage.",hell:"2 physical damage, and you steal HP equal to the damage dealt.",interfere:"Controls the opponent; 2 uses; misses if the opponent has a shield.",gather:"Your next attack gains +2, and the opponent is Weakened for 2 turns.",mind:"Your next attack's damage is doubled, and the opponent is Weakened for 1 turn.",chaos:"Normal damage 4 with Pierce 1. Being normal damage, it clashes with and swallows the opponent's normal damage.",soulquake:"Ultimate: invulnerable this turn, 3 physical damage (Pierce 1); for the next 3 turns, deal 1 more physical damage and heal 2 HP each turn."}},
     apollo:{style:"A ranged magic type. Even basic attacks deal magic damage, and the more skills you cast the cheaper your attacks get.",
-      notes:{radiance:"2 hits of 3 magic damage — 6 in total, your main burst.",bow:"Ultimate: 2 physical damage, plus Shield 3 and Block 1 — offense and defense in one.",heat:"5 magic damage, and on hit the opponent is Controlled.",judgement:"3 magic damage, usable 5 times in a row — steady, sustained damage.",light:"Invulnerable this turn, heal 4 HP, and Weaken the opponent for 2 turns."}},
+      notes:{radiance:"2 hits of 3 magic damage — 6 in total, your main burst.",bow:"Ultimate: 2 physical damage, plus Shield 3 and Block 1 this turn, then Block 1 again on each of the next 5 turns (block also reduces true damage).",heat:"5 magic damage, and on hit the opponent is Controlled.",judgement:"3 magic damage, usable 5 times in a row — steady, sustained damage.",light:"Invulnerable this turn, heal 4 HP, and Weaken the opponent for 2 turns."}},
     yishen:{style:"A clone-tactics type. Endless Clones can be cast only once (3 clones), so you must budget them between Detonate, Guard, Bind and Spacetime Shear; the passive lets one hit change type after the opponent's action is revealed, deciding whether it cancels against their damage or not.",
       notes:{pulse:"3 magic damage — plain, steady output.",ashield:"Gain Shield 3, enough to stop a single attack.",clones:"Summon 3 clones, once per match. Every clone skill consumes clones, so budget the 3 carefully.",cburst:"Spend 1 clone: deal 3 physical + 1 true damage now, and 1 more true damage next turn. Repeatable, limited only by clones.",cblock:"Spend 1 clone: gain Shield 2 and heal 1 this turn and again next turn.",cbind:"Spend 1 clone: gain Block 1 and Control the opponent for 1 turn (fizzles against a shield, invulnerability or skill immunity).",cslice:"Spend 3 clones (all of them): invulnerable this turn, deal 5 magic damage and heal 3; once per match.",absorb:"Heal 2 HP this turn and 2 more next turn.",devour:"Copy the skill the opponent uses this turn: all its effects on both sides are negated, but its damage still hits you (ignoring your invulnerability and skill immunity). You gain that skill and can use it later.",charge:"Gain Block 2 and +1 charge, up to 3 in a row. On the following turn you may keep charging or rush.",rushatk:"Deal normal damage equal to consecutive charges × 2 (max 6), then reset the charge. After the rush, Charge and Rush are disabled for good (they do not refresh). Doing anything else after charging counts as an interruption and restarts the count; after two interruptions they are disabled as well.",shuttle:"Deal 1 true damage (ignores shields) and become invulnerable this turn — offense and defense at once. Once per match.",annihilate:"Ultimate: deal 5 physical damage and negate the opponent's non-invulnerability skill this turn (it still uses up one of their uses)."}},
     war:{style:"A flurry-burst type with skill invulnerability. Casting a skill is a safe turn, and empowered basic attacks hit very hard.",
@@ -3297,7 +3323,7 @@
       notes:{blades:"2 段 2 点物伤。",hell:"2 点物伤并按造成的伤害吸取生命。",interfere:"令对手控制，限用 2 次；对手举盾时会落空。",gather:"下一次攻击 +2，并使对手虚弱 2 回合。",mind:"下一次攻击伤害翻倍，并使对手虚弱 1 回合。",chaos:"普伤 4、穿透 1。属于普伤，会与对手的普伤互相吞噬。",soulquake:"终极技：本回合无敌，3 点物伤（穿透 1）；随后 3 回合，每回合追加 1 点物伤并恢复 2 点生命。"},
       ult:["soulquake"]},
     apollo:{title:"THE SUN ARCHER",style:"远程法术型。普攻也是法伤，并且技能越放越省气。",
-      notes:{radiance:"2 段 3 点法伤，总计 6 点，是主要爆发。",bow:"终极技：2 点物伤，同时获得护盾 3、格挡 1，攻守兼备。",heat:"5 点法伤，命中后使对手受控制。",judgement:"3 点法伤，可连续使用 5 次，是稳定的持续输出。",light:"本回合无敌，恢复 4 点生命，并使对手虚弱 2 回合。"},
+      notes:{radiance:"2 段 3 点法伤，总计 6 点，是主要爆发。",bow:"终极技：2 点物伤，本回合获得护盾 3、格挡 1，之后 5 回合每回合再获得 1 点格挡（格挡对真伤同样有效）。",heat:"5 点法伤，命中后使对手受控制。",judgement:"3 点法伤，可连续使用 5 次，是稳定的持续输出。",light:"本回合无敌，恢复 4 点生命，并使对手虚弱 2 回合。"},
       ult:["bow"]},
     war:{title:"GOD OF WAR",style:"技能无敌的连拳爆发型。放技能就是安全回合，靠强化普攻打出高伤害。",
       notes:{warqi:"一次获得 3 点气，并因被动无敌，可以安全地快速攒气。",thousand:"4 段 1 点物伤，并标记自己：下一次基础攻击追加 1 点物伤。",slash:"2 段 2 点物伤。",soul:"终极技：接下来 3 次基础攻击伤害翻倍，配合天眼等高消耗攻击效果惊人。",recover:"恢复 4 点生命，同样无敌。"},
@@ -3324,7 +3350,7 @@
     const skills=h.skills.map(([sid,name,desc,ef])=>{
       const isUlt=info.ult.includes(sid);
       const uses=ef.uses>=99?"不限次数":ef.uses?`可用 ${ef.uses} 次`:"限用 1 次";
-      return `<div class="skill-card${isUlt?" ult":""}"><b class="nm">${name}${isUlt?`<span class="ult-badge">终极</span>`:""}</b><div class="sd">${desc} · ${uses}</div><div class="sn">${info.notes[sid]||""}</div></div>`;
+      return `<div class="skill-card${isUlt?" is-ult":""}"><b class="nm">${name}${isUlt?`<span class="ult-badge">终极</span>`:""}</b><div class="sd">${desc} · ${uses}</div><div class="sn">${info.notes[sid]||""}</div></div>`;
     }).join("");
     $("codex-body").innerHTML=`
       <div class="codex-head"><img src="assets/hero-${id}.webp" alt="" onerror="this.remove()"><div>
